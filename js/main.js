@@ -64,7 +64,7 @@
 
   /* ---------- Home: stacking panels ---------- */
   var stack = d.querySelector('.stack');
-  if (stack && !reduce) {
+  if (stack && !reduce && window.matchMedia('(min-width: 901px)').matches) {
     var panels = [].slice.call(stack.querySelectorAll('.panel')), foot = d.querySelector('.site-footer'), vh = window.innerHeight, ticking = false;
     var layout = function () {
       vh = window.innerHeight;
@@ -148,6 +148,13 @@
       window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent((g('subject') || 'Project inquiry') + ' - ' + name) + '&body=' + encodeURIComponent(body);
       ok.hidden = false; ok.textContent = 'Your email app should open with the message ready to send. If it does not, write to us at ' + to + '.';
     });
+  }
+
+  /* Mobile call button: hidden while the home hero (which has its own buttons) is on screen */
+  var fab = d.querySelector('.call-fab'), heroEl = d.querySelector('.hero');
+  if (fab && heroEl) {
+    var fabCheck = function () { fab.classList.toggle('hide', heroEl.getBoundingClientRect().bottom > window.innerHeight * 0.6); };
+    window.addEventListener('scroll', fabCheck, { passive: true }); fabCheck();
   }
 
   /* footer year */

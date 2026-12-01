@@ -191,8 +191,19 @@ def page(fname, title, desc, active, body, r='', main_cls='main', extra_head='')
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w').write(out)
 
-def img(src, alt, r, cls='fx reveal', w=1240, h=826, lazy=True):
-    return f'<img class="{cls}" src="{r}assets/img/{src}.jpg" alt="{e(alt)}" width="{w}" height="{h}"' + (' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"') + '>'
+from PIL import Image as _PI
+_DIM = {}
+def dims(src):
+    if src not in _DIM:
+        with _PI.open(os.path.join(OUT, 'assets/img', src + '.jpg')) as im: _DIM[src] = im.size
+    return _DIM[src]
+
+def img(src, alt, r, cls='fx reveal', w=None, h=None, lazy=True, sizes='(max-width: 900px) 100vw, 50vw'):
+    W, H = dims(src)
+    mw = min(W, 800)
+    srcset = (f'{r}assets/img/m/{src}.jpg {mw}w, ' + (f'{r}assets/img/l/{src}.jpg 1200w, ' if W > 1250 else '') + f'{r}assets/img/{src}.jpg {W}w') if W > 820 else ''
+    ss = f' srcset="{srcset}" sizes="{sizes}"' if srcset else ''
+    return f'<img class="{cls}" src="{r}assets/img/{src}.jpg"{ss} alt="{e(alt)}" width="{W}" height="{H}"' + (' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"') + '>'
 
 def contact_lines(r=''):
     phones = '<br>'.join(f'<a href="tel:{t}">{d}</a>' for d, t in PHONES)
@@ -268,7 +279,7 @@ def build_home():
     tiles = ''.join(tile(byslug[s], c, r) for s, c in home_work)
     body = f'''<div class="stack">
 <section class="hero panel">
-  <figure class="hero-media">{img('living-room-marble-oak', 'Bright living room with a white marble feature wall, oak fluted panels and a floating backlit console by ' + BIZ, r, cls='fx', lazy=False)}</figure>
+  <figure class="hero-media">{img('living-room-marble-oak', 'Bright living room with a white marble feature wall, oak fluted panels and a floating backlit console by ' + BIZ, r, cls='fx', lazy=False, sizes='100vw')}</figure>
   <div class="wrap hero-copy">
     <h1>Modern living. Beautiful spaces.</h1>
     <p class="lead">{BIZ} is your Winnipeg destination for modern home design, renovation solutions and premium construction materials, from flooring and UV marble sheets to kitchen cabinets, wall panels, lighting and fixtures.</p>
@@ -375,10 +386,12 @@ def build_projects():
         prev, nxt = P[i - 1], P[(i + 1) % len(P)]
         scope = ''.join(f'<li>{e(s)}</li>' for s in p[7])
         if p[5]:
-            compare = f'''<figure class="full" style="background:none">
-  <div class="compare" style="--pos:50%">
-    <img class="after" src="{r}assets/img/{p[4]}-after.jpg" alt="{e(p[1])} after renovation" loading="lazy">
-    <img class="before" src="{r}assets/img/{p[4]}-before.jpg" alt="{e(p[1])} before renovation" loading="lazy">
+            aw, ah = dims(f'{p[4]}-after')
+            tall = ' tall' if ah > aw * 0.9 else ''
+            compare = f'''<figure class="full{tall}" style="background:none">
+  <div class="compare" style="--pos:50%;aspect-ratio:{aw}/{ah}">
+    <img class="after" src="{r}assets/img/{p[4]}-after.jpg" srcset="{r}assets/img/m/{p[4]}-after.jpg 800w, {r}assets/img/l/{p[4]}-after.jpg 1200w, {r}assets/img/{p[4]}-after.jpg 1600w" sizes="(max-width: 900px) 100vw, 60vw" alt="{e(p[1])} after renovation" loading="lazy">
+    <img class="before" src="{r}assets/img/{p[4]}-before.jpg" srcset="{r}assets/img/m/{p[4]}-before.jpg 800w, {r}assets/img/l/{p[4]}-before.jpg 1200w, {r}assets/img/{p[4]}-before.jpg 1600w" sizes="(max-width: 900px) 100vw, 60vw" alt="{e(p[1])} before renovation" loading="lazy">
     <span class="bar"></span><span class="knob">{KNOB}</span><span class="tag b">Before</span><span class="tag a">After</span>
     <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
   </div>
@@ -396,7 +409,7 @@ def build_projects():
     <h1>{e(p[1])}</h1>
   </div>
 </section>
-<div class="wrap proj-hero"><figure>{img(hero_img(p), p[1] + ' by ' + BIZ, r, cls='fx', lazy=False)}</figure></div>
+<div class="wrap proj-hero"><figure>{img(hero_img(p), p[1] + ' by ' + BIZ, r, cls='fx', lazy=False, sizes='100vw')}</figure></div>
 <section class="wrap">
   <div class="proj-meta">
     <div class="t"><p class="lead">{e(p[6])}</p></div>

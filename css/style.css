@@ -568,3 +568,84 @@ body.menu-open .site-header .brand .logo-light{display:block}
 @media (max-width:360px){.brand .wordmark{display:none}}
 .hero-copy h1,.hero-copy .lead{text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .hero-copy .lead{opacity:1}
+
+/* =====================================================================
+   Mobile optimisation
+   ===================================================================== */
+.gallery figure.tall{max-width:760px;margin-inline:auto;width:100%}
+html{-webkit-tap-highlight-color:rgba(198,161,91,.25)}
+@media (hover:none){
+  .tile:hover img,.product:hover img,.svc-media:hover figure img,body.js .tile:hover img.fx.is-loaded.in{transform:none}
+  .svc-list a:hover{padding-left:0}
+}
+@media (max-width:900px){
+  :root{--hdr:68px;--gutter:20px}
+  body{font-size:16px}
+  /* stacking panels off on phones/tablets: plain scrolling, no gaps */
+  .panel{position:relative !important;top:auto !important;min-height:0 !important;transform:none !important}
+  .panel::after{display:none}
+  .hero.panel{min-height:100svh !important}
+  .section{padding-block:56px}
+  .section.tight{padding-block:40px}
+  .section-head{margin-bottom:28px}
+  .page-hero{padding-top:28px;padding-bottom:28px}
+  h1{font-size:clamp(2.1rem,9vw,3rem)}
+  h2{font-size:clamp(1.6rem,7vw,2.1rem)}
+  .lead{font-size:1.1rem}
+  /* hero */
+  .hero-copy{padding-top:calc(var(--hdr) + 24px);padding-bottom:32px;row-gap:18px}
+  .hero-copy .lead{font-size:1.02rem;line-height:1.5}
+  .hero .btn-row{width:100%}
+  .hero .btn-row .btn{flex:1 1 0;justify-content:center;padding:16px 14px}
+  /* tap targets */
+  .section-head .text-link,.head-aside .text-link{display:inline-flex;align-items:center;min-height:44px}
+  .nav,.svc-list a{min-height:48px}
+  .btn{min-height:48px;justify-content:center}
+  .cta .a .btn,.contact-grid .btn{width:100%}
+  .site-footer .col a{padding:6px 0;margin:0}
+  .contact-info a,.cta .a p a{display:inline-block;padding:4px 0}
+  .check{min-height:44px}
+  .check input{width:22px;height:22px}
+  .field input,.field select,.field textarea{font-size:16px;padding:14px 0}
+  /* work filters: one swipeable row */
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:none;min-height:44px}
+  .work{row-gap:36px}
+  /* quotes */
+  .quote blockquote p{font-size:1.2rem}
+  .q-btn{width:44px;height:44px}
+  /* products: tighter cards */
+  .product figure{aspect-ratio:16/10;margin-bottom:14px}
+  .products{row-gap:32px}
+  .chips span{font-size:13px;padding:8px 12px}
+  /* service/product detail blocks */
+  .svc-detail{padding-block:40px;row-gap:20px}
+  .svc-detail .d,.svc-detail .m{grid-column:1/13}
+  .svc-detail .m{order:-1}
+  .svc-detail .m figure{aspect-ratio:16/10}
+  /* projects */
+  .proj-hero figure{aspect-ratio:4/3}
+  .proj-meta dl{grid-template-columns:96px 1fr}
+  .compare .knob{width:44px;height:44px}
+  .compare .tag{font-size:11px;bottom:10px}
+  .compare-cap{flex-direction:column;gap:2px}
+  .proj-nav{padding-block:32px;margin-top:40px}
+  .gallery{row-gap:12px}
+  /* map + footer */
+  .map{aspect-ratio:4/3;margin-top:40px}
+  .site-footer{padding-bottom:96px}
+  .site-footer .top{margin-bottom:40px;row-gap:32px}
+  .faq summary{font-size:1.05rem;padding:18px 0;min-height:56px}
+  .mobile-nav a{font-size:clamp(1.8rem,8vw,2.4rem);padding:12px 0}
+}
+@media (max-width:600px){
+  .site-footer .col{grid-column:1/13}
+  .steps{row-gap:28px}
+  .step::before{margin-bottom:14px}
+}
+@media (max-width:900px){
+  .call-fab{width:50px;height:50px;right:14px;bottom:14px;transition:opacity .3s,transform .3s}
+  .call-fab.hide{opacity:0;transform:translateY(16px);pointer-events:none}
+  .form{row-gap:18px}
+}
