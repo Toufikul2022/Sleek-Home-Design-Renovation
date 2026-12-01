@@ -146,8 +146,8 @@ def header(active, r):
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="{r}index.html" aria-label="{BIZ} home">
-      <img class="logo-dark" src="{r}assets/img/logo-mark-ink.png" alt="" width="1029" height="434">
-      <img class="logo-light" src="{r}assets/img/logo-mark-white.png" alt="" width="1029" height="434">
+      <img class="logo-dark" src="{r}assets/img/logo-mark-ink.png" alt="" width="1275" height="537">
+      <img class="logo-light" src="{r}assets/img/logo-mark-white.png" alt="" width="1275" height="537">
       <span class="wordmark" aria-hidden="true"><b>HOME DESIGN</b><span>&amp; RENOVATION</span></span>
     </a>
     <nav class="nav" aria-label="Primary">
@@ -171,7 +171,7 @@ def footer(r):
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div class="top">
-      <div class="mark"><img src="{r}assets/img/logo-white.png" alt="{BIZ}" width="1088" height="593" loading="lazy"><p>Modern home design, renovation solutions and premium construction materials.</p></div>
+      <div class="mark"><img src="{r}assets/img/logo-white.png" alt="{BIZ}" width="1333" height="720" loading="lazy"><p>Modern home design, renovation solutions and premium construction materials.</p></div>
       <div class="col wide"><b>{BIZ}</b><p>{ADDR1}<br>{ADDR2}</p><a class="gold-link" href="https://www.google.com/maps/search/?api=1&amp;query={MAP_Q}" target="_blank" rel="noopener" style="margin-top:12px">Get directions</a></div>
       <div class="col wide"><b>Contact</b>{phones}<a href="mailto:{EMAIL}">{EMAIL}</a></div>
       <div class="col"><b>Explore</b>{explore}</div>
