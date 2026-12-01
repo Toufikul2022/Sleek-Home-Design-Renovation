@@ -64,7 +64,7 @@
 
   /* ---------- Home: stacking panels ---------- */
   var stack = d.querySelector('.stack');
-  if (stack && !reduce && window.matchMedia('(min-width: 901px)').matches) {
+  if (stack && !reduce) {
     var panels = [].slice.call(stack.querySelectorAll('.panel')), foot = d.querySelector('.site-footer'), vh = window.innerHeight, ticking = false;
     var layout = function () {
       vh = window.innerHeight;
@@ -79,7 +79,9 @@
       ticking = false;
     };
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(progress); } }, { passive: true });
-    window.addEventListener('resize', layout); window.addEventListener('load', layout);
+    var lastW = window.innerWidth;
+    window.addEventListener('resize', function () { if (window.innerWidth !== lastW || window.innerWidth > 900) { lastW = window.innerWidth; layout(); } });
+    window.addEventListener('load', layout);
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(layout);
     layout();
   }

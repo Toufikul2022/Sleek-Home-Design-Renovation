@@ -581,10 +581,6 @@ html{-webkit-tap-highlight-color:rgba(198,161,91,.25)}
 @media (max-width:900px){
   :root{--hdr:68px;--gutter:20px}
   body{font-size:16px}
-  /* stacking panels off on phones/tablets: plain scrolling, no gaps */
-  .panel{position:relative !important;top:auto !important;min-height:0 !important;transform:none !important}
-  .panel::after{display:none}
-  .hero.panel{min-height:100svh !important}
   .section{padding-block:56px}
   .section.tight{padding-block:40px}
   .section-head{margin-bottom:28px}
