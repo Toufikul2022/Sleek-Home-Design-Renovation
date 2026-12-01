@@ -605,7 +605,6 @@ def build_contact():
 <section class="section tight" style="padding-top:0">
   <div class="wrap contact-grid">
     <div class="f">
-      <!-- To receive submissions without opening the visitor's mail app, add data-endpoint="https://formspree.io/f/YOUR_ID" to this form. -->
       <form class="form" id="project-form" data-mailto="{EMAIL}" novalidate>
         <div class="field"><label for="first">First name <span class="opt">(required)</span></label><input id="first" name="first" autocomplete="given-name" required></div>
         <div class="field"><label for="last">Last name</label><input id="last" name="last" autocomplete="family-name"></div>

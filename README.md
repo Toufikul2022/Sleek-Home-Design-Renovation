@@ -14,9 +14,7 @@ Static website (HTML/CSS/JS, no build step needed). Open `index.html` or upload 
 ## Before you launch
 1. **Reviews:** the 4 reviews on the home page are SAMPLE text (marked on the page). Replace them with real
    client reviews in `index.html` (search for `Sample review`).
-2. **Contact form:** by default it opens the visitor's email app addressed to sleekhomereno@gmail.com.
-   To receive submissions directly, create a free form at formspree.io and add
-   `data-endpoint="https://formspree.io/f/YOUR_ID"` to the `<form id="project-form">` tag in `contact.html`.
+2. **Contact form:** opens the visitor's email app with a message addressed to sleekhomereno@gmail.com.
 3. Add opening hours / social links if you want them shown.
 
 ## Editing

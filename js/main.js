@@ -131,32 +131,22 @@
     });
   }
 
-  /* ---------- Contact form ----------
-     Add data-endpoint="https://formspree.io/f/xxxx" (or Basin / Getform) to the form to post in the background.
-     Without one, the form opens the visitor's email app with the message ready to send. */
+  /* ---------- Contact form: opens the visitor's email app with the message ready to send ---------- */
   var f = d.getElementById('project-form');
   if (f) {
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var g = function (n) { var el = f.elements[n]; return el ? String(el.value || '').trim() : ''; };
-      var ok = d.getElementById('form-ok'), btn = f.querySelector('button[type=submit]');
+      var ok = d.getElementById('form-ok');
       var to = f.getAttribute('data-mailto') || 'sleekhomereno@gmail.com';
       var name = (g('first') + ' ' + g('last')).trim();
       if (!g('first') || !g('email') || !g('message')) {
         ok.hidden = false; ok.textContent = 'Please add your name, email and a few words about the project.'; return;
       }
-      var endpoint = f.getAttribute('data-endpoint');
-      if (endpoint) {
-        btn.disabled = true; btn.textContent = 'Sending…';
-        fetch(endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
-          .then(function (r) { if (!r.ok) throw new Error('send failed'); f.reset(); ok.hidden = false; ok.textContent = 'Thank you. Your message is on its way and we will reply shortly.'; btn.textContent = 'Sent'; })
-          .catch(function () { ok.hidden = false; ok.textContent = 'Something went wrong sending the form. Please email ' + to + ' directly.'; btn.disabled = false; btn.textContent = 'Send message'; });
-      } else {
-        var body = ['Name: ' + name, 'Email: ' + g('email'), 'Phone: ' + g('phone'), 'Project type: ' + g('project'),
-          'Interested in: ' + g('interest'), 'Address / area: ' + g('location'), '', g('message')].join('\n');
-        window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent((g('subject') || 'Project inquiry') + ' — ' + name) + '&body=' + encodeURIComponent(body);
-        ok.hidden = false; ok.textContent = 'Your email app should open with the message ready to send. If it does not, write to us at ' + to + '.';
-      }
+      var body = ['Name: ' + name, 'Email: ' + g('email'), 'Phone: ' + g('phone'), 'Project type: ' + g('project'),
+        'Interested in: ' + g('interest'), 'Address / area: ' + g('location'), '', g('message')].join('\n');
+      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent((g('subject') || 'Project inquiry') + ' - ' + name) + '&body=' + encodeURIComponent(body);
+      ok.hidden = false; ok.textContent = 'Your email app should open with the message ready to send. If it does not, write to us at ' + to + '.';
     });
   }
 

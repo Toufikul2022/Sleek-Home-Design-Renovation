@@ -112,7 +112,7 @@ p{margin:0 0 1.1em}
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--white);isolation:isolate;overflow:hidden}
 .hero-media{position:absolute;inset:0;z-index:-1;margin:0}
 .hero-media img{width:100%;height:100%;object-fit:cover}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,15,21,.58) 0%,rgba(9,15,21,.22) 18%,rgba(9,15,21,0) 34%,rgba(9,15,21,0) 48%,rgba(9,15,21,.74) 100%)}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,.25) 55%,rgba(11,11,12,.1) 100%),linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,.3) 22%,rgba(11,11,12,.3) 50%,rgba(11,11,12,.78) 100%)}
 .hero-copy{width:100%;padding-block:clamp(48px,7vw,96px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:28px;align-items:end}
 .hero-copy h1{grid-column:1/10;max-width:17ch;color:var(--white)}
 .hero-copy .lead{grid-column:1/7;margin:0;color:var(--white);opacity:.9}
@@ -563,6 +563,8 @@ body.menu-open .site-header .brand .logo-light{display:block}
 @media (max-width:600px){.site-footer .col.wide{grid-column:1/13}.site-footer .mark img{width:180px}}
 @media (max-width:900px){
   .grid > div{grid-column:1/13 !important}
-  .hero-media::after{background:linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,.15) 22%,rgba(11,11,12,.25) 40%,rgba(11,11,12,.82) 100%)}
+  .hero-media::after{background:linear-gradient(180deg,rgba(11,11,12,.6) 0%,rgba(11,11,12,.35) 25%,rgba(11,11,12,.45) 45%,rgba(11,11,12,.85) 100%)}
 }
 @media (max-width:360px){.brand .wordmark{display:none}}
+.hero-copy h1,.hero-copy .lead{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero-copy .lead{opacity:1}
