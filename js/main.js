@@ -62,27 +62,50 @@
     if (im.complete && im.naturalWidth > 0) done(); else { im.addEventListener('load', done); im.addEventListener('error', done); }
   });
 
-  /* ---------- Home: stacking panels ---------- */
+  /* ---------- Home: stacking panels ----------
+     Sections pin at the top; the next one slides over and the pinned one recedes (desktop: scales back
+     and darkens; touch screens: darkens only, because scaling a pinned element shakes on mobile Safari).
+     Positions are cached once, the scroll position is read each animation frame, and the shading eases
+     towards its target, so momentum scrolling on phones stays smooth instead of flickering. */
   var stack = d.querySelector('.stack');
   if (stack && !reduce) {
-    var panels = [].slice.call(stack.querySelectorAll('.panel')), foot = d.querySelector('.site-footer'), vh = window.innerHeight, ticking = false;
+    var panels = [].slice.call(stack.querySelectorAll('.panel'));
+    var touch = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+    if (touch) b.classList.add('stack-touch');
+    var vh = window.innerHeight, starts = [], cur = panels.map(function () { return 0; }), running = false, lastY = -1;
     var layout = function () {
       vh = window.innerHeight;
-      panels.forEach(function (p, i) { p.style.zIndex = i + 1; var hgt = p.offsetHeight; p.style.top = (hgt > vh ? vh - hgt : 0) + 'px'; });
-      progress();
-    };
-    var progress = function () {
+      var y = stack.getBoundingClientRect().top + window.scrollY;
+      starts = [];
       panels.forEach(function (p, i) {
-        var next = panels[i + 1] || foot, top = next.getBoundingClientRect().top, v = 1 - top / vh;
-        v = v < 0 ? 0 : (v > 1 ? 1 : v); p.style.setProperty('--p', v.toFixed(3));
+        p.style.zIndex = i + 1;
+        var hgt = p.offsetHeight;
+        p.style.top = (hgt > vh ? vh - hgt : 0) + 'px';
+        starts.push(y); y += hgt;
       });
-      ticking = false;
+      starts.push(y); /* where the footer begins */
+      kick();
     };
-    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(progress); } }, { passive: true });
+    var frame = function () {
+      var sy = window.scrollY, moving = false, ease = touch ? 0.22 : 0.35;
+      for (var i = 0; i < panels.length; i++) {
+        var v = 1 - (starts[i + 1] - sy) / vh;
+        v = v < 0 ? 0 : (v > 1 ? 1 : v);
+        var c = cur[i] + (v - cur[i]) * ease;
+        if (Math.abs(v - c) < 0.002) c = v; else moving = true;
+        if (c !== cur[i]) { cur[i] = c; panels[i].style.setProperty('--p', c.toFixed(3)); }
+      }
+      if (moving || sy !== lastY) { lastY = sy; requestAnimationFrame(frame); } else running = false;
+    };
+    var kick = function () { if (!running) { running = true; requestAnimationFrame(frame); } };
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('touchmove', kick, { passive: true });
     var lastW = window.innerWidth;
-    window.addEventListener('resize', function () { if (window.innerWidth !== lastW || window.innerWidth > 900) { lastW = window.innerWidth; layout(); } });
+    /* ignore height-only resizes on phones (address bar showing/hiding) */
+    window.addEventListener('resize', function () { if (!touch || window.innerWidth !== lastW) { lastW = window.innerWidth; layout(); } });
     window.addEventListener('load', layout);
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(layout);
+    [].forEach.call(stack.querySelectorAll('img'), function (im) { if (!im.complete) im.addEventListener('load', layout); });
     layout();
   }
 

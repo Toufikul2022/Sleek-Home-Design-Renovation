@@ -645,3 +645,15 @@ html{-webkit-tap-highlight-color:rgba(198,161,91,.25)}
   .call-fab.hide{opacity:0;transform:translateY(16px);pointer-events:none}
   .form{row-gap:18px}
 }
+
+/* ---------- Smooth stacking on touch screens ---------- */
+.panel{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.panel::after{will-change:opacity;transform:translateZ(0)}
+body.stack-touch .panel{transform:none;will-change:auto}
+body.stack-touch .panel::after{opacity:calc(.5 * var(--p,0))}
+@media (max-width:900px){
+  /* the frosted-glass header re-blurs every frame on phones and flickers: use a solid bar instead */
+  .site-header.scrolled:not(.on-photo){backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.97)}
+  .site-header.scrolled.on-dark:not(.on-photo){background:rgba(11,11,12,.96)}
+  .site-header{transition:color .25s var(--ease),background .25s var(--ease)}
+}
