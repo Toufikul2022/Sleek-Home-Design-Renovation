@@ -980,3 +980,8 @@ body.js .reveal.in{clip-path:inset(0 0 0 0 round var(--rad))}
   .tk-track{animation:none}
 }
 @media (prefers-reduced-motion:reduce){body.js .reveal{clip-path:none}}
+/* CTA buttons: natural pill width with centred label (no stretched bars) */
+.btn{justify-content:center;text-align:center}
+.cta .a{justify-items:start}
+.cta .a .btn{width:auto;justify-self:start}
+@media (max-width:600px){.cta .a .btn,.contact-grid .btn{width:auto}}
