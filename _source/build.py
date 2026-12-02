@@ -38,8 +38,8 @@ P = [
   'UV marble sheets, plumbing fixtures, lighting'),
  ('grey-marble-reception', 'Grey Marble Reception', 'Commercial interior', 'commercial', 'reception-grey-marble', True,
   'An empty office front transformed into a welcoming reception: a grey marble feature wall and desk front, oak slat accents and illuminated platform steps.',
-  ['Marble-look reception desk front', 'Grey marble feature wall', 'Oak slat accent panels', 'LED platform lighting', 'SPC flooring'],
-  'UV marble sheets, wood slat panels, SPC flooring, lighting'),
+  ['Marble-look reception desk front', 'Grey marble feature wall', 'Oak slat accent panels', 'LED platform lighting', 'LVP flooring'],
+  'UV marble sheets, wood slat panels, LVP flooring, lighting'),
  ('charcoal-fluted-living-room', 'Charcoal Fluted Living Room', 'Living room renovation', 'living', 'living-dark-fluted', True,
   'A bare wall and worn floor upgraded into a dramatic lounge: a white marble media wall between charcoal fluted panels, warm backlighting and new flooring.',
   ['White marble media wall', 'Charcoal fluted side panels', 'Recessed backlighting', 'New flooring throughout'],
@@ -67,15 +67,15 @@ P = [
  ('office-corridor', 'Office Corridor', 'Commercial interior', 'commercial', 'office-hallway', True,
   'A cluttered office corridor finished with white marble walls, dark fluted accents, warm wood-look flooring and concealed LED lighting.',
   ['Marble wall finish', 'Fluted accent panels', 'Wood-look flooring', 'Concealed LED lighting'],
-  'UV marble sheets, fluted panels, SPC flooring, lighting'),
+  'UV marble sheets, fluted panels, LVP flooring, lighting'),
  ('office-reception-lounge', 'Office Reception and Lounge', 'Commercial interior', 'commercial', 'office-reception', True,
   'A mid-construction office space completed as a calm reception and lounge, with a marble desk, fluted panels and new flooring.',
   ['Reception desk', 'Marble and fluted wall finishes', 'New flooring', 'Lighting'],
-  'UV marble sheets, fluted panels, SPC flooring'),
- ('open-plan-spc-flooring', 'Open-Plan SPC Flooring', 'Flooring', 'stairs', 'basement-spc-flooring', True,
-  'A bare, stained concrete floor finished with waterproof grey-oak SPC flooring across an open-plan living and kitchen area.',
-  ['Subfloor preparation', 'SPC rigid-core flooring', 'Trims and transitions'],
-  'SPC flooring'),
+  'UV marble sheets, fluted panels, LVP flooring'),
+ ('open-plan-lvp-flooring', 'Open-Plan LVP Flooring', 'Flooring', 'stairs', 'basement-spc-flooring', True,
+  'A bare, stained concrete floor finished with waterproof grey-oak LVP flooring across an open-plan living and kitchen area.',
+  ['Subfloor preparation', 'LVP luxury vinyl plank flooring', 'Trims and transitions'],
+  'LVP flooring'),
  ('marble-backsplash-kitchen', 'Marble Backsplash Kitchen', 'Kitchen renovation', 'kitchbath', 'kitchen-backsplash', True,
   'Oak cabinets and a tiled backsplash replaced with high-gloss grey cabinetry, a grey marble backsplash, fluted accent panels and under-cabinet lighting.',
   ['Kitchen cabinets', 'UV marble sheet backsplash', 'Fluted accent panels', 'Under-cabinet LED lighting'],
@@ -107,7 +107,7 @@ EXTRA = {  # additional gallery images per project
  'dark-marble-living-room': ['dark-marble-media-wall'],
  'marble-reception-desk': [],
  'black-marble-media-wall': ['marble-tv-wall'],
- 'open-plan-spc-flooring': ['oak-flooring-lounge', 'staircase-grey-floor'],
+ 'open-plan-lvp-flooring': ['oak-flooring-lounge', 'staircase-grey-floor'],
 }
 
 def hero_img(p):
@@ -231,11 +231,10 @@ def cta_band(r, cls='', title='Tell us about your project', lead='A short conver
 </section>'''
 
 PRODUCTS = [
- ('flooring', 'Flooring', 'Laminate, engineered and wood-look floors in warm oaks and modern greys, chosen to suit how each room is used.', 'oak-flooring-lounge'),
- ('uv-marble-sheets', 'UV Marble Sheets', 'High-gloss, marble-look wall sheets for feature walls, backsplashes and bathrooms. Lightweight, waterproof and quick to install.', 'marble-tv-wall'),
- ('spc-flooring', 'SPC Flooring', 'Rigid stone-plastic-composite flooring: 100% waterproof, stable and hard-wearing, ideal for basements, kitchens and busy spaces.', 'basement-spc-flooring-after'),
+ ('uv-marble-sheets', 'UV Marble Sheets', 'High-gloss, marble-look wall sheets for feature walls, backsplashes and bathrooms. Lightweight, waterproof and quick to install. Five colours available.', 'products/uv-marble-range'),
+ ('fluted-wall-panels', 'Fluted Wall Panels', 'Fluted wall panels in wood and marble looks that add depth, texture and warmth to living rooms, bedrooms and offices. Five finishes available.', 'products/fluted-room'),
+ ('lvp-flooring', 'LVP Flooring', 'Luxury vinyl plank flooring with a waterproof core and realistic wood grain, ideal for living areas, basements and kitchens. Four finishes available.', 'products/lvp-range'),
  ('kitchen-cabinets', 'Kitchen Cabinets', 'Modern cabinetry in high-gloss, matte and wood-look finishes, paired with backsplashes and lighting for a complete kitchen upgrade.', 'kitchen-backsplash-after'),
- ('wall-panels', 'Acoustic and Decorative Wall Panels', 'Fluted, slatted and acoustic wall panels in oak, walnut, grey and charcoal that add warmth, texture and better sound.', 'boardroom-dark-fluted'),
  ('lighting-fixtures', 'Lighting, Electrical and Plumbing Fixtures', 'LED strips, pendants, sconces and backlit mirrors, plus modern switches, faucets, shower systems and vanity fixtures.', 'bathroom-shower-after'),
  ('furnishings', 'Modern Home Furnishings', 'Media consoles, accent furniture and finishing pieces that complete the look of a newly renovated space.', 'living-room-marble-oak'),
 ]
@@ -256,7 +255,7 @@ def promise():
 
 REVIEWS = [
  ('Our living room feature wall completely changed the feel of the house. The marble sheets and fluted panels look high-end, and the team kept everything clean and on schedule.', 'Homeowner', 'Living room feature wall'),
- ('They helped us pick the right SPC flooring for our basement and installed it quickly. It looks great and we no longer worry about moisture.', 'Homeowner', 'Basement flooring'),
+ ('They helped us pick the right LVP flooring for our basement and installed it quickly. It looks great and we no longer worry about moisture.', 'Homeowner', 'Basement flooring'),
  ('From the first visit they listened to what we wanted for our kitchen and bathroom, explained the options clearly and delivered exactly what was promised.', 'Homeowner', 'Kitchen and bathroom renovation'),
  ('Our office reception now makes the impression we wanted. Professional, responsive and great attention to detail.', 'Business owner', 'Commercial reception'),
 ]
@@ -291,7 +290,7 @@ def build_home():
     <div style="grid-column:1/5" class="facts-col">
       <ul class="facts">
         <li><b>Design, supply and installation</b>One team from the first idea to the final fixture. We help you design the space, supply the materials and install them.</li>
-        <li><b>Premium materials in one place</b>Flooring, UV marble sheets, SPC flooring, kitchen cabinets, acoustic and decorative wall panels, lighting, electrical and plumbing fixtures, and modern furnishings.</li>
+        <li><b>Premium materials in one place</b>UV marble sheets, fluted wall panels, LVP flooring, kitchen cabinets, acoustic and decorative wall panels, lighting, electrical and plumbing fixtures, and modern furnishings.</li>
         <li><b>Winnipeg, Manitoba</b>Based at {ADDR1}, with delivery across Winnipeg.</li>
       </ul>
     </div>
@@ -306,7 +305,7 @@ def build_home():
 <section class="panel section stone-2" id="services">
   <div class="wrap">
     <div class="section-head"><h2 class="rise">Different spaces. Same commitment.</h2><a class="text-link" href="services.html">All services</a></div>
-    <div class="svc-groups"><div class="svc-group"><figure>{img('living-dark-marble', 'Living room renovation by ' + BIZ, r)}</figure><h3>For homeowners</h3><p>Living rooms, kitchens, bathrooms, staircases and basements, finished with modern materials by one hands-on team from the first visit to the final walkthrough.</p><ul class="svc-list">{svc_item('services.html#living-rooms', 'Living rooms and feature walls', 'Marble media walls, fluted panels, floating consoles and LED lighting.')}{svc_item('services.html#kitchens-bathrooms', 'Kitchens and bathrooms', 'Cabinets, marble backsplashes, walk-in showers, vanities and fixtures.')}{svc_item('services.html#stairs-flooring', 'Staircases and flooring', 'Stair cladding, glass balustrades, SPC and laminate flooring.')}</ul></div><div class="svc-group"><figure>{img('boardroom-grey-marble', 'Commercial boardroom by ' + BIZ, r)}</figure><h3>For businesses</h3><p>Offices, receptions, boardrooms and corridors that make a strong first impression, planned around people who are still working there.</p><ul class="svc-list">{svc_item('services.html#commercial', 'Commercial interiors', 'Reception desks, feature walls, boardrooms and corridors.')}{svc_item('products.html', 'Supply of premium materials', 'Flooring, panels, marble sheets, cabinets, lighting and fixtures.')}{svc_item('services.html#design-supply-install', 'Design, supply and installation', 'One accountable team for the look, the materials and the build.')}</ul></div></div>
+    <div class="svc-groups"><div class="svc-group"><figure>{img('living-dark-marble', 'Living room renovation by ' + BIZ, r)}</figure><h3>For homeowners</h3><p>Living rooms, kitchens, bathrooms, staircases and basements, finished with modern materials by one hands-on team from the first visit to the final walkthrough.</p><ul class="svc-list">{svc_item('services.html#living-rooms', 'Living rooms and feature walls', 'Marble media walls, fluted panels, floating consoles and LED lighting.')}{svc_item('services.html#kitchens-bathrooms', 'Kitchens and bathrooms', 'Cabinets, marble backsplashes, walk-in showers, vanities and fixtures.')}{svc_item('services.html#stairs-flooring', 'Staircases and flooring', 'Stair cladding, glass balustrades, LVP and laminate flooring.')}</ul></div><div class="svc-group"><figure>{img('boardroom-grey-marble', 'Commercial boardroom by ' + BIZ, r)}</figure><h3>For businesses</h3><p>Offices, receptions, boardrooms and corridors that make a strong first impression, planned around people who are still working there.</p><ul class="svc-list">{svc_item('services.html#commercial', 'Commercial interiors', 'Reception desks, feature walls, boardrooms and corridors.')}{svc_item('products.html', 'Supply of premium materials', 'Flooring, panels, marble sheets, cabinets, lighting and fixtures.')}{svc_item('services.html#design-supply-install', 'Design, supply and installation', 'One accountable team for the look, the materials and the build.')}</ul></div></div>
   </div>
 </section>
 <section class="panel section" id="work">
@@ -337,7 +336,7 @@ def build_home():
   <div class="wrap split">
     <div class="t">
       <h2 class="rise">Modern living. Beautiful spaces.</h2>
-      <p class="measure">{BIZ} brings design, materials and installation together under one roof. We specialize in flooring, UV marble sheets, SPC flooring, kitchen cabinets, acoustic and decorative wall panels, lighting, electrical and plumbing fixtures, and modern home furnishings.</p>
+      <p class="measure">{BIZ} brings design, materials and installation together under one roof. We specialize in UV marble sheets, fluted wall panels, LVP flooring, kitchen cabinets, acoustic and decorative wall panels, lighting, electrical and plumbing fixtures, and modern home furnishings.</p>
       <p class="lead" style="max-width:26ch">Quality. Affordability. Modern luxury.</p>
       <a class="btn ghost" href="about.html">About Sleek</a>
     </div>
@@ -353,7 +352,7 @@ def build_home():
           "areaServed": {"@type": "City", "name": "Winnipeg"}, "slogan": "Modern Living. Beautiful Spaces."}
     extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n'
     page('index.html', f'{BIZ} | Modern Renovation & Premium Materials in Winnipeg',
-         'Modern home design, renovation and premium materials in Winnipeg: flooring, UV marble sheets, SPC flooring, kitchen cabinets, wall panels, lighting and fixtures.',
+         'Modern home design, renovation and premium materials in Winnipeg: UV marble sheets, fluted wall panels, LVP flooring, kitchen cabinets, wall panels, lighting and fixtures.',
          'index.html', body, r, main_cls='main flush', extra_head=extra)
 
 # ================================================================== WORK
@@ -440,8 +439,8 @@ SERVICES = [
   ['Kitchen cabinets in gloss, matte and wood-look finishes', 'UV marble sheet backsplashes and shower walls', 'Walk-in showers and glass enclosures', 'Vanities, mirrors and plumbing fixtures', 'Under-cabinet and accent lighting'], 'kitchen-backsplash-after'),
  ('stairs-flooring', 'Staircases and flooring', 'Homeowners replacing carpet, worn treads or tired floors.',
   ['Staircases are one of the most visible parts of a home. We replace carpet and worn treads with modern cladding, add marble-look walls, wood slat screens, glass balustrades and LED step lighting.',
-   'On floors we install laminate and waterproof SPC flooring across living areas, basements and kitchens, with proper preparation, trims and transitions.'],
-  ['Stair tread and riser cladding', 'Glass balustrades and slat screens', 'LED step lighting', 'SPC and laminate flooring', 'Basement and open-plan floors'], 'staircase-glass-after'),
+   'On floors we install laminate and waterproof LVP flooring across living areas, basements and kitchens, with proper preparation, trims and transitions.'],
+  ['Stair tread and riser cladding', 'Glass balustrades and slat screens', 'LED step lighting', 'LVP and laminate flooring', 'Basement and open-plan floors'], 'staircase-glass-after'),
  ('commercial', 'Commercial interiors', 'Offices, clinics, studios and retail spaces.',
   ['A reception or boardroom tells clients who you are before anyone speaks. We design and build marble reception desks, feature walls, fluted panel accents and corridors that feel polished and professional.',
    'Commercial work runs to a calendar, so we plan the sequence carefully and keep your space safe, tidy and usable while we work.'],
@@ -455,7 +454,7 @@ FAQ = [
  ('Do you supply materials only, or install them too?', 'Both. You can buy materials from us for your own installer, or we can handle design, supply and installation as one project.'),
  ('Do you deliver?', 'Yes, we offer delivery in Winnipeg. Ask us about delivery to your area when you get in touch.'),
  ('What are UV marble sheets?', 'UV marble sheets are lightweight wall panels with a high-gloss, UV-cured surface printed to look like natural marble. They are waterproof, easy to clean and far quicker to install than stone, which makes them popular for feature walls, backsplashes and bathrooms.'),
- ('What is SPC flooring and where should I use it?', 'SPC (stone plastic composite) flooring has a rigid, waterproof core with a realistic wood or stone surface. It is stable and hard-wearing, which makes it a strong choice for basements, kitchens, bathrooms and busy family areas.'),
+ ('What is LVP flooring and where should I use it?', 'LVP (luxury vinyl plank) flooring has a waterproof core with a realistic wood-grain surface. It is stable and hard-wearing, which makes it a strong choice for basements, kitchens, bathrooms and busy family areas.'),
  ('Do you work on commercial spaces?', 'Yes. We design and finish receptions, offices, boardrooms and corridors, and plan the work around people who are still using the space.'),
  ('How do we get started?', 'Call or email us, or send the form on our contact page. Tell us about the space and what you have in mind, and we will arrange a conversation and a visit.'),
 ]
@@ -500,52 +499,133 @@ def build_services():
     page('services.html', f'Renovation Services | {BIZ}', 'Feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors in Winnipeg: design, supply and installation by Sleek Home Design & Renovation.', 'services.html', body, r)
 
 # ================================================================== PRODUCTS
+RANGES = [
+ dict(id='uv-marble-sheets', name='UV Marble Sheets', short='UV Marble', count='5 colours', tone='ink',
+  lead='The look of polished natural marble, without the weight, cost or downtime of stone. Our UV marble sheets have a high-gloss, UV-cured surface that is waterproof, easy to clean and quick to install.',
+  stickers=['Waterproof', 'High gloss', 'Easy to clean', 'Light &amp; quick to fit'],
+  floats=[('products/uv-nero-black', 'a'), ('products/uv-calacatta-white', 'b'), ('products/uv-pietra-grey', 'c')],
+  gallery=['products/uv-marble-range', 'marble-tv-wall', 'living-dark-marble'],
+  acc=[('Where to use it', 'TV and feature walls, kitchen backsplashes, bathroom and shower walls, reception desks and commercial interiors. Anywhere you want the luxury of marble on a wall.'),
+       ('Why customers choose it', 'A mirror-like UV-cured finish, realistic veining, a fully waterproof surface and a fraction of the weight of stone. It wipes clean with a soft cloth and resists everyday stains.'),
+       ('Installation', 'Sheets are fixed directly to a flat, prepared wall with adhesive and finished with matching trims. Most feature walls are completed in a day. Supply only, or supply and installation by our team.'),
+       ('Delivery and pricing', 'We deliver across Winnipeg. Pricing depends on the colour, the number of sheets and trims. Call or email us for a quote.')],
+  colours=[('products/uv-nero-black', 'Nero Black', 'Deep black with fine white veining. Dramatic behind a TV or in a powder room.', '#141414'),
+           ('products/uv-pietra-grey', 'Pietra Grey', 'Soft warm grey with gentle movement. Calm and easy to pair with oak.', '#8C8780'),
+           ('products/uv-graphite-vein', 'Graphite Vein', 'Charcoal grey with bold white veins for a striking modern feature wall.', '#3E3E40'),
+           ('products/uv-calacatta-white', 'Calacatta White', 'Bright white with soft grey and gold veining. Classic, light and luxurious.', '#E8E3DA'),
+           ('products/uv-arabescato-white', 'Arabescato White', 'Crisp white with dramatic grey veining for bathrooms and kitchens.', '#DEDBD6')]),
+ dict(id='fluted-wall-panels', name='Fluted Wall Panels', short='Fluted Panels', count='5 finishes', tone='gold',
+  lead='Fluted panels bring rhythm, depth and warmth to a plain wall. Choose a natural wood look for warmth or a marble look for elegance, and combine them with UV marble sheets and LED lighting.',
+  stickers=['Wood look', 'Marble look', 'Adds depth', 'Easy to fit'],
+  floats=[('products/fluted-range', 'a'), ('products/fluted-natural-oak', 'b'), ('products/fluted-matte-black', 'c')],
+  gallery=['products/fluted-room', 'products/fluted-range', 'boardroom-dark-fluted'],
+  acc=[('Where to use it', 'Living room and TV walls, headboard walls, hallways, offices, boardrooms and reception areas.'),
+       ('Why customers choose it', 'Fluted texture adds shadow and depth that a flat wall cannot. The panels are lightweight, durable and easy to keep clean, and look great with hidden LED strips.'),
+       ('Installation', 'Panels are fixed to the wall and finished with trims. They pair well with UV marble sheets for a two-tone feature wall. Supply only, or supply and installation by our team.'),
+       ('Delivery and pricing', 'We deliver across Winnipeg. Pricing depends on the finish and wall size. Call or email us for a quote.')],
+  colours=[('products/fluted-ash-grey-oak', 'Ash Grey Oak', 'A soft grey wood grain that feels modern and calm.', '#9A948C'),
+           ('products/fluted-matte-black', 'Matte Black', 'Bold, sleek and dramatic. Perfect for TV walls and offices.', '#1B1B1B'),
+           ('products/fluted-natural-oak', 'Natural Oak', 'Warm honey oak for a natural, inviting look.', '#B98A5A'),
+           ('products/fluted-gloss-white-marble', 'Gloss White Marble', 'Bright white marble look for a light, elegant wall.', '#ECEAE6'),
+           ('products/fluted-grey-marble', 'Grey Marble', 'Grey marble look with soft veining for a refined finish.', '#8F8F8F')]),
+ dict(id='lvp-flooring', name='LVP Flooring', short='LVP Flooring', count='4 finishes', tone='stone',
+  lead='Luxury vinyl plank flooring combines the warmth of real wood with a waterproof, hard-wearing core. It is quiet and comfortable underfoot and made for real family life.',
+  stickers=['Waterproof', 'Realistic grain', 'Pet friendly', 'Easy care'],
+  floats=[('products/lvp-warm-oak', 'a'), ('products/lvp-natural-light-oak', 'b'), ('products/lvp-honey-oak', 'c'), ('products/lvp-weathered-grey', 'd')],
+  gallery=['products/lvp-room', 'products/lvp-range', 'oak-flooring-lounge'],
+  acc=[('Where to use it', 'Living rooms, bedrooms, basements, kitchens, hallways and open-plan spaces. Its waterproof core makes it a strong choice below grade.'),
+       ('Why customers choose it', 'A realistic wood-grain surface, a waterproof core, and a finish that stands up to kids, pets and daily traffic. Easy to sweep and mop.'),
+       ('Installation', 'We prepare the subfloor, lay the planks and finish with trims and transitions. Supply only, or supply and installation by our team.'),
+       ('Delivery and pricing', 'We deliver across Winnipeg. Pricing depends on the finish and floor area. Call or email us for a quote.')],
+  colours=[('products/lvp-warm-oak', 'Warm Oak', 'A rich mid-brown oak that makes any room feel cosy.', '#8A5F3C'),
+           ('products/lvp-natural-light-oak', 'Natural Light Oak', 'Pale natural oak that keeps rooms bright and open.', '#C9A57E'),
+           ('products/lvp-honey-oak', 'Honey Oak', 'Golden honey tones with a classic, timeless feel.', '#B07A45'),
+           ('products/lvp-weathered-grey', 'Weathered Grey', 'Grey-washed oak for a cool, contemporary look.', '#8E8A84')]),
+]
+PFAQ = [
+ ('Do you sell products without installation?', 'Yes. You can buy UV marble sheets, fluted wall panels and LVP flooring for your own installer, or we can supply and install them for you.'),
+ ('Can I see the colours in person?', 'Yes. Visit us at 597 Jackson Ave in Winnipeg or ask us to bring samples when we visit your home.'),
+ ('Are UV marble sheets waterproof?', 'Yes. The sheets have a sealed, UV-cured surface that is waterproof and easy to clean, which makes them suitable for bathrooms, showers and kitchen backsplashes.'),
+ ('Can fluted panels and marble sheets be combined?', 'Absolutely. Many of our feature walls combine a marble sheet centre with fluted panels on each side and LED lighting.'),
+ ('Is LVP flooring good for basements?', 'Yes. LVP has a waterproof core, so it is a popular choice for basements, kitchens and busy family spaces.'),
+ ('Do you deliver?', 'Yes, we deliver across Winnipeg. Ask us about delivery to your area when you get in touch.'),
+]
+
+def avg(src):
+    with _PI.open(os.path.join(OUT, 'assets/img', src + '.jpg')) as im:
+        w, h = im.size
+        c = im.convert('RGB').crop((w // 6, h // 6, w - w // 6, h - h // 6)).resize((1, 1), _PI.BOX).getpixel((0, 0))
+    return '#%02X%02X%02X' % tuple(int(v * .82) for v in c)
+
 def build_products():
     r = ''
-    blocks = ''
-    details = {
-     'flooring': ['Warm oaks, natural tones and modern greys', 'Laminate and wood-look options', 'Trims, transitions and underlay'],
-     'uv-marble-sheets': ['White, grey, black and gold-vein marble looks', 'Feature walls, backsplashes and showers', 'High-gloss, waterproof and easy to clean'],
-     'spc-flooring': ['100% waterproof rigid core', 'Click-lock installation', 'Ideal for basements, kitchens and bathrooms'],
-     'kitchen-cabinets': ['High-gloss, matte and wood-look doors', 'Coordinated backsplashes and handles', 'Under-cabinet LED lighting'],
-     'wall-panels': ['Fluted and slatted wood-look panels', 'Acoustic panels for quieter rooms', 'Oak, walnut, grey and charcoal finishes'],
-     'lighting-fixtures': ['LED strips, pendants, sconces and backlit mirrors', 'Modern switches and electrical fittings', 'Faucets, shower systems and vanity fixtures'],
-     'furnishings': ['Floating media consoles', 'Accent furniture and decor', 'Finishing pieces to complete a room'],
-    }
-    for pid, name, desc, im in PRODUCTS:
-        sc = ''.join(f'<li>{x}</li>' for x in details[pid])
-        blocks += f'''<div class="svc-detail" id="{pid}">
-  <div class="t"><h2>{name}</h2><p class="who">Supply only, or supply and installation.</p></div>
-  <div class="d"><p>{desc}</p><h4>Highlights</h4><ul>{sc}</ul><p style="margin-top:22px"><a href="contact.html">Ask about {name.lower()}</a></p></div>
-  <div class="m"><figure>{img(im, name + ' from ' + BIZ, r)}</figure></div>
-</div>'''
-    chips = ''.join(f'<span>{x}</span>' for x in ['Flooring', 'UV marble sheets', 'SPC flooring', 'Kitchen cabinets', 'Acoustic wall panels', 'Decorative wall panels', 'Lighting', 'Electrical fixtures', 'Plumbing fixtures', 'Home furnishings'])
-    body = f'''<section class="page-hero">
-  <div class="wrap">
-    <h1>Premium materials for modern spaces</h1>
-    <p class="lead">Everything you need to finish a room in one place, chosen for quality, durability and modern style, at prices that make sense.</p>
-    <div class="chips">{chips}</div>
-  </div>
+    tabs = ''.join(f'<li><a href="#{g["id"]}"><span class="n">{i:02d}</span><b>{g["name"]}</b><em>{g["count"]}</em></a></li>' for i, g in enumerate(RANGES, 1))
+    cards = ''
+    for i, g in enumerate(RANGES, 1):
+        fl = ''.join(f'<div class="pp-float f-{k}" data-speed="{0.06 + 0.04 * j:.2f}"><div class="bob">{img(s, g["name"] + " from " + BIZ, r, cls="fx", sizes="(max-width: 900px) 50vw, 25vw")}</div></div>' for j, (s, k) in enumerate(g['floats']))
+        cards += f'''<article class="pp-card t-{g["tone"]} n{len(g["floats"])}">
+  <div class="pp-card-top"><span class="n">{i:02d}</span><h3>{g["name"]}</h3></div>
+  <div class="pp-stage">{fl}</div>
+  <div class="pp-pills"><a class="pill" href="#{g["id"]}">Discover</a><span class="pill soft">{g["count"]}</span><a class="pill solid" href="{r}contact.html">Get a quote</a></div>
+</article>'''
+    sections = ''
+    for i, g in enumerate(RANGES, 1):
+        st = ''.join(f'<span class="sticker s{j}">{x}</span>' for j, x in enumerate(g['stickers']))
+        band_cls = {'ink': 'section ink', 'gold': 'section pp-gold', 'stone': 'section stone'}[g['tone']]
+        gal = ''.join(f'<figure class="g{j}">{img(s, g["name"] + " from " + BIZ, r)}</figure>' for j, s in enumerate(g['gallery']))
+        acc = ''.join(f'<details class="acc{j % 2}"><summary>{q}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>' for j, (q, a) in enumerate(g['acc']))
+        cols = ''.join(f'''<button class="swatch" type="button" data-name="{e(n)}" data-desc="{e(dsc)}" data-img="{r}assets/img/{s}.jpg" data-bg="{avg(s)}" data-range="{g["name"]}"><span class="sw">{img(s, n, r, cls="fx", sizes="160px")}</span><b>{n}</b><span class="plus" aria-hidden="true"></span></button>''' for s, n, dsc, bg in g['colours'])
+        sections += f'''<section class="{band_cls} pp-band" id="{g["id"]}">
+  <div class="wrap"><p class="pp-kicker">{i:02d} / {g["count"]}</p><h2 class="pp-giant">{g["name"]}</h2></div>
+  <div class="stickers" aria-hidden="true">{st}</div>
 </section>
-<section class="section tight" style="padding-top:0">
-  <div class="wrap">{product_cards(r)}</div>
-</section>
-<section class="section dark">
+<section class="section pp-detail">
   <div class="wrap">
-    <div class="section-head"><h2 class="rise">Why buy from Sleek</h2></div>
-    <div class="steps">
-      <div class="step"><h3>Delivery in Winnipeg</h3><p>Materials delivered to your home or job site.</p></div>
-      <div class="step"><h3>Professional installation</h3><p>Supply only, or let our team install for a flawless finish.</p></div>
-      <div class="step"><h3>Quality materials</h3><p>Modern, durable products chosen for real homes and businesses.</p></div>
-      <div class="step"><h3>Excellent customer service</h3><p>Honest advice on what will work best in your space.</p></div>
+    <div class="pp-gallery">{gal}</div>
+    <div class="pp-info">
+      <div class="pp-intro"><h3>{g["name"]}</h3><p class="lead">{g["lead"]}</p><div class="btn-row"><a class="btn" href="{r}contact.html">Get a quote</a><a class="btn ghost" href="tel:{PHONES[0][1]}">Call {PHONES[0][0]}</a></div></div>
+      <div class="pp-acc">{acc}</div>
     </div>
+    <div class="pp-colours"><h4>Choose your {"colour" if "colour" in g["count"] else "finish"} <span>{g["count"]}</span></h4><div class="swatches">{cols}</div></div>
+  </div>
+</section>'''
+    loop = ''.join(f'<a class="mq-item" href="{"#" + pid if pid in [g["id"] for g in RANGES] else r + "contact.html"}"><figure>{img(im, name + " from " + BIZ, r, cls="fx", sizes="320px")}</figure><b>{name}</b></a>' for pid, name, desc, im in PRODUCTS)
+    pfaq = '<div class="faq">' + ''.join(f'<details><summary>{q}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>' for q, a in PFAQ) + '</div>'
+    sub = ''.join(f'<a href="#{g["id"]}">{g["short"]}</a>' for g in RANGES)
+    body = f'''<section class="page-hero pp-hero">
+  <div class="wrap">
+    <h1 class="pp-word" aria-label="Products">{''.join(f'<span style="--i:{i}" aria-hidden="true">{c}</span>' for i, c in enumerate('PRODUCTS'))}</h1>
+    <p class="pp-tag">Premium materials for modern spaces &middot; Winnipeg</p>
   </div>
 </section>
-<section class="section" style="padding-bottom:0">
-  <div class="wrap">{blocks}</div>
+<section class="section pp-list">
+  <div class="wrap pp-grid">
+    <aside class="pp-side">
+      <p class="lead">Everything you need to finish a room, chosen for quality, durability and modern style at prices that make sense. Supply only, or supply and installation by our team.</p>
+      <div class="pp-tabs"><div class="pp-tabs-head"><span>Our ranges</span><span>{len(RANGES)}</span></div><ol>{tabs}</ol><a class="pp-tabs-foot" href="{r}contact.html">Ask about a product {ARROW}</a></div>
+    </aside>
+    <div class="pp-cards">{cards}</div>
+  </div>
 </section>
-{cta_band(r, 'stone', 'Looking for a specific product?', 'Call or email us with what you need. We will confirm availability, finishes and pricing, and arrange delivery or installation.')}'''
-    page('products.html', f'Products & Materials | {BIZ}', 'Flooring, UV marble sheets, SPC flooring, kitchen cabinets, acoustic and decorative wall panels, lighting, electrical and plumbing fixtures in Winnipeg.', 'products.html', body, r)
+{sections}
+<section class="section stone-2 pp-faq">
+  <div class="wrap grid">
+    <div style="grid-column:1/6"><h2 class="pp-giant sm">FAQ</h2><p class="muted" style="margin-top:18px;max-width:32ch">Still unsure? Call {PHONES[0][0]} or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>
+    <div style="grid-column:6/13">{pfaq}</div>
+  </div>
+</section>
+<section class="section pp-more">
+  <div class="wrap"><h2 class="pp-giant sm">Sleek products</h2></div>
+  <div class="marquee"><div class="mq-track">{loop}{loop.replace('<a class="mq-item"', '<a class="mq-item" aria-hidden="true" tabindex="-1"')}</div></div>
+</section>
+{cta_band(r, 'ink', 'Looking for a specific product?', 'Call or email us with what you need. We will confirm availability, colours and pricing, and arrange delivery or installation.')}
+<nav class="pp-subnav" aria-label="Product ranges">{sub}<a class="q" href="{r}contact.html">Get a quote</a></nav>
+<div class="pp-modal" id="pp-modal" role="dialog" aria-modal="true" aria-labelledby="pp-m-name" hidden>
+  <div class="pp-m-in"><figure class="pp-m-img"><img src="" alt=""></figure><div class="pp-m-txt"><p class="pp-kicker" id="pp-m-range"></p><h2 class="pp-giant" id="pp-m-name"></h2><p class="lead" id="pp-m-desc"></p><div class="btn-row"><a class="btn" href="{r}contact.html">Get a quote</a><button class="btn ghost pp-close" type="button">Close</button></div></div></div>
+</div>'''
+    extra = '<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">\n'
+    page('products.html', f'Products: UV Marble Sheets, Fluted Wall Panels and LVP Flooring | {BIZ}', 'UV marble sheets in 5 colours, fluted wall panels in 5 finishes and LVP flooring in 4 finishes, plus kitchen cabinets, lighting and fixtures in Winnipeg. Supply and installation.', 'products.html', body, r, extra_head=extra)
+
 
 # ================================================================== ABOUT
 def build_about():
@@ -569,7 +649,7 @@ def build_about():
     <div style="grid-column:1/5"><span class="eyebrow">Our mission</span><h2 class="rise">Quality, affordability and modern luxury</h2></div>
     <div style="grid-column:6/13">
       <p class="lead wide">Our mission is to bring quality, affordability, and modern luxury to every space.</p>
-      <p class="measure">We specialize in flooring, UV marble sheets, SPC flooring, kitchen cabinets, acoustic and decorative wall panels, lighting, electrical and plumbing fixtures, and modern home furnishings. Because we supply the materials as well as install them, we can offer premium finishes at fair prices, and stand behind the result from the first idea to the final walkthrough.</p>
+      <p class="measure">We specialize in UV marble sheets, fluted wall panels, LVP flooring, kitchen cabinets, acoustic and decorative wall panels, lighting, electrical and plumbing fixtures, and modern home furnishings. Because we supply the materials as well as install them, we can offer premium finishes at fair prices, and stand behind the result from the first idea to the final walkthrough.</p>
     </div>
   </div>
 </section>
