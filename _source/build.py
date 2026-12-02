@@ -8,6 +8,16 @@ ADDR1, ADDR2 = '597 Jackson Ave', 'Winnipeg, Manitoba, Canada'
 PHONES = [('+1 (431) 588-6789', '+14315886789'), ('+1 (431) 388-9220', '+14313889220'), ('+1 (204) 698-6006', '+12046986006')]
 EMAIL = 'sleekhomereno@gmail.com'
 MAP_Q = '597+Jackson+Ave,+Winnipeg,+MB,+Canada'
+SOCIAL = [
+ ('Facebook', 'https://www.facebook.com/profile.php?id=61596311229442',
+  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.1 23.7v-8H6.6V12h2.5v-1.6c0-4.1 1.8-6 5.9-6 .8 0 2.1.2 2.6.3v3.3h-1.4c-1.6 0-2.3.6-2.3 2.2V12h3.6l-.6 3.7h-3V24C19.4 23.2 24 18.2 24 12 24 5.4 18.6 0 12 0S0 5.4 0 12c0 5.6 3.9 10.4 9.1 11.7Z"/></svg>'),
+ ('Instagram', 'https://www.instagram.com/sleek_homedesign/',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg>'),
+ ('TikTok', 'https://www.tiktok.com/@sleek_homedesign',
+  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.5 0h3.9c.1 1.5.6 3.1 1.8 4.2 1.1 1.1 2.7 1.6 4.2 1.8V10c-1.4 0-2.9-.3-4.2-1-.6-.3-1.1-.6-1.6-.9v8.7c-.1 1.4-.5 2.8-1.4 3.9-1.3 1.9-3.6 3.2-5.9 3.2-1.4.1-2.9-.3-4.1-1-2-1.2-3.4-3.4-3.7-5.7v-1.5c.2-1.9 1.1-3.7 2.6-5 1.7-1.4 4-2.1 6.2-1.7v4.4c-1-.3-2.2-.2-3 .4-.6.4-1.1 1-1.4 1.8-.2.5-.1 1.1-.1 1.6.2 1.6 1.8 3 3.5 2.9 1.1 0 2.2-.7 2.8-1.6.2-.3.4-.7.4-1.1.1-1.8.1-3.6.1-5.4V0Z"/></svg>'),
+]
+def social_links(cls='social'):
+    return f'<div class="{cls}">' + ''.join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n} (opens in a new tab)">{ic}</a>' for n, u, ic in SOCIAL) + '</div>'
 e = html.escape
 
 ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
@@ -161,6 +171,7 @@ def header(active, r):
   <a href="{r}index.html">Home</a>{mlinks}
   <div class="meta">
     <p>{ADDR1}, {ADDR2}<br>{phones}<br><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    {social_links()}
   </div>
 </nav>
 '''
@@ -171,7 +182,7 @@ def footer(r):
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div class="top">
-      <div class="mark"><img src="{r}assets/img/logo-white.png" alt="{BIZ}" width="1333" height="720" loading="lazy"><p>Modern home design, renovation solutions and premium construction materials.</p></div>
+      <div class="mark"><img src="{r}assets/img/logo-white.png" alt="{BIZ}" width="1333" height="720" loading="lazy"><p>Modern home design, renovation solutions and premium construction materials.</p>{social_links()}</div>
       <div class="col wide"><b>{BIZ}</b><p>{ADDR1}<br>{ADDR2}</p><a class="gold-link" href="https://www.google.com/maps/search/?api=1&amp;query={MAP_Q}" target="_blank" rel="noopener" style="margin-top:12px">Get directions</a></div>
       <div class="col wide"><b>Contact</b>{phones}<a href="mailto:{EMAIL}">{EMAIL}</a></div>
       <div class="col"><b>Explore</b>{explore}</div>
@@ -374,7 +385,7 @@ def build_home():
           "description": "Modern home design, renovation solutions and premium construction materials in Winnipeg, Manitoba.",
           "telephone": [t for _, t in PHONES], "email": EMAIL, "image": "assets/img/living-room-marble-oak.jpg", "logo": "assets/img/logo-ink.png",
           "address": {"@type": "PostalAddress", "streetAddress": ADDR1, "addressLocality": "Winnipeg", "addressRegion": "MB", "addressCountry": "CA"},
-          "areaServed": {"@type": "City", "name": "Winnipeg"}, "slogan": "Modern Living. Beautiful Spaces."}
+          "areaServed": {"@type": "City", "name": "Winnipeg"}, "slogan": "Modern Living. Beautiful Spaces.", "sameAs": [u for _, u, _ in SOCIAL]}
     extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n'
     page('index.html', f'{BIZ} | Modern Renovation & Premium Materials in Winnipeg',
          'Modern home design, renovation and premium materials in Winnipeg: UV marble sheets, fluted wall panels, LVP flooring, kitchen cabinets, wall panels, lighting and fixtures.',
@@ -725,6 +736,7 @@ def build_contact():
         <div><b>Phone</b><p>{phones}</p></div>
         <div><b>Email</b><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
         <div><b>Service area</b><p>Winnipeg, Manitoba, with delivery in Winnipeg.</p></div>
+        <div><b>Follow us</b>{social_links('social dark-ic')}</div>
       </div>
     </div>
   </div>

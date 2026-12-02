@@ -985,3 +985,15 @@ body.js .reveal.in{clip-path:inset(0 0 0 0 round var(--rad))}
 .cta .a{justify-items:start}
 .cta .a .btn{width:auto;justify-self:start}
 @media (max-width:600px){.cta .a .btn,.contact-grid .btn{width:auto}}
+/* social links */
+.social{display:flex;gap:10px;margin-top:22px}
+.social a{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);color:var(--white);border:1px solid rgba(255,255,255,.18);transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.social a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:translateY(-2px)}
+.social svg{width:19px;height:19px}
+.social.dark-ic{margin-top:8px}
+.social.dark-ic a{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.mobile-nav .meta .social a{display:inline-flex;width:48px;height:48px;padding:0;border:1px solid rgba(255,255,255,.2)}
+.site-footer .social svg{width:19px;height:19px}
+.contact-info .social{padding:0;background:none;border-radius:0}
+.mobile-nav .meta a{font-family:var(--font);text-transform:none;font-size:inherit;line-height:inherit;letter-spacing:0}
+.mobile-nav .meta .social{margin-top:20px}
