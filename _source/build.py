@@ -141,9 +141,8 @@ def head(title, desc, r, extra=''):
 <meta property="og:image" content="{r}assets/img/living-room-marble-oak.jpg">
 <link rel="icon" href="{r}assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{r}assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@500;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="{r}assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{r}assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}css/style.css">
 {extra}</head>
 '''
@@ -156,8 +155,8 @@ def header(active, r):
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="{r}index.html" aria-label="{BIZ} home">
-      <img class="logo-dark" src="{r}assets/img/logo-mark-ink.png" alt="" width="1275" height="537">
-      <img class="logo-light" src="{r}assets/img/logo-mark-white.png" alt="" width="1275" height="537">
+      <img class="logo-dark" src="{r}assets/img/logo-mark-ink.webp" alt="" width="360" height="152">
+      <img class="logo-light" src="{r}assets/img/logo-mark-white.webp" alt="" width="360" height="152">
       <span class="wordmark" aria-hidden="true"><b>HOME DESIGN</b><span>&amp; RENOVATION</span></span>
     </a>
     <nav class="nav" aria-label="Primary">
@@ -182,7 +181,7 @@ def footer(r):
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div class="top">
-      <div class="mark"><img src="{r}assets/img/logo-white.png" alt="{BIZ}" width="1333" height="720" loading="lazy"><p>Modern home design, renovation solutions and premium construction materials.</p>{social_links()}</div>
+      <div class="mark"><img src="{r}assets/img/logo-white.webp" alt="{BIZ}" width="660" height="356" loading="lazy" decoding="async"><p>Modern home design, renovation solutions and premium construction materials.</p>{social_links()}</div>
       <div class="col wide"><b>{BIZ}</b><p>{ADDR1}<br>{ADDR2}</p><a class="gold-link" href="https://www.google.com/maps/search/?api=1&amp;query={MAP_Q}" target="_blank" rel="noopener" style="margin-top:12px">Get directions</a></div>
       <div class="col wide"><b>Contact</b>{phones}<a href="mailto:{EMAIL}">{EMAIL}</a></div>
       <div class="col"><b>Explore</b>{explore}</div>
@@ -207,15 +206,21 @@ from PIL import Image as _PI
 _DIM = {}
 def dims(src):
     if src not in _DIM:
-        with _PI.open(os.path.join(OUT, 'assets/img', src + '.jpg')) as im: _DIM[src] = im.size
+        with _PI.open(os.path.join(OUT, 'assets/img', src + '.webp')) as im: _DIM[src] = im.size
     return _DIM[src]
+
+def srcset_of(src, r):
+    W, H = dims(src)
+    out = []
+    for d, w in (('m/', 800), ('l/', 1200)):
+        if W > w + 20 and os.path.exists(os.path.join(OUT, 'assets/img', d + src + '.webp')): out.append(f'{r}assets/img/{d}{src}.webp {w}w')
+    return ', '.join(out + [f'{r}assets/img/{src}.webp {W}w'])
 
 def img(src, alt, r, cls='fx reveal', w=None, h=None, lazy=True, sizes='(max-width: 900px) 100vw, 50vw'):
     W, H = dims(src)
-    mw = min(W, 800)
-    srcset = (f'{r}assets/img/m/{src}.jpg {mw}w, ' + (f'{r}assets/img/l/{src}.jpg 1200w, ' if W > 1250 else '') + f'{r}assets/img/{src}.jpg {W}w') if W > 820 else ''
+    srcset = srcset_of(src, r) if W > 820 else ''
     ss = f' srcset="{srcset}" sizes="{sizes}"' if srcset else ''
-    return f'<img class="{cls}" src="{r}assets/img/{src}.jpg"{ss} alt="{e(alt)}" width="{W}" height="{H}"' + (' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"') + '>'
+    return f'<img class="{cls}" src="{r}assets/img/{src}.webp"{ss} alt="{e(alt)}" width="{W}" height="{H}"' + (' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"') + '>'
 
 def contact_lines(r=''):
     phones = '<br>'.join(f'<a href="tel:{t}">{d}</a>' for d, t in PHONES)
@@ -228,7 +233,7 @@ def tile(p, cls, r, extra_attr=''):
 </a>'''
 
 def svc_item(href, h, p):
-    return f'<li><a href="{href}"><div><h4>{h}</h4><p>{p}</p></div>{ARROW}</a></li>'
+    return f'<li><a href="{href}"><div><h3>{h}</h3><p>{p}</p></div>{ARROW}</a></li>'
 
 def cta_band(r, cls='', title='Tell us about your project', lead='A short conversation is enough to understand your space, your style and your budget. We will tell you honestly what we can do and what it will take.', panel=False):
     pc = 'panel ' if panel else ''
@@ -379,7 +384,7 @@ def build_home():
           "telephone": [t for _, t in PHONES], "email": EMAIL, "image": "assets/img/living-room-marble-oak.jpg", "logo": "assets/img/logo-ink.png",
           "address": {"@type": "PostalAddress", "streetAddress": ADDR1, "addressLocality": "Winnipeg", "addressRegion": "MB", "addressCountry": "CA"},
           "areaServed": {"@type": "City", "name": "Winnipeg"}, "slogan": "Modern Living. Beautiful Spaces.", "sameAs": [u for _, u, _ in SOCIAL]}
-    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n'
+    extra = f'<link rel="preload" as="image" href="assets/img/living-room-marble-oak.webp" imagesrcset="{srcset_of("living-room-marble-oak", "")}" imagesizes="100vw" fetchpriority="high">\n<script type="application/ld+json">{json.dumps(ld)}</script>\n'
     page('index.html', f'{BIZ} | Modern Renovation & Premium Materials in Winnipeg',
          'Modern home design, renovation and premium materials in Winnipeg: UV marble sheets, fluted wall panels, LVP flooring, kitchen cabinets, wall panels, lighting and fixtures.',
          'index.html', body, r, main_cls='main flush', extra_head=extra)
@@ -412,8 +417,8 @@ def build_projects():
             tall = ' tall' if ah > aw * 0.9 else ''
             compare = f'''<figure class="full{tall}" style="background:none">
   <div class="compare" style="--pos:50%;aspect-ratio:{aw}/{ah}">
-    <img class="after" src="{r}assets/img/{p[4]}-after.jpg" srcset="{r}assets/img/m/{p[4]}-after.jpg 800w, {r}assets/img/l/{p[4]}-after.jpg 1200w, {r}assets/img/{p[4]}-after.jpg 1600w" sizes="(max-width: 900px) 100vw, 60vw" alt="{e(p[1])} after renovation" loading="lazy">
-    <img class="before" src="{r}assets/img/{p[4]}-before.jpg" srcset="{r}assets/img/m/{p[4]}-before.jpg 800w, {r}assets/img/l/{p[4]}-before.jpg 1200w, {r}assets/img/{p[4]}-before.jpg 1600w" sizes="(max-width: 900px) 100vw, 60vw" alt="{e(p[1])} before renovation" loading="lazy">
+    <img class="after" src="{r}assets/img/{p[4]}-after.webp" srcset="{srcset_of(p[4] + '-after', r)}" sizes="(max-width: 900px) 100vw, 60vw" alt="{e(p[1])} after renovation" loading="lazy" decoding="async">
+    <img class="before" src="{r}assets/img/{p[4]}-before.webp" srcset="{srcset_of(p[4] + '-before', r)}" sizes="(max-width: 900px) 100vw, 60vw" alt="{e(p[1])} before renovation" loading="lazy" decoding="async">
     <span class="bar"></span><span class="knob">{KNOB}</span><span class="tag b">Before</span><span class="tag a">After</span>
     <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
   </div>
@@ -437,7 +442,7 @@ def build_projects():
     <div class="t"><p class="lead">{e(p[6])}</p></div>
     <div class="d">
       <dl><dt>Project</dt><dd>{e(p[2])}</dd><dt>Materials</dt><dd>{e(p[8])}</dd><dt>Service</dt><dd>Design, supply and installation</dd></dl>
-      <h4>Scope of work</h4>
+      <h2 class="sub">Scope of work</h2>
       <ul class="highlights">{scope}</ul>
     </div>
   </div>
@@ -492,7 +497,7 @@ def build_services():
         sc = ''.join(f'<li>{x}</li>' for x in scope)
         blocks += f'''<div class="svc-detail" id="{sid}">
   <div class="t"><span class="svc-n">{i + 1:02d}</span><h2>{t}</h2><p class="who">{who}</p></div>
-  <div class="d">{ps}<h4>Typical scope</h4><ul>{sc}</ul></div>
+  <div class="d">{ps}<h3>Typical scope</h3><ul>{sc}</ul></div>
   <div class="m"><figure>{img(im, t + ' by ' + BIZ, r)}</figure></div>
 </div>'''
     body = f'''{word_hero('SERVICES', 'Design &middot; Supply &middot; Installation &middot; Winnipeg', 'Whether you are updating one wall or a whole floor, you work with one team that designs, supplies and installs, using premium materials from our own range.')}
@@ -576,14 +581,14 @@ def range_cards(r, base=''):
     for i, g in enumerate(RANGES, 1):
         fl = ''.join(f'<div class="pp-float f-{k}" data-speed="{0.06 + 0.04 * j:.2f}"><div class="bob">{img(s, g["name"] + " from " + BIZ, r, cls="fx", sizes="(max-width: 900px) 50vw, 25vw")}</div></div>' for j, (s, k) in enumerate(g['floats']))
         cards += f'''<article class="pp-card t-{g["tone"]} n{len(g["floats"])}">
-  <div class="pp-card-top"><span class="n">{i:02d}</span><h3>{g["name"]}</h3></div>
+  <div class="pp-card-top"><span class="n">{i:02d}</span><h2>{g["name"]}</h2></div>
   <div class="pp-stage">{fl}</div>
   <div class="pp-pills"><a class="pill" href="{base}#{g["id"]}">Discover</a><span class="pill soft">{g["count"]}</span><a class="pill solid" href="{r}contact.html">Get a quote</a></div>
 </article>'''
     return cards
 
 def avg(src):
-    with _PI.open(os.path.join(OUT, 'assets/img', src + '.jpg')) as im:
+    with _PI.open(os.path.join(OUT, 'assets/img', src + '.webp')) as im:
         w, h = im.size
         c = im.convert('RGB').crop((w // 6, h // 6, w - w // 6, h - h // 6)).resize((1, 1), _PI.BOX).getpixel((0, 0))
     return '#%02X%02X%02X' % tuple(int(v * .82) for v in c)
@@ -598,7 +603,7 @@ def build_products():
         band_cls = {'ink': 'section ink', 'gold': 'section pp-gold', 'stone': 'section stone'}[g['tone']]
         gal = ''.join(f'<figure class="g{j}">{img(s, g["name"] + " from " + BIZ, r)}</figure>' for j, s in enumerate(g['gallery']))
         acc = ''.join(f'<details class="acc{j % 2}"><summary>{q}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>' for j, (q, a) in enumerate(g['acc']))
-        cols = ''.join(f'''<button class="swatch" type="button" data-name="{e(n)}" data-desc="{e(dsc)}" data-img="{r}assets/img/{s}.jpg" data-bg="{avg(s)}" data-range="{g["name"]}"><span class="sw">{img(s, n, r, cls="fx", sizes="160px")}</span><b>{n}</b><span class="plus" aria-hidden="true"></span></button>''' for s, n, dsc, bg in g['colours'])
+        cols = ''.join(f'''<button class="swatch" type="button" data-name="{e(n)}" data-desc="{e(dsc)}" data-img="{r}assets/img/{s}.webp" data-bg="{avg(s)}" data-range="{g["name"]}"><span class="sw">{img(s, "", r, cls="fx", sizes="160px")}</span><b>{n}</b><span class="plus" aria-hidden="true"></span></button>''' for s, n, dsc, bg in g['colours'])
         sections += f'''<section class="{band_cls} pp-band" id="{g["id"]}">
   <div class="wrap"><p class="pp-kicker">{i:02d} / {g["count"]}</p><h2 class="pp-giant">{g["name"]}</h2></div>
   <div class="stickers" aria-hidden="true">{st}</div>
@@ -610,7 +615,7 @@ def build_products():
       <div class="pp-intro"><h3>{g["name"]}</h3><p class="lead">{g["lead"]}</p><div class="btn-row"><a class="btn" href="{r}contact.html">Get a quote</a><a class="btn ghost" href="tel:{PHONES[0][1]}">Call {PHONES[0][0]}</a></div></div>
       <div class="pp-acc">{acc}</div>
     </div>
-    <div class="pp-colours"><h4>Choose your {"colour" if "colour" in g["count"] else "finish"} <span>{g["count"]}</span></h4><div class="swatches">{cols}</div></div>
+    <div class="pp-colours"><h3>Choose your {"colour" if "colour" in g["count"] else "finish"} <span>{g["count"]}</span></h3><div class="swatches">{cols}</div></div>
   </div>
 </section>'''
     loop = ''.join(f'<a class="mq-item" href="{"#" + pid if pid in [g["id"] for g in RANGES] else r + "contact.html"}"><figure>{img(im, name + " from " + BIZ, r, cls="fx", sizes="320px")}</figure><b>{name}</b></a>' for pid, name, desc, im in PRODUCTS)
