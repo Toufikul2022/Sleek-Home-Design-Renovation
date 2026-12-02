@@ -30,6 +30,25 @@
   window.addEventListener('load', onTheme);
   themeCheck();
 
+  /* ---------- Giant words (page titles, footer) fit the full width exactly ---------- */
+  var fits = [].slice.call(d.querySelectorAll('.fit')), fitW = 0;
+  function fitAll() {
+    fits.forEach(function (f) {
+      var box = f.parentNode, W = box.clientWidth;
+      if (!W) return;
+      f.style.fontSize = '100px';
+      var w = f.getBoundingClientRect().width;
+      if (w) f.style.fontSize = (100 * W / w * 0.995).toFixed(2) + 'px';
+    });
+    fitW = window.innerWidth;
+  }
+  if (fits.length) {
+    fitAll();
+    window.addEventListener('resize', function () { if (window.innerWidth !== fitW) fitAll(); });
+    window.addEventListener('load', fitAll);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(fitAll);
+  }
+
   /* ---------- Mobile menu ---------- */
   var mb = d.querySelector('.menu-btn');
   if (mb) {

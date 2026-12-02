@@ -133,7 +133,7 @@ def head(title, desc, r, extra=''):
 <link rel="apple-touch-icon" href="{r}assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@500;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}css/style.css">
 {extra}</head>
 '''
@@ -176,6 +176,7 @@ def footer(r):
       <div class="col wide"><b>Contact</b>{phones}<a href="mailto:{EMAIL}">{EMAIL}</a></div>
       <div class="col"><b>Explore</b>{explore}</div>
     </div>
+    <div class="foot-word" aria-hidden="true"><span class="fit" style="--n:10">SLEEK HOME</span></div>
     <div class="bottom"><span>&copy; <span data-year>2026</span> {BIZ}. All rights reserved.</span><span>Winnipeg, Manitoba</span></div>
   </div>
 </footer>
@@ -229,6 +230,30 @@ def cta_band(r, cls='', title='Tell us about your project', lead='A short conver
     </div>
   </div>
 </section>'''
+
+def word_hero(word, tag, lead='', after=''):
+    letters = ''.join(f'<span style="--i:{i}">{"&nbsp;" if c == " " else c}</span>' for i, c in enumerate(word))
+    lead_html = f'<p class="lead pp-lead">{lead}</p>' if lead else ''
+    return f'''<section class="page-hero pp-hero">
+  <div class="wrap">
+    <h1 class="pp-word" aria-label="{e(word.title())}"><span class="fit" aria-hidden="true" style="--n:{len(word)}">{letters}</span></h1>
+    <p class="pp-tag">{tag}</p>
+    {lead_html}{after}
+  </div>
+</section>'''
+
+def stickers(items):
+    return '<div class="stickers" aria-hidden="true">' + ''.join(f'<span class="sticker s{j}">{x}</span>' for j, x in enumerate(items)) + '</div>'
+
+def ticker(items, cls=''):
+    row = ''.join(f'<span>{x}</span><i>&#10022;</i>' for x in items)
+    return f'<div class="ticker {cls}" aria-hidden="true"><div class="tk-track">{row}{row}</div></div>'
+
+def subnav(label, links, r=''):
+    a = ''.join(f'<a href="#{h}"><span class="lg">{l}</span><span class="sm">{sh}</span></a>' for h, l, sh in links)
+    return f'<nav class="pp-subnav" aria-label="{label}">{a}<a class="q" href="{r}contact.html"><span class="lg">Get a quote</span><span class="sm">Quote</span></a></nav>'
+
+TICKER = ['UV marble sheets', 'Fluted wall panels', 'LVP flooring', 'Kitchen cabinets', 'Lighting &amp; fixtures', 'Design', 'Supply', 'Installation']
 
 PRODUCTS = [
  ('uv-marble-sheets', 'UV Marble Sheets', 'High-gloss, marble-look wall sheets for feature walls, backsplashes and bathrooms. Lightweight, waterproof and quick to install. Five colours available.', 'products/uv-marble-range'),
@@ -284,21 +309,20 @@ def build_home():
     <p class="lead">{BIZ} is your Winnipeg destination for modern home design, renovation solutions and premium construction materials, from flooring and UV marble sheets to kitchen cabinets, wall panels, lighting and fixtures.</p>
     <div class="btn-row"><a class="btn" href="contact.html">Start a project</a><a class="btn ghost" href="work.html">See our work</a></div>
   </div>
+  {ticker(TICKER, 'on-hero')}
 </section>
-<section class="panel section">
-  <div class="wrap grid">
-    <div style="grid-column:1/5" class="facts-col">
+<section class="panel section pp-gold mission">
+  {stickers(['Design', 'Supply', 'Install', 'Winnipeg'])}
+  <div class="wrap">
+    <span class="eyebrow">Our mission</span>
+    <h2 class="pp-giant mission-t">Quality, affordability &amp; modern luxury in every space</h2>
+    <div class="mission-grid">
       <ul class="facts">
-        <li><b>Design, supply and installation</b>One team from the first idea to the final fixture. We help you design the space, supply the materials and install them.</li>
-        <li><b>Premium materials in one place</b>UV marble sheets, fluted wall panels, LVP flooring, kitchen cabinets, acoustic and decorative wall panels, lighting, electrical and plumbing fixtures, and modern furnishings.</li>
+        <li><b>Design, supply and installation</b>One team from the first idea to the final fixture.</li>
+        <li><b>Premium materials in one place</b>UV marble sheets, fluted wall panels, LVP flooring, cabinets, lighting and fixtures.</li>
         <li><b>Winnipeg, Manitoba</b>Based at {ADDR1}, with delivery across Winnipeg.</li>
       </ul>
-    </div>
-    <div style="grid-column:6/13">
-      <span class="eyebrow">Our mission</span>
-      <p class="lead wide rise">Our mission is to bring quality, affordability, and modern luxury to every space.</p>
-      <p class="measure">We specialize in transforming everyday rooms into modern, beautifully finished spaces: marble feature walls, fluted panels, new floors, kitchens, bathrooms and staircases, for homes and businesses alike. Because we supply the materials ourselves, you get premium finishes at fair prices, matched and installed by people who know the products inside out.</p>
-      <a class="btn ghost" href="about.html">About Sleek</a>
+      <div class="mission-c"><p>We transform everyday rooms into modern, beautifully finished spaces for homes and businesses. Because we supply the materials ourselves, you get premium finishes at fair prices, installed by people who know the products inside out.</p><a class="btn" href="about.html">About Sleek</a></div>
     </div>
   </div>
 </section>
@@ -314,10 +338,11 @@ def build_home():
     <div class="work">{tiles}</div>
   </div>
 </section>
-<section class="panel section stone" id="products">
+<section class="panel section stone-2" id="products">
   <div class="wrap">
     <div class="section-head"><h2 class="rise">Premium materials, ready for your project</h2><a class="text-link" href="products.html">All products</a></div>
-    {product_cards(r, PRODUCTS[:6])}
+    <div class="pp-cards row3">{range_cards(r, 'products.html')}</div>
+    <div class="also"><span>Also available</span><a class="pill line" href="contact.html">Kitchen cabinets</a><a class="pill line" href="contact.html">Lighting &amp; electrical</a><a class="pill line" href="contact.html">Plumbing fixtures</a><a class="pill line" href="contact.html">Home furnishings</a></div>
   </div>
 </section>
 <section class="panel section dark">
@@ -360,13 +385,7 @@ def build_work():
     r = ''
     tiles = ''.join(tile(p, f'p{(i % 6) + 1}', r, f' data-cat="{p[3]}"') for i, p in enumerate(P))
     fbtns = ''.join(f'<button type="button" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{v}</button>' for k, v in CATS)
-    body = f'''<section class="page-hero">
-  <div class="wrap">
-    <h1>Selected work</h1>
-    <p class="lead">Living rooms, kitchens, bathrooms, staircases, floors and commercial interiors, transformed with the premium materials we supply and install.</p>
-    <div class="filters" role="group" aria-label="Filter projects">{fbtns}</div>
-  </div>
-</section>
+    body = f'''{word_hero('OUR WORK', 'Before &amp; after &middot; Homes and businesses &middot; Winnipeg', 'Living rooms, kitchens, bathrooms, staircases, floors and commercial interiors, transformed with the premium materials we supply and install.', f'<div class="filters" role="group" aria-label="Filter projects">{fbtns}</div>')}
 <section class="section tight" style="padding-top:0">
   <div class="wrap"><div class="work index">{tiles}</div></div>
 </section>
@@ -468,16 +487,12 @@ def build_services():
         ps = ''.join(f'<p>{x}</p>' for x in paras)
         sc = ''.join(f'<li>{x}</li>' for x in scope)
         blocks += f'''<div class="svc-detail" id="{sid}">
-  <div class="t"><h2>{t}</h2><p class="who">{who}</p></div>
+  <div class="t"><span class="svc-n">{i + 1:02d}</span><h2>{t}</h2><p class="who">{who}</p></div>
   <div class="d">{ps}<h4>Typical scope</h4><ul>{sc}</ul></div>
   <div class="m"><figure>{img(im, t + ' by ' + BIZ, r)}</figure></div>
 </div>'''
-    body = f'''<section class="page-hero">
-  <div class="wrap">
-    <h1>Renovation services for homes and businesses</h1>
-    <p class="lead">Whether you are updating one wall or a whole floor, you work with one team that designs, supplies and installs, using premium materials from our own range.</p>
-  </div>
-</section>
+    body = f'''{word_hero('SERVICES', 'Design &middot; Supply &middot; Installation &middot; Winnipeg', 'Whether you are updating one wall or a whole floor, you work with one team that designs, supplies and installs, using premium materials from our own range.')}
+{ticker(TICKER)}
 <section class="section tight" style="padding-top:0">
   <div class="wrap">{promise()}</div>
 </section>
@@ -495,7 +510,8 @@ def build_services():
     <div class="t"><h2 class="rise">Have a project in mind?</h2><p class="lead">Tell us about the space and what you are hoping to achieve. Every message is read and answered by our team.</p></div>
     <div class="a"><a class="btn" href="contact.html">Start a project</a><p>{contact_lines()}</p></div>
   </div>
-</section>'''
+</section>
+{subnav('Services', [('living-rooms', 'Living rooms', 'Living'), ('kitchens-bathrooms', 'Kitchens &amp; baths', 'Kitchens'), ('stairs-flooring', 'Stairs &amp; floors', 'Floors'), ('commercial', 'Commercial', 'Office')])}'''
     page('services.html', f'Renovation Services | {BIZ}', 'Feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors in Winnipeg: design, supply and installation by Sleek Home Design & Renovation.', 'services.html', body, r)
 
 # ================================================================== PRODUCTS
@@ -551,6 +567,17 @@ PFAQ = [
  ('Do you deliver?', 'Yes, we deliver across Winnipeg. Ask us about delivery to your area when you get in touch.'),
 ]
 
+def range_cards(r, base=''):
+    cards = ''
+    for i, g in enumerate(RANGES, 1):
+        fl = ''.join(f'<div class="pp-float f-{k}" data-speed="{0.06 + 0.04 * j:.2f}"><div class="bob">{img(s, g["name"] + " from " + BIZ, r, cls="fx", sizes="(max-width: 900px) 50vw, 25vw")}</div></div>' for j, (s, k) in enumerate(g['floats']))
+        cards += f'''<article class="pp-card t-{g["tone"]} n{len(g["floats"])}">
+  <div class="pp-card-top"><span class="n">{i:02d}</span><h3>{g["name"]}</h3></div>
+  <div class="pp-stage">{fl}</div>
+  <div class="pp-pills"><a class="pill" href="{base}#{g["id"]}">Discover</a><span class="pill soft">{g["count"]}</span><a class="pill solid" href="{r}contact.html">Get a quote</a></div>
+</article>'''
+    return cards
+
 def avg(src):
     with _PI.open(os.path.join(OUT, 'assets/img', src + '.jpg')) as im:
         w, h = im.size
@@ -560,14 +587,7 @@ def avg(src):
 def build_products():
     r = ''
     tabs = ''.join(f'<li><a href="#{g["id"]}"><span class="n">{i:02d}</span><b>{g["name"]}</b><em>{g["count"]}</em></a></li>' for i, g in enumerate(RANGES, 1))
-    cards = ''
-    for i, g in enumerate(RANGES, 1):
-        fl = ''.join(f'<div class="pp-float f-{k}" data-speed="{0.06 + 0.04 * j:.2f}"><div class="bob">{img(s, g["name"] + " from " + BIZ, r, cls="fx", sizes="(max-width: 900px) 50vw, 25vw")}</div></div>' for j, (s, k) in enumerate(g['floats']))
-        cards += f'''<article class="pp-card t-{g["tone"]} n{len(g["floats"])}">
-  <div class="pp-card-top"><span class="n">{i:02d}</span><h3>{g["name"]}</h3></div>
-  <div class="pp-stage">{fl}</div>
-  <div class="pp-pills"><a class="pill" href="#{g["id"]}">Discover</a><span class="pill soft">{g["count"]}</span><a class="pill solid" href="{r}contact.html">Get a quote</a></div>
-</article>'''
+    cards = range_cards(r)
     sections = ''
     for i, g in enumerate(RANGES, 1):
         st = ''.join(f'<span class="sticker s{j}">{x}</span>' for j, x in enumerate(g['stickers']))
@@ -591,13 +611,7 @@ def build_products():
 </section>'''
     loop = ''.join(f'<a class="mq-item" href="{"#" + pid if pid in [g["id"] for g in RANGES] else r + "contact.html"}"><figure>{img(im, name + " from " + BIZ, r, cls="fx", sizes="320px")}</figure><b>{name}</b></a>' for pid, name, desc, im in PRODUCTS)
     pfaq = '<div class="faq">' + ''.join(f'<details><summary>{q}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>' for q, a in PFAQ) + '</div>'
-    sub = ''.join(f'<a href="#{g["id"]}">{g["short"]}</a>' for g in RANGES)
-    body = f'''<section class="page-hero pp-hero">
-  <div class="wrap">
-    <h1 class="pp-word" aria-label="Products">{''.join(f'<span style="--i:{i}" aria-hidden="true">{c}</span>' for i, c in enumerate('PRODUCTS'))}</h1>
-    <p class="pp-tag">Premium materials for modern spaces &middot; Winnipeg</p>
-  </div>
-</section>
+    body = f'''{word_hero('PRODUCTS', 'Premium materials for modern spaces &middot; Winnipeg')}
 <section class="section pp-list">
   <div class="wrap pp-grid">
     <aside class="pp-side">
@@ -619,23 +633,18 @@ def build_products():
   <div class="marquee"><div class="mq-track">{loop}{loop.replace('<a class="mq-item"', '<a class="mq-item" aria-hidden="true" tabindex="-1"')}</div></div>
 </section>
 {cta_band(r, 'ink', 'Looking for a specific product?', 'Call or email us with what you need. We will confirm availability, colours and pricing, and arrange delivery or installation.')}
-<nav class="pp-subnav" aria-label="Product ranges">{sub}<a class="q" href="{r}contact.html">Get a quote</a></nav>
+{subnav('Product ranges', [(g['id'], g['short'], {'uv-marble-sheets': 'Marble', 'fluted-wall-panels': 'Panels', 'lvp-flooring': 'Flooring'}[g['id']]) for g in RANGES], r)}
 <div class="pp-modal" id="pp-modal" role="dialog" aria-modal="true" aria-labelledby="pp-m-name" hidden>
   <div class="pp-m-in"><figure class="pp-m-img"><img src="" alt=""></figure><div class="pp-m-txt"><p class="pp-kicker" id="pp-m-range"></p><h2 class="pp-giant" id="pp-m-name"></h2><p class="lead" id="pp-m-desc"></p><div class="btn-row"><a class="btn" href="{r}contact.html">Get a quote</a><button class="btn ghost pp-close" type="button">Close</button></div></div></div>
 </div>'''
-    extra = '<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">\n'
+    extra = ''
     page('products.html', f'Products: UV Marble Sheets, Fluted Wall Panels and LVP Flooring | {BIZ}', 'UV marble sheets in 5 colours, fluted wall panels in 5 finishes and LVP flooring in 4 finishes, plus kitchen cabinets, lighting and fixtures in Winnipeg. Supply and installation.', 'products.html', body, r, extra_head=extra)
 
 
 # ================================================================== ABOUT
 def build_about():
     r = ''
-    body = f'''<section class="page-hero">
-  <div class="wrap">
-    <h1>A modern design and renovation company in Winnipeg</h1>
-    <p class="lead">{BIZ} is your destination for modern home design, renovation solutions and premium construction materials. We bring design, materials and installation together so every space feels complete.</p>
-  </div>
-</section>
+    body = f'''{word_hero('ABOUT US', 'Modern design &amp; renovation &middot; Winnipeg', f'{BIZ} is your destination for modern home design, renovation solutions and premium construction materials. We bring design, materials and installation together so every space feels complete.')}
 <section class="section tight" style="padding-top:0">
   <div class="wrap">
     <div class="strip" style="margin-top:0">
@@ -644,9 +653,10 @@ def build_about():
     </div>
   </div>
 </section>
-<section class="section">
+<section class="section pp-gold pp-band about-mission">
+  {stickers(['Quality', 'Affordability', 'Modern luxury', 'Winnipeg'])}
   <div class="wrap grid">
-    <div style="grid-column:1/5"><span class="eyebrow">Our mission</span><h2 class="rise">Quality, affordability and modern luxury</h2></div>
+    <div style="grid-column:1/13"><span class="eyebrow">Our mission</span><h2 class="pp-giant">Quality, affordability &amp; modern luxury</h2></div>
     <div style="grid-column:6/13">
       <p class="lead wide">Our mission is to bring quality, affordability, and modern luxury to every space.</p>
       <p class="measure">We specialize in UV marble sheets, fluted wall panels, LVP flooring, kitchen cabinets, acoustic and decorative wall panels, lighting, electrical and plumbing fixtures, and modern home furnishings. Because we supply the materials as well as install them, we can offer premium finishes at fair prices, and stand behind the result from the first idea to the final walkthrough.</p>
@@ -673,6 +683,7 @@ def build_about():
     <div class="m"><figure>{img('dark-marble-media-wall', 'Dark marble media wall with warm LED backlighting', r)}</figure></div>
   </div>
 </section>
+{ticker(TICKER, 'gold')}
 <section class="section ink">
   <div class="wrap">{promise().replace('class="promise"', 'class="promise" style="--ash:rgba(255,255,255,.2)"')}</div>
 </section>
@@ -689,12 +700,7 @@ def build_contact():
     r = ''
     phones = '<br>'.join(f'<a href="tel:{t}">{d}</a>' for d, t in PHONES)
     opts = ''.join(f'<option>{x}</option>' for x in ['Living room / feature wall', 'Kitchen', 'Bathroom', 'Staircase', 'Flooring', 'Basement', 'Commercial space', 'Materials only', 'Other'])
-    body = f'''<section class="page-hero">
-  <div class="wrap">
-    <h1>Start a project</h1>
-    <p class="lead">Tell us a little about your space and what you have in mind. We will read every message personally, and your first conversation is always free.</p>
-  </div>
-</section>
+    body = f'''{word_hero('CONTACT', 'Start a project &middot; 597 Jackson Ave, Winnipeg', 'Tell us a little about your space and what you have in mind. We will read every message personally, and your first conversation is always free.')}
 <section class="section tight" style="padding-top:0">
   <div class="wrap contact-grid">
     <div class="f">
