@@ -275,13 +275,6 @@ PRODUCTS = [
  ('furnishings', 'Modern Home Furnishings', 'Media consoles, accent furniture and finishing pieces that complete the look of a newly renovated space.', 'living-room-marble-oak'),
 ]
 
-def product_cards(r, items=PRODUCTS, link=True):
-    out = []
-    for i, (pid, name, desc, im) in enumerate(items, 1):
-        href = f'{r}products.html#{pid}'
-        out.append(f'''<a class="product" href="{href}"><figure>{img(im, name + ' from ' + BIZ, r)}</figure><span class="n">{i:02d}</span><h3>{name}</h3><p>{desc}</p></a>''')
-    return '<div class="products">' + ''.join(out) + '</div>'
-
 PROMISE = [('truck', 'Delivery in Winnipeg', 'Materials delivered to your home or job site.'),
            ('tools', 'Professional installation', 'Supply only, or supply and installation by our team.'),
            ('gem', 'Quality materials', 'Modern, durable products chosen for real homes.'),
