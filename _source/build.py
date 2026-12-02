@@ -326,23 +326,23 @@ def build_home():
     </div>
   </div>
 </section>
-<section class="panel section stone-2" id="services">
-  <div class="wrap">
-    <div class="section-head"><h2 class="rise">Different spaces. Same commitment.</h2><a class="text-link" href="services.html">All services</a></div>
-    <div class="svc-groups"><div class="svc-group"><figure>{img('living-dark-marble', 'Living room renovation by ' + BIZ, r)}</figure><h3>For homeowners</h3><p>Living rooms, kitchens, bathrooms, staircases and basements, finished with modern materials by one hands-on team from the first visit to the final walkthrough.</p><ul class="svc-list">{svc_item('services.html#living-rooms', 'Living rooms and feature walls', 'Marble media walls, fluted panels, floating consoles and LED lighting.')}{svc_item('services.html#kitchens-bathrooms', 'Kitchens and bathrooms', 'Cabinets, marble backsplashes, walk-in showers, vanities and fixtures.')}{svc_item('services.html#stairs-flooring', 'Staircases and flooring', 'Stair cladding, glass balustrades, LVP and laminate flooring.')}</ul></div><div class="svc-group"><figure>{img('boardroom-grey-marble', 'Commercial boardroom by ' + BIZ, r)}</figure><h3>For businesses</h3><p>Offices, receptions, boardrooms and corridors that make a strong first impression, planned around people who are still working there.</p><ul class="svc-list">{svc_item('services.html#commercial', 'Commercial interiors', 'Reception desks, feature walls, boardrooms and corridors.')}{svc_item('products.html', 'Supply of premium materials', 'Flooring, panels, marble sheets, cabinets, lighting and fixtures.')}{svc_item('services.html#design-supply-install', 'Design, supply and installation', 'One accountable team for the look, the materials and the build.')}</ul></div></div>
-  </div>
-</section>
-<section class="panel section" id="work">
-  <div class="wrap">
-    <div class="section-head"><h2 class="rise">Selected work</h2><a class="text-link" href="work.html">See all projects</a></div>
-    <div class="work">{tiles}</div>
-  </div>
-</section>
 <section class="panel section stone-2" id="products">
   <div class="wrap">
     <div class="section-head"><h2 class="rise">Premium materials, ready for your project</h2><a class="text-link" href="products.html">All products</a></div>
     <div class="pp-cards row3">{range_cards(r, 'products.html')}</div>
     <div class="also"><span>Also available</span><a class="pill line" href="contact.html">Kitchen cabinets</a><a class="pill line" href="contact.html">Lighting &amp; electrical</a><a class="pill line" href="contact.html">Plumbing fixtures</a><a class="pill line" href="contact.html">Home furnishings</a></div>
+  </div>
+</section>
+<section class="panel section" id="services">
+  <div class="wrap">
+    <div class="section-head"><h2 class="rise">Different spaces. Same commitment.</h2><a class="text-link" href="services.html">All services</a></div>
+    <div class="svc-groups"><div class="svc-group"><figure>{img('living-dark-marble', 'Living room renovation by ' + BIZ, r)}</figure><h3>For homeowners</h3><p>Living rooms, kitchens, bathrooms, staircases and basements, finished with modern materials by one hands-on team from the first visit to the final walkthrough.</p><ul class="svc-list">{svc_item('services.html#living-rooms', 'Living rooms and feature walls', 'Marble media walls, fluted panels, floating consoles and LED lighting.')}{svc_item('services.html#kitchens-bathrooms', 'Kitchens and bathrooms', 'Cabinets, marble backsplashes, walk-in showers, vanities and fixtures.')}{svc_item('services.html#stairs-flooring', 'Staircases and flooring', 'Stair cladding, glass balustrades, LVP and laminate flooring.')}</ul></div><div class="svc-group"><figure>{img('boardroom-grey-marble', 'Commercial boardroom by ' + BIZ, r)}</figure><h3>For businesses</h3><p>Offices, receptions, boardrooms and corridors that make a strong first impression, planned around people who are still working there.</p><ul class="svc-list">{svc_item('services.html#commercial', 'Commercial interiors', 'Reception desks, feature walls, boardrooms and corridors.')}{svc_item('products.html', 'Supply of premium materials', 'Flooring, panels, marble sheets, cabinets, lighting and fixtures.')}{svc_item('services.html#design-supply-install', 'Design, supply and installation', 'One accountable team for the look, the materials and the build.')}</ul></div></div>
+  </div>
+</section>
+<section class="panel section stone-2" id="work">
+  <div class="wrap">
+    <div class="section-head"><h2 class="rise">Selected work</h2><a class="text-link" href="work.html">See all projects</a></div>
+    <div class="work">{tiles}</div>
   </div>
 </section>
 <section class="panel section dark">
