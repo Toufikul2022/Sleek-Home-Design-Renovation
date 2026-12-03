@@ -33,13 +33,10 @@
   /* ---------- Giant words (page titles, footer) fit the full width exactly ---------- */
   var fits = [].slice.call(d.querySelectorAll('.fit')), fitW = 0;
   function fitAll() {
-    fits.forEach(function (f) {
-      var box = f.parentNode, W = box.clientWidth;
-      if (!W) return;
-      f.style.fontSize = '100px';
-      var w = f.getBoundingClientRect().width;
-      if (w) f.style.fontSize = (100 * W / w * 0.995).toFixed(2) + 'px';
-    });
+    /* write all, read all, write all: one layout pass instead of one per word */
+    fits.forEach(function (f) { f.style.fontSize = '100px'; });
+    var m = fits.map(function (f) { return [f.parentNode.clientWidth, f.getBoundingClientRect().width]; });
+    fits.forEach(function (f, i) { if (m[i][0] && m[i][1]) f.style.fontSize = (100 * m[i][0] / m[i][1] * 0.995).toFixed(2) + 'px'; });
     fitW = window.innerWidth;
   }
   if (fits.length) {
@@ -124,8 +121,7 @@
     window.addEventListener('resize', function () { if (!touch || window.innerWidth !== lastW) { lastW = window.innerWidth; layout(); } });
     window.addEventListener('load', layout);
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(layout);
-    [].forEach.call(stack.querySelectorAll('img'), function (im) { if (!im.complete) im.addEventListener('load', layout); });
-    layout();
+    requestAnimationFrame(layout); /* after first paint, so start-up does not force an extra layout */
   }
 
   /* ---------- Reviews carousel arrows ---------- */

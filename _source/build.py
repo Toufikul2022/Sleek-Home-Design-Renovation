@@ -161,7 +161,7 @@ def header(active, r):
     </a>
     <nav class="nav" aria-label="Primary">
       {links}
-      <a class="btn" href="{r}contact.html">Start a project</a>
+      <a class="btn" href="{r}contact.html">Contact Us</a>
     </nav>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><i></i><i></i><i></i></button>
   </div>
@@ -241,7 +241,7 @@ def cta_band(r, cls='', title='Tell us about your project', lead='A short conver
   <div class="wrap cta">
     <div class="t"><h2 class="rise">{title}</h2><p class="lead">{lead}</p></div>
     <div class="a">
-      <a class="btn" href="{r}contact.html">Start a project</a>
+      <a class="btn" href="{r}contact.html">Contact Us</a>
       <p>{contact_lines(r)}<br><span class="muted">{ADDR1}, Winnipeg</span></p>
     </div>
   </div>
@@ -316,7 +316,7 @@ def build_home():
   <div class="wrap hero-copy">
     <h1>Modern living. Beautiful spaces.</h1>
     <p class="lead">{BIZ} is your Winnipeg destination for modern home design, renovation solutions and premium construction materials, from flooring and UV marble sheets to kitchen cabinets, wall panels, lighting and fixtures.</p>
-    <div class="btn-row"><a class="btn" href="contact.html">Start a project</a><a class="btn ghost" href="work.html">See our work</a></div>
+    <div class="btn-row"><a class="btn" href="contact.html">Contact Us</a><a class="btn ghost" href="products.html">Explore Our Products</a></div>
   </div>
   {ticker(TICKER, 'on-hero')}
 </section>
@@ -401,7 +401,7 @@ def build_work():
 <section class="section stone">
   <div class="wrap cta">
     <div class="t"><h2 class="rise">Planning something similar?</h2><p class="lead">We would rather have a short conversation early than a long one late. Tell us what you are thinking about.</p></div>
-    <div class="a"><a class="btn" href="contact.html">Start a project</a></div>
+    <div class="a"><a class="btn" href="contact.html">Contact Us</a></div>
   </div>
 </section>'''
     page('work.html', f'Our Work | {BIZ}', 'Before and after renovation projects by Sleek Home Design & Renovation in Winnipeg: feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors.', 'work.html', body, r)
@@ -517,7 +517,7 @@ def build_services():
 <section class="section">
   <div class="wrap cta">
     <div class="t"><h2 class="rise">Have a project in mind?</h2><p class="lead">Tell us about the space and what you are hoping to achieve. Every message is read and answered by our team.</p></div>
-    <div class="a"><a class="btn" href="contact.html">Start a project</a><p>{contact_lines()}</p></div>
+    <div class="a"><a class="btn" href="contact.html">Contact Us</a><p>{contact_lines()}</p></div>
   </div>
 </section>
 {subnav('Services', [('living-rooms', 'Living rooms', 'Living'), ('kitchens-bathrooms', 'Kitchens &amp; baths', 'Kitchens'), ('stairs-flooring', 'Stairs &amp; floors', 'Floors'), ('commercial', 'Commercial', 'Office')])}'''
@@ -699,7 +699,7 @@ def build_about():
 <section class="section dark">
   <div class="wrap cta">
     <div class="t"><h2 class="rise">Work with Sleek</h2><p class="lead">Tell us about your home or business and we will let you know, quickly and honestly, how we can help.</p></div>
-    <div class="a"><a class="btn" href="contact.html">Start a project</a><p>{contact_lines()}</p></div>
+    <div class="a"><a class="btn" href="contact.html">Contact Us</a><p>{contact_lines()}</p></div>
   </div>
 </section>'''
     page('about.html', f'About Us | {BIZ}', 'Sleek Home Design & Renovation brings modern design, premium materials and professional installation together in Winnipeg, Manitoba.', 'about.html', body, r)
@@ -709,7 +709,7 @@ def build_contact():
     r = ''
     phones = '<br>'.join(f'<a href="tel:{t}">{d}</a>' for d, t in PHONES)
     opts = ''.join(f'<option>{x}</option>' for x in ['Living room / feature wall', 'Kitchen', 'Bathroom', 'Staircase', 'Flooring', 'Basement', 'Commercial space', 'Materials only', 'Other'])
-    body = f'''{word_hero('CONTACT', 'Start a project &middot; 597 Jackson Ave, Winnipeg', 'Tell us a little about your space and what you have in mind. We will read every message personally, and your first conversation is always free.')}
+    body = f'''{word_hero('CONTACT', 'Get in touch &middot; 597 Jackson Ave, Winnipeg', 'Tell us a little about your space and what you have in mind. We will read every message personally, and your first conversation is always free.')}
 <section class="section tight" style="padding-top:0">
   <div class="wrap contact-grid">
     <div class="f">
