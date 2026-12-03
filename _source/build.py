@@ -148,7 +148,7 @@ def head(title, desc, r, extra=''):
 '''
 
 def header(active, r):
-    links = ''.join(f'<a href="{r}{h}"' + (' aria-current="page"' if h == active else '') + f'>{t}</a>' for h, t in NAV)
+    links = ''.join(f'<a href="{r}{h}"' + (' aria-current="page"' if h == active else '') + f'>{t}</a>' for h, t in NAV if h != 'contact.html')
     mlinks = ''.join(f'<a href="{r}{h}">{t}</a>' for h, t in NAV)
     phones = '<br>'.join(f'<a href="tel:{t}">{d}</a>' for d, t in PHONES)
     return f'''<a class="skip" href="#main">Skip to content</a>
@@ -161,7 +161,7 @@ def header(active, r):
     </a>
     <nav class="nav" aria-label="Primary">
       {links}
-      <a class="btn" href="{r}contact.html">Contact Us</a>
+      <a class="btn" href="{r}contact.html"{' aria-current="page"' if active == 'contact.html' else ''}>Contact Us</a>
     </nav>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><i></i><i></i><i></i></button>
   </div>

@@ -264,9 +264,6 @@ body.loaded .hero-media{clip-path:polygon(0 0,200% 0,140% 100%,0 100%)}
 .quote figcaption{font-size:15px;line-height:1.5;color:var(--graphite)}
 .quote figcaption b{display:block;font-weight:500;font-size:17px;color:var(--ink);letter-spacing:-.005em;margin-bottom:2px}
 .quote .ctx{display:block}
-.quote .src{display:block;margin-top:10px}
-.quote .src a{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;text-decoration-color:var(--ash);transition:text-decoration-color .3s}
-.quote .src a:hover{text-decoration-color:var(--ink)}
 @media (max-width:900px){
 .head-aside{width:100%;justify-content:space-between}
 }
