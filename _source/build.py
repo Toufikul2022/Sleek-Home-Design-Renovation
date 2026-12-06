@@ -126,7 +126,10 @@ def hero_img(p):
 # ------------------------------------------------------------------ layout
 NAV = [('work.html', 'Work'), ('services.html', 'Services'), ('products.html', 'Products'), ('about.html', 'About'), ('contact.html', 'Contact')]
 
-def head(title, desc, r, extra=''):
+SITE = 'https://www.sleekhomereno.ca/'
+
+def head(title, desc, r, extra='', fname='index.html'):
+    url = SITE + ('' if fname == 'index.html' else fname)
     return f'''<!doctype html>
 <html lang="en-CA">
 <head>
@@ -138,7 +141,9 @@ def head(title, desc, r, extra=''):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{r}assets/img/living-room-marble-oak.jpg">
+<meta property="og:image" content="{SITE}assets/img/living-room-marble-oak.jpg">
+<meta property="og:url" content="{url}">
+<link rel="canonical" href="{url}">
 <link rel="icon" href="{r}assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{r}assets/img/favicon.png">
 <link rel="preload" href="{r}assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
@@ -197,7 +202,7 @@ def footer(r):
 '''
 
 def page(fname, title, desc, active, body, r='', main_cls='main', extra_head=''):
-    out = head(title, desc, r, extra_head) + '<body>\n' + header(active, r) + f'<main class="{main_cls}" id="main">\n' + body + '\n</main>\n' + footer(r)
+    out = head(title, desc, r, extra_head, fname) + '<body>\n' + header(active, r) + f'<main class="{main_cls}" id="main">\n' + body + '\n</main>\n' + footer(r)
     path = os.path.join(OUT, fname)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w').write(out)
@@ -381,7 +386,7 @@ def build_home():
 </div>'''
     ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": BIZ,
           "description": "Modern home design, renovation solutions and premium construction materials in Winnipeg, Manitoba.",
-          "telephone": [t for _, t in PHONES], "email": EMAIL, "image": "assets/img/living-room-marble-oak.jpg", "logo": "assets/img/logo-ink.png",
+          "telephone": [t for _, t in PHONES], "email": EMAIL, "url": SITE, "image": SITE + "assets/img/living-room-marble-oak.jpg", "logo": SITE + "assets/img/logo-ink.png",
           "address": {"@type": "PostalAddress", "streetAddress": ADDR1, "addressLocality": "Winnipeg", "addressRegion": "MB", "addressCountry": "CA"},
           "areaServed": {"@type": "City", "name": "Winnipeg"}, "slogan": "Modern Living. Beautiful Spaces.", "sameAs": [u for _, u, _ in SOCIAL]}
     extra = f'<link rel="preload" as="image" href="assets/img/living-room-marble-oak.webp" imagesrcset="{srcset_of("living-room-marble-oak", "")}" imagesizes="100vw" fetchpriority="high">\n<script type="application/ld+json">{json.dumps(ld)}</script>\n'
