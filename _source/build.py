@@ -224,7 +224,6 @@ def footer(r):
       <div class="col wide"><b>Contact</b>{phones}<a href="mailto:{EMAIL}">{EMAIL}</a></div>
       <div class="col"><b>Explore</b>{explore}</div>
     </div>
-    <nav class="foot-links" aria-label="Services and products in Winnipeg"><b>Winnipeg services &amp; products</b>{''.join(f'<a href="{r}{L["slug"]}.html">{L["crumb"][0].upper() + L["crumb"][1:]}</a>' for L in LANDING)}<a href="{r}blog/index.html">Blog &amp; guides</a></nav>
     <div class="foot-word" aria-hidden="true"><span class="fit" style="--n:10">SLEEK HOME</span></div>
     <div class="bottom"><span>&copy; <span data-year>2026</span> {BIZ}. All rights reserved.</span><span>Winnipeg, Manitoba</span></div>
   </div>

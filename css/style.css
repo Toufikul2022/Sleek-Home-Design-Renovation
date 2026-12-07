@@ -944,11 +944,6 @@ p.pp-word{font-family:"Anton",var(--display)}
 .h1-kicker{display:block;font-family:var(--font);font-weight:500;font-size:clamp(12px,1.1vw,15px);letter-spacing:.16em;line-height:1.4;margin-bottom:clamp(14px,1.6vw,22px);color:var(--gold-2)}
 .svc-more{margin:20px 0 0;font-weight:500}
 .svc-more a{text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--gold)}
-/* footer keyword links */
-.foot-links{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 clamp(36px,4vw,56px);padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
-.foot-links b{width:100%;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash);font-weight:500;margin-bottom:6px}
-.foot-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.2);border-radius:99px;font-size:14px;color:var(--white);transition:background .3s var(--ease),color .3s var(--ease)}
-.foot-links a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 /* landing pages */
 .lp-hero h1{max-width:16ch}
 .lp-hero .lead{max-width:44ch}
