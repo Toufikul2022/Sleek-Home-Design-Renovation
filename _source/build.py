@@ -3,6 +3,7 @@
 import os, html, json, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from landing import LANDING
+from blog import POSTS
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIZ = 'Sleek Home Design & Renovation'
@@ -223,7 +224,7 @@ def footer(r):
       <div class="col wide"><b>Contact</b>{phones}<a href="mailto:{EMAIL}">{EMAIL}</a></div>
       <div class="col"><b>Explore</b>{explore}</div>
     </div>
-    <nav class="foot-links" aria-label="Services and products in Winnipeg"><b>Winnipeg services &amp; products</b>{''.join(f'<a href="{r}{L["slug"]}.html">{L["crumb"][0].upper() + L["crumb"][1:]}</a>' for L in LANDING)}</nav>
+    <nav class="foot-links" aria-label="Services and products in Winnipeg"><b>Winnipeg services &amp; products</b>{''.join(f'<a href="{r}{L["slug"]}.html">{L["crumb"][0].upper() + L["crumb"][1:]}</a>' for L in LANDING)}<a href="{r}blog/index.html">Blog &amp; guides</a></nav>
     <div class="foot-word" aria-hidden="true"><span class="fit" style="--n:10">SLEEK HOME</span></div>
     <div class="bottom"><span>&copy; <span data-year>2026</span> {BIZ}. All rights reserved.</span><span>Winnipeg, Manitoba</span></div>
   </div>
@@ -850,6 +851,98 @@ def build_landing():
         page(L['slug'] + '.html', L['title'], L['desc'], L['parent'][0], body, r,
              ld=[business_ld(full=False), svc, crumbs_ld([(L['parent'][1], L['parent'][0]), (L['crumb'][0].upper() + L['crumb'][1:], L['slug'] + '.html')]), faq_ld(L['faq'])])
 
+# ================================================================== BLOG (not in the main menu)
+import math, re as _re
+def _date(d): return datetime.date.fromisoformat(d).strftime('%B %-d, %Y')
+def _words(P): return len(_re.sub(r'<[^>]+>', ' ', ' '.join(str(b[1]) if b[0] != 'table' else ' '.join(' '.join(r) for r in b[2]) for b in P['body']) + ' ' + P['answer']).split())
+def _read(P): return max(2, math.ceil(_words(P) / 220))
+def _anchor(t): return _re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
+
+def blog_card(P, r, big=False):
+    return f"""<a class="bl-card{' big' if big else ''}" href="{r}blog/{P['slug']}.html">
+  <figure>{img(P['hero'], P['title'], r, cls='fx', sizes='(max-width: 900px) 100vw, 50vw' if big else '(max-width: 900px) 100vw, 33vw')}</figure>
+  <div class="bl-meta"><span class="pill soft">{P['category']}</span><time datetime="{P['date']}">{_date(P['date'])}</time><span>{_read(P)} min read</span></div>
+  <h2>{P['title']}</h2>
+  <p>{P['desc']}</p>
+  <span class="bl-more">Read article {ARROW}</span>
+</a>"""
+
+def build_blog():
+    r = '../'
+    posts = sorted(POSTS, key=lambda x: x['date'], reverse=True)
+    LB = {L['slug']: L for L in LANDING}
+    cats = sorted({x['category'] for x in posts})
+    chips = ''.join(f'<span class="pill line">{c}</span>' for c in cats)
+    grid = blog_card(posts[0], r, True) + ''.join(blog_card(x, r) for x in posts[1:])
+    body = f"""{word_hero('SLEEK BLOG', 'Renovation ideas, material guides &amp; advice for Winnipeg homes', 'Practical guides to UV marble sheets, fluted wall panels, LVP flooring, kitchens, bathrooms and planning a renovation in Winnipeg, written by the team that supplies and installs them.')}
+<section class="section tight" style="padding-top:0">
+  <div class="wrap"><div class="also"><span>Topics</span>{chips}</div><div class="bl-grid">{grid}</div></div>
+</section>
+{cta_band(r, 'ink', 'Have a question we have not answered?', 'Call or email us about your space. We are happy to explain options, colours and what will work best in your home.')}"""
+    blog_ld = {"@context": "https://schema.org", "@type": "Blog", "name": f"{BIZ} Blog", "url": SITE + 'blog/index.html', "publisher": {"@id": BIZ_ID},
+               "blogPost": [{"@type": "BlogPosting", "headline": x['title'], "url": SITE + f"blog/{x['slug']}.html", "datePublished": x['date']} for x in posts]}
+    page('blog/index.html', f'Renovation Blog & Guides | Winnipeg | {BIZ}', 'Renovation ideas and buying guides for Winnipeg homes: UV marble sheets, fluted wall panels, LVP flooring, kitchen backsplashes, feature walls and renovation planning.',
+         '', body, r, extra_head=f'<link rel="alternate" type="application/rss+xml" title="{e(BIZ)} Blog" href="{SITE}blog/feed.xml">\n',
+         ld=[blog_ld, crumbs_ld([('Blog', 'blog/index.html')])])
+    for i, P in enumerate(posts):
+        out, toc = '', []
+        for b in P['body']:
+            k = b[0]
+            if k == 'h2': toc.append(b[1]); out += f'<h2 id="{_anchor(b[1])}">{b[1]}</h2>'
+            elif k == 'p': out += f'<p>{b[1]}</p>'
+            elif k in ('ul', 'ol'): out += f'<{k} class="bl-list">' + ''.join(f'<li>{x}</li>' for x in b[1]) + f'</{k}>'
+            elif k == 'tip': out += f'<aside class="bl-tip"><b>Pro tip</b><p>{b[1]}</p></aside>'
+            elif k == 'img': out += f'<figure class="bl-fig">{img(b[1], b[2], r, sizes="(max-width: 900px) 100vw, 60vw")}<figcaption>{b[2]}</figcaption></figure>'
+            elif k == 'table':
+                out += '<div class="bl-table"><table><thead><tr>' + ''.join(f'<th scope="col">{h}</th>' for h in b[1]) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join((f'<th scope="row">{c}</th>' if j == 0 else f'<td>{c}</td>') for j, c in enumerate(row)) + '</tr>' for row in b[2]) + '</tbody></table></div>'
+        faq = '<div class="faq">' + ''.join(f'<details><summary>{q}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>' for q, a in P['faq']) + '</div>'
+        tocl = ''.join(f'<li><a href="#{_anchor(t)}">{t}</a></li>' for t in toc)
+        rel_pages = ''.join(f'<a class="pill line" href="{r}{x}.html">{LB[x]["h1"]}</a>' for x in P['links'])
+        others = [x for x in posts if x['slug'] != P['slug']][:3]
+        body = f"""<article>
+<section class="page-hero lp-hero bl-hero">
+  <div class="wrap">
+    <nav class="kicker" aria-label="Breadcrumb"><a href="{r}index.html">Home</a><span aria-hidden="true">/</span><a href="{r}blog/index.html">Blog</a><span aria-hidden="true">/</span><span>{P['category']}</span></nav>
+    <h1>{P['title']}</h1>
+    <div class="bl-meta"><span class="pill soft">{P['category']}</span><time datetime="{P['date']}">{_date(P['date'])}</time><span>{_read(P)} min read</span><span>By {BIZ}</span></div>
+  </div>
+</section>
+<div class="wrap proj-hero"><figure>{img(P['hero'], P['title'], r, cls='fx', lazy=False, sizes='100vw')}</figure></div>
+<section class="section lp-body">
+  <div class="wrap lp-grid">
+    <div class="lp-main bl-body">
+      <div class="bl-answer"><b>Quick answer</b><p>{P['answer']}</p></div>
+      <div class="bl-keys"><b>Key takeaways</b><ul>{''.join(f'<li>{t}</li>' for t in P['takeaways'])}</ul></div>
+      {out}
+      <h2 id="faq">Frequently asked questions</h2>
+      {faq}
+      <div class="also" style="margin-top:36px"><span>Related services</span>{rel_pages}</div>
+    </div>
+    <aside class="lp-aside">
+      <nav class="bl-toc" aria-label="On this page"><b>On this page</b><ol>{tocl}<li><a href="#faq">FAQ</a></li></ol></nav>
+      <div class="lp-card"><b>Planning a project in Winnipeg?</b><ul><li>Design, supply and installation</li><li>Supply only available</li><li>Delivery in Winnipeg</li></ul><p>{ADDR1}, Winnipeg<br><a href="tel:{PHONES[0][1]}">{PHONES[0][0]}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p><a class="btn" href="{r}contact.html">Contact Us</a></div>
+    </aside>
+  </div>
+</section>
+</article>
+<section class="section stone-2">
+  <div class="wrap">
+    <div class="section-head"><h2>More from the blog</h2><a class="text-link" href="{r}blog/index.html">All articles</a></div>
+    <div class="bl-grid three">{''.join(blog_card(x, r) for x in others)}</div>
+  </div>
+</section>
+{cta_band(r, 'ink')}"""
+        art = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": P['title'], "description": P['desc'],
+               "datePublished": P['date'], "dateModified": P.get('updated', P['date']), "image": SITE + 'assets/img/' + P['hero'] + '.webp',
+               "author": {"@type": "Organization", "name": BIZ, "url": SITE}, "publisher": {"@id": BIZ_ID},
+               "mainEntityOfPage": SITE + f"blog/{P['slug']}.html", "articleSection": P['category'], "wordCount": _words(P), "inLanguage": "en-CA",
+               "about": [{"@type": "Thing", "name": LB[x]['crumb']} for x in P['links']]}
+        page(f"blog/{P['slug']}.html", P['seo_title'] + ' | Sleek Home', P['desc'], '', body, r,
+             extra_head=f'<meta property="article:published_time" content="{P["date"]}">\n',
+             ld=[business_ld(full=False), art, crumbs_ld([('Blog', 'blog/index.html'), (P['category'], f"blog/{P['slug']}.html")]), faq_ld(P['faq'])])
+    items = ''.join(f"""  <item><title>{e(x['title'])}</title><link>{SITE}blog/{x['slug']}.html</link><guid>{SITE}blog/{x['slug']}.html</guid><pubDate>{datetime.date.fromisoformat(x['date']).strftime('%a, %d %b %Y')} 12:00:00 -0600</pubDate><description>{e(x['desc'])}</description></item>\n""" for x in posts)
+    open(os.path.join(OUT, 'blog/feed.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n  <title>{e(BIZ)} Blog</title>\n  <link>{SITE}blog/index.html</link>\n  <description>Renovation ideas and material guides for Winnipeg homes.</description>\n  <language>en-ca</language>\n{items}</channel>\n</rss>\n')
+
 def build_404():
     body = f"""{word_hero('NOT FOUND', 'Sorry, this page does not exist', 'The page may have moved. Try one of these instead.', '<div class="also" style="margin-top:28px"><a class="pill line" href="/index.html">Home</a><a class="pill line" href="/services.html">Services</a><a class="pill line" href="/products.html">Products</a><a class="pill line" href="/work.html">Our work</a><a class="pill line" href="/contact.html">Contact Us</a></div>')}"""
     page('404.html', f'Page not found | {BIZ}', 'This page could not be found. Visit our home, services, products or contact pages instead.', '', body, '/',
@@ -858,7 +951,7 @@ def build_404():
 def build_seo_files():
     today = datetime.date.today().isoformat()
     def loc(f): return SITE + ('' if f == 'index.html' else f)
-    pri = lambda f: '1.0' if f == 'index.html' else ('0.6' if f.startswith('projects/') else '0.8')
+    pri = lambda f: '1.0' if f == 'index.html' else ('0.6' if f.startswith(('projects/', 'blog/')) else '0.8')
     urls = ''.join(f'  <url><loc>{loc(f)}</loc><lastmod>{today}</lastmod><priority>{pri(f)}</priority></url>\n' for f, _, _ in PAGES)
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<!-- All public pages of {BIZ}. Plain-language summary for AI tools: {SITE}llms.txt -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     open(os.path.join(OUT, 'robots.txt'), 'w').write(f'# {BIZ} - all pages may be crawled.\n# A plain-language site summary is at {SITE}llms.txt\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
@@ -868,13 +961,15 @@ def build_seo_files():
              f'Phone: {", ".join(d for d, _ in PHONES)}. Email: {EMAIL}. Service area: Winnipeg, with delivery in Winnipeg.', '',
              'This file summarizes the site for AI assistants; every page below is a normal HTML page.', '', '## Main pages', '']
     for f, t, d in PAGES:
-        if f.startswith('projects/') or f in [L['slug'] + '.html' for L in LANDING]: continue
+        if f.startswith(('projects/', 'blog/')) and f != 'blog/index.html' or f in [L['slug'] + '.html' for L in LANDING]: continue
         lines.append(f'- [{T(t)}]({loc(f)}): {T(d)}')
     lines += ['', '## Services and products in Winnipeg', '']
     lines += [f'- [{L["h1"][0].upper() + L["h1"][1:]}]({SITE}{L["slug"]}.html): {L["desc"]}' for L in key]
+    lines += ['', '## Blog articles and guides', '']
+    lines += [f'- [{x["title"]}]({SITE}blog/{x["slug"]}.html): {x["answer"]}' for x in sorted(POSTS, key=lambda x: x['date'], reverse=True)]
     lines += ['', '## Projects (before and after)', '']
     lines += [f'- [{p[1]}]({SITE}projects/{p[0]}.html): {p[6]}' for p in P]
     open(os.path.join(OUT, 'llms.txt'), 'w').write('\n'.join(lines) + '\n')
 
-build_home(); build_work(); build_projects(); build_services(); build_products(); build_about(); build_contact(); build_landing(); build_404(); build_seo_files()
+build_home(); build_work(); build_projects(); build_services(); build_products(); build_about(); build_contact(); build_landing(); build_blog(); build_404(); build_seo_files()
 print('built', len(P), 'projects,', len(LANDING), 'landing pages,', len(PAGES), 'pages in sitemap')

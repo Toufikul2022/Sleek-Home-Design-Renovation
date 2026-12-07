@@ -26,3 +26,12 @@ or simply edit the HTML files directly. Styles: `css/style.css`. Scripts: `js/ma
   To add a photo, save it as `.webp` in `assets/img/` (plus `m/` / `l/` copies if wider than 820px) and rebuild.
 - Fonts (Anton, Poppins, Sora — SIL Open Font License) are self-hosted in `assets/fonts/` for speed.
 - `vercel.json` sets browser caching for fonts (1 year) and images (1 week).
+
+## Blog (not in the menu)
+- Listing: `blog/index.html`; articles: `blog/<slug>.html`; RSS: `blog/feed.xml`. Linked from the footer, sitemap and `llms.txt`.
+- To add an article, copy one entry in `_source/blog.py` (slug, date, title, description, hero image, quick answer,
+  key takeaways, body, FAQ, related service pages) and run `python3 _source/build.py`. The listing, sitemap,
+  feed, llms.txt and structured data update automatically.
+
+## Winnipeg service and product pages
+Content for the 8 SEO landing pages lives in `_source/landing.py`.
