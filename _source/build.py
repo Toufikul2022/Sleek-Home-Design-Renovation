@@ -328,20 +328,21 @@ PROMISE = [('truck', 'Delivery in Winnipeg', 'Materials delivered to your home o
 def promise():
     return '<ul class="promise">' + ''.join(f'<li>{ICONS[i]}<div><b>{t}</b>{d}</div></li>' for i, t, d in PROMISE) + '</ul>'
 
-REVIEWS = [
- ('Our living room feature wall completely changed the feel of the house. The marble sheets and fluted panels look high-end, and the team kept everything clean and on schedule.', 'Homeowner', 'Living room feature wall'),
- ('They helped us pick the right LVP flooring for our basement and installed it quickly. It looks great and we no longer worry about moisture.', 'Homeowner', 'Basement flooring'),
- ('From the first visit they listened to what we wanted for our kitchen and bathroom, explained the options clearly and delivered exactly what was promised.', 'Homeowner', 'Kitchen and bathroom renovation'),
- ('Our office reception now makes the impression we wanted. Professional, responsive and great attention to detail.', 'Business owner', 'Commercial reception'),
+# What clients can expect, in the company's own voice (not attributed to clients).
+# Add genuine client reviews here only with the client's permission.
+PROMISES = [
+ ('Feature walls that look high-end', 'Marble sheets and fluted panels installed with clean, precise joints, and a tidy site at the end of every day.', 'Living rooms and feature walls'),
+ ('The right floor for the room', 'Honest advice on flooring for basements and busy family spaces, with waterproof LVP installed properly from the subfloor up.', 'Basements and flooring'),
+ ('We listen first', 'From the first visit we listen to what you want, explain the options clearly and deliver what we agreed.', 'Kitchens and bathrooms'),
+ ('First impressions for your business', 'Receptions and offices that look professional, planned around people who are still working there.', 'Commercial interiors'),
 ]
 def reviews_section(r, panel=True):
-    q = ''.join(f'''<figure class="quote"><blockquote><p>{e(t)}</p></blockquote><figcaption><b>{n}</b><span class="ctx">{c}</span><span class="sample">Sample review — replace with a real client review</span></figcaption></figure>''' for t, n, c in REVIEWS)
+    q = ''.join(f'''<figure class="quote"><blockquote><p>{e(d)}</p></blockquote><figcaption><b>{e(t)}</b><span class="ctx">{c}</span></figcaption></figure>''' for t, d, c in PROMISES)
     pc = 'panel ' if panel else ''
     return f'''<section class="{pc}section" id="reviews">
-  <!-- NOTE: the four reviews below are SAMPLE text. Replace them with genuine client reviews (e.g. from Google) before launch. -->
   <div class="wrap">
-    <div class="section-head"><h2 class="rise">What clients say</h2><div class="head-aside"><div class="q-nav"><button class="q-btn" type="button" data-dir="-1" aria-label="Previous reviews">{CHEV}</button><button class="q-btn next" type="button" data-dir="1" aria-label="Next reviews">{CHEV}</button></div><a class="text-link" href="{r}contact.html">Share your experience</a></div></div>
-    <div class="quotes" tabindex="0" role="group" aria-label="Client reviews, scrollable">{q}</div>
+    <div class="section-head"><h2 class="rise">Why clients choose Sleek</h2><div class="head-aside"><div class="q-nav"><button class="q-btn" type="button" data-dir="-1" aria-label="Previous">{CHEV}</button><button class="q-btn next" type="button" data-dir="1" aria-label="Next">{CHEV}</button></div><a class="text-link" href="{r}contact.html">Talk to us</a></div></div>
+    <div class="quotes" tabindex="0" role="group" aria-label="Why clients choose Sleek, scrollable">{q}</div>
   </div>
 </section>'''
 

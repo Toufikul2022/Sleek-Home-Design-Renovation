@@ -12,8 +12,8 @@ Static website (HTML/CSS/JS, no build step needed). Open `index.html` or upload 
 - `contact.html` – Contact form, details and Google Map
 
 ## Before you launch
-1. **Reviews:** the 4 reviews on the home page are SAMPLE text (marked on the page). Replace them with real
-   client reviews in `index.html` (search for `Sample review`).
+1. **Reviews:** the home page shows "Why clients choose Sleek" in the company's own voice. Add genuine client
+   reviews (with permission) to `PROMISES`/a reviews section in `_source/build.py` when you have them.
 2. **Contact form:** opens the visitor's email app with a message addressed to sleekhomereno@gmail.com.
 3. Social links (Facebook, Instagram, TikTok) are set in `SOCIAL` at the top of `_source/build.py`.
 
