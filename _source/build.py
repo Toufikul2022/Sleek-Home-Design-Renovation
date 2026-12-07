@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Generates the static Sleek Home Design & Renovation website."""
-import os, html, json
+import os, html, json, sys, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from landing import LANDING
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIZ = 'Sleek Home Design & Renovation'
@@ -127,6 +129,36 @@ def hero_img(p):
 NAV = [('work.html', 'Work'), ('services.html', 'Services'), ('products.html', 'Products'), ('about.html', 'About'), ('contact.html', 'Contact')]
 
 SITE = 'https://www.sleekhomereno.ca/'
+BIZ_ID = SITE + '#business'
+PAGES = []  # every generated page, for sitemap.xml and llms.txt
+
+def ld_tags(objs):
+    return ''.join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>\n' for o in objs if o)
+
+def crumbs_ld(items):
+    """items: [(name, path)], path relative to the site root ('' = home)."""
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": SITE + u} for i, (n, u) in enumerate([('Home', '')] + items, 1)]}
+
+def faq_ld(qas):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qas]}
+
+def business_ld(full=True):
+    ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": BIZ_ID, "name": BIZ,
+          "url": SITE, "telephone": PHONES[0][1], "email": EMAIL,
+          "address": {"@type": "PostalAddress", "streetAddress": ADDR1, "addressLocality": "Winnipeg", "addressRegion": "MB", "addressCountry": "CA"},
+          "image": SITE + "assets/img/living-room-marble-oak.jpg", "logo": SITE + "assets/img/logo-ink.png"}
+    if full:
+        ld.update({"description": "Home renovation, design and premium construction materials in Winnipeg, Manitoba: feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors; UV marble sheets, fluted wall panels and LVP flooring.",
+          "contactPoint": [{"@type": "ContactPoint", "telephone": t, "contactType": "customer service", "areaServed": "CA"} for _, t in PHONES],
+          "areaServed": {"@type": "City", "name": "Winnipeg", "containedInPlace": {"@type": "AdministrativeArea", "name": "Manitoba"}},
+          "slogan": "Modern Living. Beautiful Spaces.", "sameAs": [u for _, u, _ in SOCIAL],
+          "hasMap": "https://www.google.com/maps/search/?api=1&query=" + MAP_Q,
+          "knowsAbout": ["Home renovation", "Kitchen renovation", "Bathroom renovation", "Feature walls", "Staircase renovation", "Commercial renovation", "UV marble sheets", "Fluted wall panels", "LVP flooring", "Kitchen cabinets"],
+          "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Renovation services and products", "itemListElement": [
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": L['h1'][0].upper() + L['h1'][1:], "url": SITE + L['slug'] + '.html'}} for L in LANDING]}})
+    return ld
 
 def head(title, desc, r, extra='', fname='index.html'):
     url = SITE + ('' if fname == 'index.html' else fname)
@@ -191,6 +223,7 @@ def footer(r):
       <div class="col wide"><b>Contact</b>{phones}<a href="mailto:{EMAIL}">{EMAIL}</a></div>
       <div class="col"><b>Explore</b>{explore}</div>
     </div>
+    <nav class="foot-links" aria-label="Services and products in Winnipeg"><b>Winnipeg services &amp; products</b>{''.join(f'<a href="{r}{L["slug"]}.html">{L["crumb"][0].upper() + L["crumb"][1:]}</a>' for L in LANDING)}</nav>
     <div class="foot-word" aria-hidden="true"><span class="fit" style="--n:10">SLEEK HOME</span></div>
     <div class="bottom"><span>&copy; <span data-year>2026</span> {BIZ}. All rights reserved.</span><span>Winnipeg, Manitoba</span></div>
   </div>
@@ -201,8 +234,10 @@ def footer(r):
 </html>
 '''
 
-def page(fname, title, desc, active, body, r='', main_cls='main', extra_head=''):
-    out = head(title, desc, r, extra_head, fname) + '<body>\n' + header(active, r) + f'<main class="{main_cls}" id="main">\n' + body + '\n</main>\n' + footer(r)
+def page(fname, title, desc, active, body, r='', main_cls='main', extra_head='', ld=()):
+    if len(title) > 70 and title.endswith(' | Sleek Home'): title = title[:-len(' | Sleek Home')]  # keep titles inside Google's display width
+    if fname != '404.html': PAGES.append((fname, title, desc))
+    out = head(title, desc, r, extra_head + ld_tags(ld), fname) + '<body>\n' + header(active, r) + f'<main class="{main_cls}" id="main">\n' + body + '\n</main>\n' + footer(r)
     path = os.path.join(OUT, fname)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w').write(out)
@@ -257,8 +292,8 @@ def word_hero(word, tag, lead='', after=''):
     lead_html = f'<p class="lead pp-lead">{lead}</p>' if lead else ''
     return f'''<section class="page-hero pp-hero">
   <div class="wrap">
-    <h1 class="pp-word" aria-label="{e(word.title())}"><span class="fit" aria-hidden="true" style="--n:{len(word)}">{letters}</span></h1>
-    <p class="pp-tag">{tag}</p>
+    <p class="pp-word" aria-hidden="true"><span class="fit" style="--n:{len(word)}">{letters}</span></p>
+    <h1 class="pp-tag">{tag}</h1>
     {lead_html}{after}
   </div>
 </section>'''
@@ -319,7 +354,7 @@ def build_home():
 <section class="hero panel">
   <figure class="hero-media">{img('living-room-marble-oak', 'Bright living room with a white marble feature wall, oak fluted panels and a floating backlit console by ' + BIZ, r, cls='fx', lazy=False, sizes='100vw')}</figure>
   <div class="wrap hero-copy">
-    <h1>Modern living. Beautiful spaces.</h1>
+    <h1><span class="h1-kicker">Home renovation &amp; premium materials in Winnipeg</span>Modern living. Beautiful spaces.</h1>
     <p class="lead">{BIZ} is your Winnipeg destination for modern home design, renovation solutions and premium construction materials, from flooring and UV marble sheets to kitchen cabinets, wall panels, lighting and fixtures.</p>
     <div class="btn-row"><a class="btn" href="contact.html">Contact Us</a><a class="btn ghost" href="products.html">Explore Our Products</a></div>
   </div>
@@ -350,7 +385,7 @@ def build_home():
 <section class="panel section" id="services">
   <div class="wrap">
     <div class="section-head"><h2 class="rise">Different spaces. Same commitment.</h2><a class="text-link" href="services.html">All services</a></div>
-    <div class="svc-groups"><div class="svc-group"><figure>{img('living-dark-marble', 'Living room renovation by ' + BIZ, r)}</figure><h3>For homeowners</h3><p>Living rooms, kitchens, bathrooms, staircases and basements, finished with modern materials by one hands-on team from the first visit to the final walkthrough.</p><ul class="svc-list">{svc_item('services.html#living-rooms', 'Living rooms and feature walls', 'Marble media walls, fluted panels, floating consoles and LED lighting.')}{svc_item('services.html#kitchens-bathrooms', 'Kitchens and bathrooms', 'Cabinets, marble backsplashes, walk-in showers, vanities and fixtures.')}{svc_item('services.html#stairs-flooring', 'Staircases and flooring', 'Stair cladding, glass balustrades, LVP and laminate flooring.')}</ul></div><div class="svc-group"><figure>{img('boardroom-grey-marble', 'Commercial boardroom by ' + BIZ, r)}</figure><h3>For businesses</h3><p>Offices, receptions, boardrooms and corridors that make a strong first impression, planned around people who are still working there.</p><ul class="svc-list">{svc_item('services.html#commercial', 'Commercial interiors', 'Reception desks, feature walls, boardrooms and corridors.')}{svc_item('products.html', 'Supply of premium materials', 'Flooring, panels, marble sheets, cabinets, lighting and fixtures.')}{svc_item('services.html#design-supply-install', 'Design, supply and installation', 'One accountable team for the look, the materials and the build.')}</ul></div></div>
+    <div class="svc-groups"><div class="svc-group"><figure>{img('living-dark-marble', 'Living room renovation by ' + BIZ, r)}</figure><h3>For homeowners</h3><p>Living rooms, kitchens, bathrooms, staircases and basements, finished with modern materials by one hands-on team from the first visit to the final walkthrough.</p><ul class="svc-list">{svc_item('feature-wall-winnipeg.html', 'Living rooms and feature walls', 'Marble media walls, fluted panels, floating consoles and LED lighting.')}{svc_item('kitchen-renovation-winnipeg.html', 'Kitchens and bathrooms', 'Cabinets, marble backsplashes, walk-in showers, vanities and fixtures.')}{svc_item('staircase-renovation-winnipeg.html', 'Staircases and flooring', 'Stair cladding, glass balustrades, LVP and laminate flooring.')}</ul></div><div class="svc-group"><figure>{img('boardroom-grey-marble', 'Commercial boardroom by ' + BIZ, r)}</figure><h3>For businesses</h3><p>Offices, receptions, boardrooms and corridors that make a strong first impression, planned around people who are still working there.</p><ul class="svc-list">{svc_item('commercial-renovation-winnipeg.html', 'Commercial interiors', 'Reception desks, feature walls, boardrooms and corridors.')}{svc_item('products.html', 'Supply of premium materials', 'Flooring, panels, marble sheets, cabinets, lighting and fixtures.')}{svc_item('services.html#design-supply-install', 'Design, supply and installation', 'One accountable team for the look, the materials and the build.')}</ul></div></div>
   </div>
 </section>
 <section class="panel section stone-2" id="work">
@@ -384,22 +419,18 @@ def build_home():
 </section>
 {cta_band(r, panel=True)}
 </div>'''
-    ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": BIZ,
-          "description": "Modern home design, renovation solutions and premium construction materials in Winnipeg, Manitoba.",
-          "telephone": [t for _, t in PHONES], "email": EMAIL, "url": SITE, "image": SITE + "assets/img/living-room-marble-oak.jpg", "logo": SITE + "assets/img/logo-ink.png",
-          "address": {"@type": "PostalAddress", "streetAddress": ADDR1, "addressLocality": "Winnipeg", "addressRegion": "MB", "addressCountry": "CA"},
-          "areaServed": {"@type": "City", "name": "Winnipeg"}, "slogan": "Modern Living. Beautiful Spaces.", "sameAs": [u for _, u, _ in SOCIAL]}
-    extra = f'<link rel="preload" as="image" href="assets/img/living-room-marble-oak.webp" imagesrcset="{srcset_of("living-room-marble-oak", "")}" imagesizes="100vw" fetchpriority="high">\n<script type="application/ld+json">{json.dumps(ld)}</script>\n'
-    page('index.html', f'{BIZ} | Modern Renovation & Premium Materials in Winnipeg',
-         'Modern home design, renovation and premium materials in Winnipeg: UV marble sheets, fluted wall panels, LVP flooring, kitchen cabinets, wall panels, lighting and fixtures.',
-         'index.html', body, r, main_cls='main flush', extra_head=extra)
+    extra = f'<link rel="preload" as="image" href="assets/img/living-room-marble-oak.webp" imagesrcset="{srcset_of("living-room-marble-oak", "")}" imagesizes="100vw" fetchpriority="high">\n'
+    page('index.html', 'Home Renovation Winnipeg | Sleek Home Design & Renovation',
+         'Home renovation in Winnipeg: feature walls, kitchens, bathrooms, stairs and flooring, plus UV marble sheets, fluted panels and LVP flooring. Supply and install.',
+         'index.html', body, r, main_cls='main flush', extra_head=extra,
+         ld=[business_ld(), {"@context": "https://schema.org", "@type": "WebSite", "name": BIZ, "url": SITE, "publisher": {"@id": BIZ_ID}}])
 
 # ================================================================== WORK
 def build_work():
     r = ''
     tiles = ''.join(tile(p, f'p{(i % 6) + 1}', r, f' data-cat="{p[3]}"') for i, p in enumerate(P))
     fbtns = ''.join(f'<button type="button" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{v}</button>' for k, v in CATS)
-    body = f'''{word_hero('OUR WORK', 'Before &amp; after &middot; Homes and businesses &middot; Winnipeg', 'Living rooms, kitchens, bathrooms, staircases, floors and commercial interiors, transformed with the premium materials we supply and install.', f'<div class="filters" role="group" aria-label="Filter projects">{fbtns}</div>')}
+    body = f'''{word_hero('OUR WORK', 'Home renovation projects in Winnipeg &middot; Before &amp; after', 'Living rooms, kitchens, bathrooms, staircases, floors and commercial interiors, transformed with the premium materials we supply and install.', f'<div class="filters" role="group" aria-label="Filter projects">{fbtns}</div>')}
 <section class="section tight" style="padding-top:0">
   <div class="wrap"><div class="work index">{tiles}</div></div>
 </section>
@@ -409,7 +440,7 @@ def build_work():
     <div class="a"><a class="btn" href="contact.html">Contact Us</a></div>
   </div>
 </section>'''
-    page('work.html', f'Our Work | {BIZ}', 'Before and after renovation projects by Sleek Home Design & Renovation in Winnipeg: feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors.', 'work.html', body, r)
+    page('work.html', 'Renovation Projects Winnipeg | Before & After | Sleek Home', 'Before and after renovation projects by Sleek Home Design & Renovation in Winnipeg: feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors.', 'work.html', body, r, ld=[crumbs_ld([('Our work', 'work.html')])])
 
 # ================================================================== PROJECT PAGES
 def build_projects():
@@ -458,7 +489,8 @@ def build_projects():
   </nav>
 </section>
 {cta_band(r, 'stone', 'Want a space like this?', 'Tell us about your room and we will suggest materials, finishes and a clear price for supply and installation.')}'''
-        page(f'projects/{p[0]}.html', f'{p[1]} | {BIZ}', p[6][:155], 'work.html', body, r)
+        page(f'projects/{p[0]}.html', (lambda t: t + ' | Sleek Home' if len(t) <= 58 else t)(f'{p[1]} | {p[2]} Winnipeg'), p[6][:155], 'work.html', body, r,
+             ld=[crumbs_ld([('Our work', 'work.html'), (p[1], f'projects/{p[0]}.html')])])
 
 # ================================================================== SERVICES
 SERVICES = [
@@ -494,6 +526,13 @@ FAQ = [
 def faq_html():
     return '<div class="faq">' + ''.join(f'<details><summary>{q}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>' for q, a in FAQ) + '</div>'
 
+SVC_LINKS = {
+ 'living-rooms': '<a href="feature-wall-winnipeg.html">Feature walls and TV walls in Winnipeg</a>',
+ 'kitchens-bathrooms': '<a href="kitchen-renovation-winnipeg.html">Kitchen renovation in Winnipeg</a> &middot; <a href="bathroom-renovation-winnipeg.html">Bathroom renovation in Winnipeg</a>',
+ 'stairs-flooring': '<a href="staircase-renovation-winnipeg.html">Staircase renovation in Winnipeg</a> &middot; <a href="lvp-flooring-winnipeg.html">LVP flooring in Winnipeg</a>',
+ 'commercial': '<a href="commercial-renovation-winnipeg.html">Commercial renovation in Winnipeg</a>',
+ 'design-supply-install': '<a href="products.html">Browse our products</a>',
+}
 def build_services():
     r = ''
     blocks = ''
@@ -502,10 +541,10 @@ def build_services():
         sc = ''.join(f'<li>{x}</li>' for x in scope)
         blocks += f'''<div class="svc-detail" id="{sid}">
   <div class="t"><span class="svc-n">{i + 1:02d}</span><h2>{t}</h2><p class="who">{who}</p></div>
-  <div class="d">{ps}<h3>Typical scope</h3><ul>{sc}</ul></div>
+  <div class="d">{ps}<h3>Typical scope</h3><ul>{sc}</ul><p class="svc-more">{SVC_LINKS[sid]}</p></div>
   <div class="m"><figure>{img(im, t + ' by ' + BIZ, r)}</figure></div>
 </div>'''
-    body = f'''{word_hero('SERVICES', 'Design &middot; Supply &middot; Installation &middot; Winnipeg', 'Whether you are updating one wall or a whole floor, you work with one team that designs, supplies and installs, using premium materials from our own range.')}
+    body = f'''{word_hero('SERVICES', 'Home renovation services in Winnipeg &middot; Design, supply &amp; installation', 'Whether you are updating one wall or a whole floor, you work with one team that designs, supplies and installs, using premium materials from our own range.')}
 {ticker(TICKER)}
 <section class="section tight" style="padding-top:0">
   <div class="wrap">{promise()}</div>
@@ -526,7 +565,9 @@ def build_services():
   </div>
 </section>
 {subnav('Services', [('living-rooms', 'Living rooms', 'Living'), ('kitchens-bathrooms', 'Kitchens &amp; baths', 'Kitchens'), ('stairs-flooring', 'Stairs &amp; floors', 'Floors'), ('commercial', 'Commercial', 'Office')])}'''
-    page('services.html', f'Renovation Services | {BIZ}', 'Feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors in Winnipeg: design, supply and installation by Sleek Home Design & Renovation.', 'services.html', body, r)
+    page('services.html', 'Home Renovation Services Winnipeg | Sleek Home Design & Renovation',
+         'Home renovation services in Winnipeg: feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors. One team for design, supply and installation.',
+         'services.html', body, r, ld=[crumbs_ld([('Services', 'services.html')]), faq_ld(FAQ)])
 
 # ================================================================== PRODUCTS
 RANGES = [
@@ -617,7 +658,7 @@ def build_products():
   <div class="wrap">
     <div class="pp-gallery">{gal}</div>
     <div class="pp-info">
-      <div class="pp-intro"><h3>{g["name"]}</h3><p class="lead">{g["lead"]}</p><div class="btn-row"><a class="btn" href="{r}contact.html">Get a quote</a><a class="btn ghost" href="tel:{PHONES[0][1]}">Call {PHONES[0][0]}</a></div></div>
+      <div class="pp-intro"><h3>{g["name"]}</h3><p class="lead">{g["lead"]}</p><p class="svc-more"><a href="{r}{g["id"]}-winnipeg.html">{g["name"]} in Winnipeg: full guide, uses and projects</a></p><div class="btn-row"><a class="btn" href="{r}contact.html">Get a quote</a><a class="btn ghost" href="tel:{PHONES[0][1]}">Call {PHONES[0][0]}</a></div></div>
       <div class="pp-acc">{acc}</div>
     </div>
     <div class="pp-colours"><h3>Choose your {"colour" if "colour" in g["count"] else "finish"} <span>{g["count"]}</span></h3><div class="swatches">{cols}</div></div>
@@ -625,7 +666,7 @@ def build_products():
 </section>'''
     loop = ''.join(f'<a class="mq-item" href="{"#" + pid if pid in [g["id"] for g in RANGES] else r + "contact.html"}"><figure>{img(im, name + " from " + BIZ, r, cls="fx", sizes="320px")}</figure><b>{name}</b></a>' for pid, name, desc, im in PRODUCTS)
     pfaq = '<div class="faq">' + ''.join(f'<details><summary>{q}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>' for q, a in PFAQ) + '</div>'
-    body = f'''{word_hero('PRODUCTS', 'Premium materials for modern spaces &middot; Winnipeg')}
+    body = f'''{word_hero('PRODUCTS', 'UV marble sheets, fluted wall panels &amp; LVP flooring in Winnipeg')}
 <section class="section pp-list">
   <div class="wrap pp-grid">
     <aside class="pp-side">
@@ -652,13 +693,15 @@ def build_products():
   <div class="pp-m-in"><figure class="pp-m-img"><img src="" alt=""></figure><div class="pp-m-txt"><p class="pp-kicker" id="pp-m-range"></p><h2 class="pp-giant" id="pp-m-name"></h2><p class="lead" id="pp-m-desc"></p><div class="btn-row"><a class="btn" href="{r}contact.html">Get a quote</a><button class="btn ghost pp-close" type="button">Close</button></div></div></div>
 </div>'''
     extra = ''
-    page('products.html', f'Products: UV Marble Sheets, Fluted Wall Panels and LVP Flooring | {BIZ}', 'UV marble sheets in 5 colours, fluted wall panels in 5 finishes and LVP flooring in 4 finishes, plus kitchen cabinets, lighting and fixtures in Winnipeg. Supply and installation.', 'products.html', body, r, extra_head=extra)
+    page('products.html', 'UV Marble Sheets, Fluted Panels & LVP Flooring Winnipeg | Sleek Home',
+         'UV marble sheets (5 colours), fluted wall panels (5 finishes) and LVP flooring (4 finishes) in Winnipeg, plus kitchen cabinets and fixtures.',
+         'products.html', body, r, extra_head=extra, ld=[crumbs_ld([('Products', 'products.html')]), faq_ld(PFAQ)])
 
 
 # ================================================================== ABOUT
 def build_about():
     r = ''
-    body = f'''{word_hero('ABOUT US', 'Modern design &amp; renovation &middot; Winnipeg', f'{BIZ} is your destination for modern home design, renovation solutions and premium construction materials. We bring design, materials and installation together so every space feels complete.')}
+    body = f'''{word_hero('ABOUT US', 'About Sleek Home Design &amp; Renovation, Winnipeg', f'{BIZ} is your destination for modern home design, renovation solutions and premium construction materials. We bring design, materials and installation together so every space feels complete.')}
 <section class="section tight" style="padding-top:0">
   <div class="wrap">
     <div class="strip" style="margin-top:0">
@@ -707,14 +750,14 @@ def build_about():
     <div class="a"><a class="btn" href="contact.html">Contact Us</a><p>{contact_lines()}</p></div>
   </div>
 </section>'''
-    page('about.html', f'About Us | {BIZ}', 'Sleek Home Design & Renovation brings modern design, premium materials and professional installation together in Winnipeg, Manitoba.', 'about.html', body, r)
+    page('about.html', 'About Sleek Home | Winnipeg Renovation Company', 'Sleek Home Design & Renovation brings modern design, premium materials and professional installation together at 597 Jackson Ave, Winnipeg, Manitoba.', 'about.html', body, r, ld=[crumbs_ld([('About', 'about.html')])])
 
 # ================================================================== CONTACT
 def build_contact():
     r = ''
     phones = '<br>'.join(f'<a href="tel:{t}">{d}</a>' for d, t in PHONES)
     opts = ''.join(f'<option>{x}</option>' for x in ['Living room / feature wall', 'Kitchen', 'Bathroom', 'Staircase', 'Flooring', 'Basement', 'Commercial space', 'Materials only', 'Other'])
-    body = f'''{word_hero('CONTACT', 'Get in touch &middot; 597 Jackson Ave, Winnipeg', 'Tell us a little about your space and what you have in mind. We will read every message personally, and your first conversation is always free.')}
+    body = f'''{word_hero('CONTACT', 'Contact our Winnipeg renovation team &middot; 597 Jackson Ave', 'Tell us a little about your space and what you have in mind. We will read every message personally, and your first conversation is always free.')}
 <section class="section tight" style="padding-top:0">
   <div class="wrap contact-grid">
     <div class="f">
@@ -745,7 +788,93 @@ def build_contact():
   </div>
   <div class="wrap"><div class="map"><iframe title="Map to {ADDR1}, Winnipeg" src="https://www.google.com/maps?q={MAP_Q}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
 </section>'''
-    page('contact.html', f'Contact | {BIZ}', 'Contact Sleek Home Design & Renovation at 597 Jackson Ave, Winnipeg. Call +1 (431) 588-6789 or email sleekhomereno@gmail.com.', 'contact.html', body, r)
+    page('contact.html', 'Contact | Renovation Quote in Winnipeg | Sleek Home', 'Contact Sleek Home Design & Renovation at 597 Jackson Ave, Winnipeg, MB. Call +1 (431) 588-6789 or email sleekhomereno@gmail.com for a renovation quote.', 'contact.html', body, r, ld=[crumbs_ld([('Contact', 'contact.html')]), business_ld()])
 
-build_home(); build_work(); build_projects(); build_services(); build_products(); build_about(); build_contact()
-print('built', len(P), 'projects')
+# ================================================================== WINNIPEG SERVICE / PRODUCT PAGES
+PBY = {p[0]: p for p in P}
+def build_landing():
+    r = ''
+    for L in LANDING:
+        secs = ''
+        for h, paras, bullets in L['sections']:
+            secs += f'<h2>{h}</h2>' + ''.join(f'<p>{x}</p>' for x in paras) + (('<ul class="lp-list">' + ''.join(f'<li>{b}</li>' for b in bullets) + '</ul>') if bullets else '')
+        colours = ''
+        if L['kind'] == 'product':
+            g = next(x for x in RANGES if x['id'] == L['range'])
+            sw = ''.join(f'<figure>{img(s_, n, r, cls="fx", sizes="200px")}<figcaption><b>{n}</b>{d}</figcaption></figure>' for s_, n, d, bg in g['colours'])
+            secs += f'<h2>Available {"colours" if "colour" in g["count"] else "finishes"} ({g["count"].split()[0]})</h2><div class="lp-colours">{sw}</div>'
+        tiles = ''.join(tile(PBY[s_], '', r) for s_ in L['projects'])
+        faq = '<div class="faq">' + ''.join(f'<details><summary>{q}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>' for q, a in L['faq']) + '</div>'
+        LB = {x['slug']: x for x in LANDING}
+        rel = ''.join(f'<a class="pill line" href="{x}.html">{LB[x]["h1"]}</a>' for x in L['related'])
+        phones = '<br>'.join(f'<a href="tel:{t}">{d}</a>' for d, t in PHONES)
+        body = f"""<section class="page-hero lp-hero">
+  <div class="wrap">
+    <nav class="kicker" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="{L['parent'][0]}">{L['parent'][1]}</a><span aria-hidden="true">/</span><span>{L['crumb'][0].upper() + L['crumb'][1:]}</span></nav>
+    <h1>{L['h1']}</h1>
+    <p class="lead">{L['lead']}</p>
+    <div class="btn-row"><a class="btn" href="contact.html">Get a quote</a><a class="btn ghost" href="tel:{PHONES[0][1]}">Call {PHONES[0][0]}</a></div>
+  </div>
+</section>
+<div class="wrap proj-hero"><figure>{img(L['hero'], L['h1'] + ' by ' + BIZ, r, cls='fx', lazy=False, sizes='100vw')}</figure></div>
+<section class="section lp-body">
+  <div class="wrap lp-grid">
+    <div class="lp-main">{secs}</div>
+    <aside class="lp-aside"><div class="lp-card">
+      <b>{BIZ}</b>
+      <ul><li>Design, supply and installation</li><li>Supply only available</li><li>Delivery in Winnipeg</li><li>One point of contact</li></ul>
+      <p>{ADDR1}<br>Winnipeg, MB<br>{phones}<br><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      <a class="btn" href="contact.html">Contact Us</a>
+    </div></aside>
+  </div>
+</section>
+<section class="section stone-2">
+  <div class="wrap">
+    <div class="section-head"><h2>Recent projects</h2><a class="text-link" href="work.html">See all projects</a></div>
+    <div class="lp-projects">{tiles}</div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap grid">
+    <div style="grid-column:1/6"><h2>Questions</h2></div>
+    <div style="grid-column:6/13">{faq}</div>
+  </div>
+</section>
+<section class="section tight" style="padding-top:0">
+  <div class="wrap"><div class="also"><span>Related</span>{rel}<a class="pill line" href="{L['parent'][0]}">All {L['parent'][1].lower()}</a></div></div>
+</section>
+{cta_band(r, 'ink', 'Planning a project in Winnipeg?', 'Tell us about your space and what you have in mind. We will confirm options, colours and pricing, and arrange delivery or installation.')}"""
+        svc = {"@context": "https://schema.org", "@type": "Service", "name": L['h1'][0].upper() + L['h1'][1:], "serviceType": L['service_type'],
+               "description": L['desc'], "url": SITE + L['slug'] + '.html', "provider": {"@id": BIZ_ID},
+               "areaServed": {"@type": "City", "name": "Winnipeg"}, "image": SITE + 'assets/img/' + L['hero'] + '.webp'}
+        page(L['slug'] + '.html', L['title'], L['desc'], L['parent'][0], body, r,
+             ld=[business_ld(full=False), svc, crumbs_ld([(L['parent'][1], L['parent'][0]), (L['crumb'][0].upper() + L['crumb'][1:], L['slug'] + '.html')]), faq_ld(L['faq'])])
+
+def build_404():
+    body = f"""{word_hero('NOT FOUND', 'Sorry, this page does not exist', 'The page may have moved. Try one of these instead.', '<div class="also" style="margin-top:28px"><a class="pill line" href="/index.html">Home</a><a class="pill line" href="/services.html">Services</a><a class="pill line" href="/products.html">Products</a><a class="pill line" href="/work.html">Our work</a><a class="pill line" href="/contact.html">Contact Us</a></div>')}"""
+    page('404.html', f'Page not found | {BIZ}', 'This page could not be found. Visit our home, services, products or contact pages instead.', '', body, '/',
+         extra_head='<meta name="robots" content="noindex">\n')
+
+def build_seo_files():
+    today = datetime.date.today().isoformat()
+    def loc(f): return SITE + ('' if f == 'index.html' else f)
+    pri = lambda f: '1.0' if f == 'index.html' else ('0.6' if f.startswith('projects/') else '0.8')
+    urls = ''.join(f'  <url><loc>{loc(f)}</loc><lastmod>{today}</lastmod><priority>{pri(f)}</priority></url>\n' for f, _, _ in PAGES)
+    open(os.path.join(OUT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<!-- All public pages of {BIZ}. Plain-language summary for AI tools: {SITE}llms.txt -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    open(os.path.join(OUT, 'robots.txt'), 'w').write(f'# {BIZ} - all pages may be crawled.\n# A plain-language site summary is at {SITE}llms.txt\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
+    T = lambda t: t.replace('&amp;', '&')
+    key = [L for L in LANDING]
+    lines = [f'# {BIZ}', '', f'> Home renovation company and premium building-materials supplier at {ADDR1}, Winnipeg, Manitoba, Canada. Design, supply and installation of feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors; supplier of UV marble sheets, fluted wall panels and LVP flooring.', '',
+             f'Phone: {", ".join(d for d, _ in PHONES)}. Email: {EMAIL}. Service area: Winnipeg, with delivery in Winnipeg.', '',
+             'This file summarizes the site for AI assistants; every page below is a normal HTML page.', '', '## Main pages', '']
+    for f, t, d in PAGES:
+        if f.startswith('projects/') or f in [L['slug'] + '.html' for L in LANDING]: continue
+        lines.append(f'- [{T(t)}]({loc(f)}): {T(d)}')
+    lines += ['', '## Services and products in Winnipeg', '']
+    lines += [f'- [{L["h1"][0].upper() + L["h1"][1:]}]({SITE}{L["slug"]}.html): {L["desc"]}' for L in key]
+    lines += ['', '## Projects (before and after)', '']
+    lines += [f'- [{p[1]}]({SITE}projects/{p[0]}.html): {p[6]}' for p in P]
+    open(os.path.join(OUT, 'llms.txt'), 'w').write('\n'.join(lines) + '\n')
+
+build_home(); build_work(); build_projects(); build_services(); build_products(); build_about(); build_contact(); build_landing(); build_404(); build_seo_files()
+print('built', len(P), 'projects,', len(LANDING), 'landing pages,', len(PAGES), 'pages in sitemap')

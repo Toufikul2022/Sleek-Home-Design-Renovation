@@ -1,3 +1,5 @@
+# Sleek Home Design & Renovation - all pages may be crawled.
+# A plain-language site summary is at https://www.sleekhomereno.ca/llms.txt
 User-agent: *
 Allow: /
 

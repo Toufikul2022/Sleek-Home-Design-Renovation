@@ -940,3 +940,48 @@ body.js .reveal.in{clip-path:inset(0 0 0 0 round var(--rad))}
   .hero .btn-row .btn{flex:none;width:100%;white-space:nowrap}
 }
 @media (min-width:901px){.hero-copy .btn-row{grid-column:7/13}}
+/* ---------- SEO structure: keyword tagline is the H1 under the giant decorative word ---------- */
+.page-hero h1.pp-tag{font-family:var(--font);font-weight:500;font-size:15px;line-height:1.5;letter-spacing:.14em;max-width:none;text-transform:uppercase;margin:clamp(18px,2vw,28px) 0 0;text-wrap:balance}
+p.pp-word{font-family:"Anton",var(--display)}
+.h1-kicker{display:block;font-family:var(--font);font-weight:500;font-size:clamp(12px,1.1vw,15px);letter-spacing:.16em;line-height:1.4;margin-bottom:clamp(14px,1.6vw,22px);color:var(--gold-2)}
+.svc-more{margin:20px 0 0;font-weight:500}
+.svc-more a{text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--gold)}
+/* footer keyword links */
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 clamp(36px,4vw,56px);padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.foot-links b{width:100%;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash);font-weight:500;margin-bottom:6px}
+.foot-links a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.2);border-radius:99px;font-size:14px;color:var(--white);transition:background .3s var(--ease),color .3s var(--ease)}
+.foot-links a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+/* landing pages */
+.lp-hero h1{max-width:16ch}
+.lp-hero .lead{max-width:44ch}
+.lp-hero .btn-row{margin-top:28px}
+.lp-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:40px;align-items:start}
+.lp-main{grid-column:1/8}
+.lp-main h2{font-size:clamp(1.9rem,3vw,2.8rem);margin:clamp(36px,4vw,56px) 0 16px;max-width:22ch}
+.lp-main h2:first-child{margin-top:0}
+.lp-main p{max-width:62ch}
+.lp-list{margin:0;padding:0;list-style:none;display:grid;gap:8px;max-width:62ch}
+.lp-list li{position:relative;padding:12px 16px 12px 44px;background:var(--stone-2);border-radius:var(--rad-sm)}
+.lp-list li::before{content:"";position:absolute;left:18px;top:50%;width:9px;height:9px;background:var(--gold);transform:translateY(-50%) rotate(45deg)}
+.lp-aside{grid-column:9/13;position:sticky;top:calc(var(--hdr) + 24px)}
+.lp-card{background:var(--ink);color:var(--white);border-radius:var(--rad);padding:28px}
+.lp-card > b{display:block;font-family:var(--display);font-size:1.15rem;margin-bottom:14px}
+.lp-card ul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.lp-card li::before{content:"\2713";color:var(--gold);margin-right:10px}
+.lp-card p{font-size:15px;color:var(--ash);margin:0 0 22px}
+.lp-card p a{color:var(--white);text-decoration-color:rgba(255,255,255,.35)}
+.lp-card .btn{background:var(--gold);border-color:var(--gold);color:var(--ink);width:100%}
+.lp-colours{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lp-colours figure{margin:0;background:var(--stone-2);border-radius:var(--rad);padding:10px 10px 16px}
+.lp-colours img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--rad-sm)}
+.lp-colours figcaption{padding:10px 6px 0;font-size:14px;line-height:1.45;color:var(--char)}
+.lp-colours figcaption b{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
+.lp-projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.lp-projects .tile .frame{aspect-ratio:4/3}
+@media (max-width:900px){
+  .lp-main,.lp-aside{grid-column:1/13}
+  .lp-aside{position:static}
+  .lp-projects{grid-template-columns:1fr}
+  .page-hero h1.pp-tag{font-size:12px}
+  .lp-hero .btn-row .btn{flex:1 1 auto}
+}
