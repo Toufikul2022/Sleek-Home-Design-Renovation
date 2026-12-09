@@ -174,6 +174,10 @@ def head(title, desc, r, extra='', fname='index.html'):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_CA">
+<meta property="og:site_name" content="{BIZ}">
+<meta name="geo.region" content="CA-MB">
+<meta name="geo.placename" content="Winnipeg">
 <meta property="og:image" content="{SITE}assets/img/living-room-marble-oak.jpg">
 <meta property="og:url" content="{url}">
 <link rel="canonical" href="{url}">
@@ -346,6 +350,23 @@ def reviews_section(r, panel=True):
 </section>'''
 
 # ================================================================== HOME
+HOME_FAQ = [  # (question, answer html, answer text for schema)
+ ('Where is Sleek Home Design & Renovation located?',
+  'We are at 597 Jackson Ave, Winnipeg, Manitoba. Call <a href="tel:+14315886789">+1 (431) 588-6789</a> or email <a href="mailto:sleekhomereno@gmail.com">sleekhomereno@gmail.com</a>.',
+  'We are at 597 Jackson Ave, Winnipeg, Manitoba. Call +1 (431) 588-6789 or email sleekhomereno@gmail.com.'),
+ ('Do you work across Winnipeg?',
+  'Yes. We renovate homes and businesses across Winnipeg and deliver materials across the city.',
+  'Yes. We renovate homes and businesses across Winnipeg and deliver materials across the city.'),
+ ('What renovation services do you offer in Winnipeg?',
+  'Design, supply and installation of <a href="feature-wall-winnipeg.html">feature walls and TV walls</a>, <a href="kitchen-renovation-winnipeg.html">kitchens</a>, <a href="bathroom-renovation-winnipeg.html">bathrooms</a>, <a href="staircase-renovation-winnipeg.html">staircases</a>, <a href="lvp-flooring-winnipeg.html">flooring</a> and <a href="commercial-renovation-winnipeg.html">commercial interiors</a>.',
+  'Design, supply and installation of feature walls and TV walls, kitchens, bathrooms, staircases, flooring and commercial interiors.'),
+ ('Can I buy renovation materials in Winnipeg without installation?',
+  'Yes. <a href="uv-marble-sheets-winnipeg.html">UV marble sheets</a>, <a href="fluted-wall-panels-winnipeg.html">fluted wall panels</a>, <a href="lvp-flooring-winnipeg.html">LVP flooring</a>, kitchen cabinets, lighting and fixtures are available supply only, with delivery in Winnipeg.',
+  'Yes. UV marble sheets, fluted wall panels, LVP flooring, kitchen cabinets, lighting and fixtures are available supply only, with delivery in Winnipeg.'),
+ ('How do I get a renovation quote in Winnipeg?',
+  'Call or email us, or use the <a href="contact.html">contact form</a>. Share a few photos and measurements of your space and we will arrange a conversation and a visit.',
+  'Call or email us, or use the contact form. Share a few photos and measurements of your space and we will arrange a conversation and a visit.'),
+]
 def build_home():
     r = ''
     byslug = {p[0]: p for p in P}
@@ -407,6 +428,12 @@ def build_home():
   </div>
 </section>
 {reviews_section(r)}
+<section class="panel section stone-2" id="winnipeg-faq">
+  <div class="wrap grid">
+    <div style="grid-column:1/6"><span class="eyebrow">Winnipeg, Manitoba</span><h2 class="rise">Renovation questions from Winnipeg homeowners</h2></div>
+    <div style="grid-column:6/13"><div class="faq">{''.join(f'<details><summary>{q}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>' for q, a, _ in HOME_FAQ)}</div></div>
+  </div>
+</section>
 <section class="panel section stone-2">
   <div class="wrap split">
     <div class="t">
@@ -424,14 +451,15 @@ def build_home():
     page('index.html', 'Home Renovation Winnipeg | Sleek Home Design & Renovation',
          'Home renovation in Winnipeg: feature walls, kitchens, bathrooms, stairs and flooring, plus UV marble sheets, fluted panels and LVP flooring. Supply and install.',
          'index.html', body, r, main_cls='main flush', extra_head=extra,
-         ld=[business_ld(), {"@context": "https://schema.org", "@type": "WebSite", "name": BIZ, "url": SITE, "publisher": {"@id": BIZ_ID}}])
+         ld=[business_ld(), {"@context": "https://schema.org", "@type": "WebSite", "name": BIZ, "url": SITE, "inLanguage": "en-CA", "publisher": {"@id": BIZ_ID}},
+             faq_ld([(q, t) for q, _, t in HOME_FAQ])])
 
 # ================================================================== WORK
 def build_work():
     r = ''
     tiles = ''.join(tile(p, f'p{(i % 6) + 1}', r, f' data-cat="{p[3]}"') for i, p in enumerate(P))
     fbtns = ''.join(f'<button type="button" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{v}</button>' for k, v in CATS)
-    body = f'''{word_hero('OUR WORK', 'Home renovation projects in Winnipeg &middot; Before &amp; after', 'Living rooms, kitchens, bathrooms, staircases, floors and commercial interiors, transformed with the premium materials we supply and install.', f'<div class="filters" role="group" aria-label="Filter projects">{fbtns}</div>')}
+    body = f'''{word_hero('OUR WORK', 'Home renovation projects in Winnipeg &middot; Before &amp; after', 'Living rooms, kitchens, bathrooms, staircases, floors and commercial interiors, transformed by our Winnipeg team with the premium materials we supply and install.', f'<div class="filters" role="group" aria-label="Filter projects">{fbtns}</div>')}
 <section class="section tight" style="padding-top:0">
   <div class="wrap"><div class="work index">{tiles}</div></div>
 </section>
@@ -441,7 +469,7 @@ def build_work():
     <div class="a"><a class="btn" href="contact.html">Contact Us</a></div>
   </div>
 </section>'''
-    page('work.html', 'Renovation Projects Winnipeg | Before & After | Sleek Home', 'Before and after renovation projects by Sleek Home Design & Renovation in Winnipeg: feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors.', 'work.html', body, r, ld=[crumbs_ld([('Our work', 'work.html')])])
+    page('work.html', 'Renovation Projects Winnipeg | Before & After | Sleek Home', 'Before and after renovation projects by Winnipeg\'s Sleek Home Design & Renovation: feature walls, kitchens, bathrooms, stairs, flooring and offices.', 'work.html', body, r, ld=[crumbs_ld([('Our work', 'work.html')])])
 
 # ================================================================== PROJECT PAGES
 def build_projects():
@@ -473,12 +501,12 @@ def build_projects():
     <h1>{e(p[1])}</h1>
   </div>
 </section>
-<div class="wrap proj-hero"><figure>{img(hero_img(p), p[1] + ' by ' + BIZ, r, cls='fx', lazy=False, sizes='100vw')}</figure></div>
+<div class="wrap proj-hero"><figure>{img(hero_img(p), p[1] + ' by ' + BIZ + ', Winnipeg', r, cls='fx', lazy=False, sizes='100vw')}</figure></div>
 <section class="wrap">
   <div class="proj-meta">
     <div class="t"><p class="lead">{e(p[6])}</p></div>
     <div class="d">
-      <dl><dt>Project</dt><dd>{e(p[2])}</dd><dt>Materials</dt><dd>{e(p[8])}</dd><dt>Service</dt><dd>Design, supply and installation</dd></dl>
+      <dl><dt>Project</dt><dd>{e(p[2])}</dd><dt>Materials</dt><dd>{e(p[8])}</dd><dt>Service</dt><dd>Design, supply and installation</dd><dt>Company</dt><dd>{BIZ}, Winnipeg, MB</dd></dl>
       <h2 class="sub">Scope of work</h2>
       <ul class="highlights">{scope}</ul>
     </div>
@@ -489,8 +517,8 @@ def build_projects():
     <a class="next" href="{nxt[0]}.html"><small>Next project</small><b>{e(nxt[1])}</b></a>
   </nav>
 </section>
-{cta_band(r, 'stone', 'Want a space like this?', 'Tell us about your room and we will suggest materials, finishes and a clear price for supply and installation.')}'''
-        page(f'projects/{p[0]}.html', (lambda t: t + ' | Sleek Home' if len(t) <= 58 else t)(f'{p[1]} | {p[2]} Winnipeg'), p[6][:155], 'work.html', body, r,
+{cta_band(r, 'stone', 'Want a space like this in Winnipeg?', 'Tell us about your room and we will suggest materials, finishes and a clear price for supply and installation.')}'''
+        page(f'projects/{p[0]}.html', (lambda t: t + ' | Sleek Home' if len(t) <= 58 else t)(f'{p[1]} | {p[2]} Winnipeg'), (lambda d: d if len(d) <= 158 else d[:d.rfind(' ', 0, 154)].rstrip(',;: ') + '…')(f"{p[2]} by Winnipeg's Sleek Home: " + p[6][0].lower() + p[6][1:]), 'work.html', body, r,
              ld=[crumbs_ld([('Our work', 'work.html'), (p[1], f'projects/{p[0]}.html')])])
 
 # ================================================================== SERVICES
@@ -567,7 +595,7 @@ def build_services():
 </section>
 {subnav('Services', [('living-rooms', 'Living rooms', 'Living'), ('kitchens-bathrooms', 'Kitchens &amp; baths', 'Kitchens'), ('stairs-flooring', 'Stairs &amp; floors', 'Floors'), ('commercial', 'Commercial', 'Office')])}'''
     page('services.html', 'Home Renovation Services Winnipeg | Sleek Home Design & Renovation',
-         'Home renovation services in Winnipeg: feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors. One team for design, supply and installation.',
+         'Home renovation services in Winnipeg: feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors. Design, supply and installation.',
          'services.html', body, r, ld=[crumbs_ld([('Services', 'services.html')]), faq_ld(FAQ)])
 
 # ================================================================== PRODUCTS
@@ -881,7 +909,7 @@ def build_blog():
 {cta_band(r, 'ink', 'Have a question we have not answered?', 'Call or email us about your space. We are happy to explain options, colours and what will work best in your home.')}"""
     blog_ld = {"@context": "https://schema.org", "@type": "Blog", "name": f"{BIZ} Blog", "url": SITE + 'blog/index.html', "publisher": {"@id": BIZ_ID},
                "blogPost": [{"@type": "BlogPosting", "headline": x['title'], "url": SITE + f"blog/{x['slug']}.html", "datePublished": x['date']} for x in posts]}
-    page('blog/index.html', f'Renovation Blog & Guides | Winnipeg | {BIZ}', 'Renovation ideas and buying guides for Winnipeg homes: UV marble sheets, fluted wall panels, LVP flooring, kitchen backsplashes, feature walls and renovation planning.',
+    page('blog/index.html', f'Renovation Blog & Guides | Winnipeg | {BIZ}', 'Renovation ideas and buying guides for Winnipeg homes: UV marble sheets, fluted panels, LVP flooring, backsplashes, feature walls and planning.',
          '', body, r, extra_head=f'<link rel="alternate" type="application/rss+xml" title="{e(BIZ)} Blog" href="{SITE}blog/feed.xml">\n',
          ld=[blog_ld, crumbs_ld([('Blog', 'blog/index.html')])])
     for i, P in enumerate(posts):
