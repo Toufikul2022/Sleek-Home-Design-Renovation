@@ -1026,3 +1026,5 @@ p.pp-word{font-family:"Anton",var(--display)}
   .bl-hero h1{font-size:clamp(2.2rem,10vw,3.2rem)}
   .bl-toc{display:none}
 }
+/* breadcrumbs: 44px tap area on touch screens without changing the layout */
+@media (max-width:900px){.page-hero .kicker a{padding:10px 4px;margin:-10px -4px}}
