@@ -7,10 +7,11 @@ from blog import POSTS
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIZ = 'Sleek Home Design & Renovation'
-ADDR1, ADDR2 = '597 Jackson Ave', 'Winnipeg, Manitoba, Canada'
+ADDR1, ADDR2 = '597 Jackson Ave', 'Winnipeg, MB R3M 2J2, Canada'
+POSTAL = 'R3M 2J2'
 PHONES = [('+1 (431) 588-6789', '+14315886789'), ('+1 (431) 388-9220', '+14313889220'), ('+1 (204) 698-6006', '+12046986006')]
 EMAIL = 'sleekhomereno@gmail.com'
-MAP_Q = '597+Jackson+Ave,+Winnipeg,+MB,+Canada'
+MAP_Q = '597+Jackson+Ave,+Winnipeg,+MB+R3M+2J2,+Canada'
 # Opening hours (confirmed by the owner). Rows: (label, days for schema, opens, closes) - None = closed.
 HOURS = [('Monday to Friday', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], '10:00', '18:00'),
          ('Saturday', ['Saturday'], '11:00', '18:00'),
@@ -157,7 +158,7 @@ def faq_ld(qas):
 def business_ld(full=True):
     ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": BIZ_ID, "name": BIZ,
           "url": SITE, "telephone": PHONES[0][1], "email": EMAIL,
-          "address": {"@type": "PostalAddress", "streetAddress": ADDR1, "addressLocality": "Winnipeg", "addressRegion": "MB", "addressCountry": "CA"},
+          "address": {"@type": "PostalAddress", "streetAddress": ADDR1, "addressLocality": "Winnipeg", "addressRegion": "MB", "postalCode": POSTAL, "addressCountry": "CA"},
           "image": SITE + "assets/img/living-room-marble-oak.jpg", "logo": SITE + "assets/img/logo-ink.png",
           "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": d, "opens": o, "closes": c} for _, d, o, c in HOURS if o]}
     if full:
@@ -363,8 +364,8 @@ def reviews_section(r, panel=True):
 # ================================================================== HOME
 HOME_FAQ = [  # (question, answer html, answer text for schema)
  ('Where is Sleek Home Design & Renovation located?',
-  'We are at 597 Jackson Ave, Winnipeg, Manitoba. Call <a href="tel:+14315886789">+1 (431) 588-6789</a> or email <a href="mailto:sleekhomereno@gmail.com">sleekhomereno@gmail.com</a>.',
-  'We are at 597 Jackson Ave, Winnipeg, Manitoba. Call +1 (431) 588-6789 or email sleekhomereno@gmail.com.'),
+  'We are at 597 Jackson Ave, Winnipeg, MB R3M 2J2. Call <a href="tel:+14315886789">+1 (431) 588-6789</a> or email <a href="mailto:sleekhomereno@gmail.com">sleekhomereno@gmail.com</a>.',
+  'We are at 597 Jackson Ave, Winnipeg, MB R3M 2J2. Call +1 (431) 588-6789 or email sleekhomereno@gmail.com.'),
  ('Do you work across Winnipeg?',
   'Yes. We renovate homes and businesses across Winnipeg and deliver materials across the city.',
   'Yes. We renovate homes and businesses across Winnipeg and deliver materials across the city.'),
@@ -832,7 +833,7 @@ def build_contact():
   </div>
   <div class="wrap"><div class="map"><iframe title="Map to {ADDR1}, Winnipeg" src="https://www.google.com/maps?q={MAP_Q}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
 </section>'''
-    page('contact.html', 'Contact | Renovation Quote in Winnipeg | Sleek Home', 'Contact Sleek Home Design & Renovation at 597 Jackson Ave, Winnipeg, MB. Call +1 (431) 588-6789 or email sleekhomereno@gmail.com for a renovation quote.', 'contact.html', body, r, ld=[crumbs_ld([('Contact', 'contact.html')]), business_ld()])
+    page('contact.html', 'Contact | Renovation Quote in Winnipeg | Sleek Home', 'Contact Sleek Home Design & Renovation at 597 Jackson Ave, Winnipeg, MB R3M 2J2. Call +1 (431) 588-6789 or email sleekhomereno@gmail.com for a renovation quote.', 'contact.html', body, r, ld=[crumbs_ld([('Contact', 'contact.html')]), business_ld()])
 
 # ================================================================== WINNIPEG SERVICE / PRODUCT PAGES
 PBY = {p[0]: p for p in P}
@@ -868,7 +869,7 @@ def build_landing():
       <b>{BIZ}</b>
       <ul><li>Design, supply and installation</li><li>Supply only available</li><li>Delivery in Winnipeg</li><li>One point of contact</li></ul>
       {hours_html('hours lp-hours')}
-      <p>{ADDR1}<br>Winnipeg, MB<br>{phones}<br><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      <p>{ADDR1}<br>Winnipeg, MB {POSTAL}<br>{phones}<br><a href="mailto:{EMAIL}">{EMAIL}</a></p>
       <a class="btn" href="contact.html">Contact Us</a>
     </div></aside>
   </div>
@@ -1001,7 +1002,7 @@ def build_seo_files():
     open(os.path.join(OUT, 'robots.txt'), 'w').write(f'# {BIZ} - all pages may be crawled.\n# A plain-language site summary is at {SITE}llms.txt\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
     T = lambda t: t.replace('&amp;', '&')
     key = [L for L in LANDING]
-    lines = [f'# {BIZ}', '', f'> Home renovation company and premium building-materials supplier at {ADDR1}, Winnipeg, Manitoba, Canada. Design, supply and installation of feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors; supplier of UV marble sheets, fluted wall panels and LVP flooring.', '',
+    lines = [f'# {BIZ}', '', f'> Home renovation company and premium building-materials supplier at {ADDR1}, Winnipeg, Manitoba {POSTAL}, Canada. Design, supply and installation of feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors; supplier of UV marble sheets, fluted wall panels and LVP flooring.', '',
              f'Phone: {", ".join(d for d, _ in PHONES)}. Email: {EMAIL}. Hours: {hours_text()}. Service area: Winnipeg, with delivery in Winnipeg.', '',
              'This file summarizes the site for AI assistants; every page below is a normal HTML page.', '', '## Main pages', '']
     for f, t, d in PAGES:
