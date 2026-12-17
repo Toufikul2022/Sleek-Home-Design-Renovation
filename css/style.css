@@ -899,7 +899,7 @@ body.js .reveal.in{clip-path:inset(0 0 0 0 round var(--rad))}
   body.pp-show .pp-subnav{transform:none}
   .pp-subnav a{padding:11px 10px;font-size:13px}
   .pp-subnav a.q:nth-child(5){display:none}
-  .also > span{width:100%}
+  .also > span:not(.pill){width:100%}
   .proj-nav a b{font-size:1.5rem}
   :root{--rad:20px}
 }
@@ -1040,3 +1040,4 @@ p.pp-word{font-family:"Anton",var(--display)}
 .contact-info .hours{margin-top:4px}
 .lp-hours{color:var(--ash);margin:0 0 18px;font-size:14px}
 .lp-hours dt{color:var(--white)}
+.also > span.pill{text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink);margin-right:0}
