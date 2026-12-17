@@ -1028,3 +1028,15 @@ p.pp-word{font-family:"Anton",var(--display)}
 }
 /* breadcrumbs: 44px tap area on touch screens without changing the layout */
 @media (max-width:900px){.page-hero .kicker a{padding:10px 4px;margin:-10px -4px}}
+/* opening hours */
+.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:15px}
+.hours dt{font-weight:500}
+.hours dd{margin:0}
+.site-footer .hours-h{margin:18px 0 8px}
+.site-footer .hours{color:var(--ash)}
+.site-footer .hours dt{color:var(--white)}
+.mobile-nav .meta .hours{margin-top:18px;color:var(--ash)}
+.mobile-nav .meta .hours dt{color:var(--white)}
+.contact-info .hours{margin-top:4px}
+.lp-hours{color:var(--ash);margin:0 0 18px;font-size:14px}
+.lp-hours dt{color:var(--white)}

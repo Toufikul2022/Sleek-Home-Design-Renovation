@@ -11,6 +11,15 @@ ADDR1, ADDR2 = '597 Jackson Ave', 'Winnipeg, Manitoba, Canada'
 PHONES = [('+1 (431) 588-6789', '+14315886789'), ('+1 (431) 388-9220', '+14313889220'), ('+1 (204) 698-6006', '+12046986006')]
 EMAIL = 'sleekhomereno@gmail.com'
 MAP_Q = '597+Jackson+Ave,+Winnipeg,+MB,+Canada'
+# Opening hours (confirmed by the owner). Rows: (label, days for schema, opens, closes) - None = closed.
+HOURS = [('Monday to Friday', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], '10:00', '18:00'),
+         ('Saturday', ['Saturday'], '11:00', '18:00'),
+         ('Sunday', ['Sunday'], None, None)]
+def _t(h): H, M = map(int, h.split(':')); return f"{H % 12 or 12}{':%02d' % M if M else ''} {'a.m.' if H < 12 else 'p.m.'}"
+def hours_rows(): return [(l, f'{_t(o)}&ndash;{_t(c)}' if o else 'Closed') for l, _, o, c in HOURS]
+def hours_html(cls='hours'):
+    return f'<dl class="{cls}">' + ''.join(f'<dt>{l}</dt><dd>{v}</dd>' for l, v in hours_rows()) + '</dl>'
+def hours_text(): return '; '.join(f'{l} {v}' for l, v in hours_rows()).replace('&ndash;', '-')
 SOCIAL = [
  ('Facebook', 'https://www.facebook.com/profile.php?id=61596311229442',
   '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.1 23.7v-8H6.6V12h2.5v-1.6c0-4.1 1.8-6 5.9-6 .8 0 2.1.2 2.6.3v3.3h-1.4c-1.6 0-2.3.6-2.3 2.2V12h3.6l-.6 3.7h-3V24C19.4 23.2 24 18.2 24 12 24 5.4 18.6 0 12 0S0 5.4 0 12c0 5.6 3.9 10.4 9.1 11.7Z"/></svg>'),
@@ -149,7 +158,8 @@ def business_ld(full=True):
     ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": BIZ_ID, "name": BIZ,
           "url": SITE, "telephone": PHONES[0][1], "email": EMAIL,
           "address": {"@type": "PostalAddress", "streetAddress": ADDR1, "addressLocality": "Winnipeg", "addressRegion": "MB", "addressCountry": "CA"},
-          "image": SITE + "assets/img/living-room-marble-oak.jpg", "logo": SITE + "assets/img/logo-ink.png"}
+          "image": SITE + "assets/img/living-room-marble-oak.jpg", "logo": SITE + "assets/img/logo-ink.png",
+          "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": d, "opens": o, "closes": c} for _, d, o, c in HOURS if o]}
     if full:
         ld.update({"description": "Home renovation, design and premium construction materials in Winnipeg, Manitoba: feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors; UV marble sheets, fluted wall panels and LVP flooring.",
           "contactPoint": [{"@type": "ContactPoint", "telephone": t, "contactType": "customer service", "areaServed": "CA"} for _, t in PHONES],
@@ -212,6 +222,7 @@ def header(active, r):
   <a href="{r}index.html">Home</a>{mlinks}
   <div class="meta">
     <p>{ADDR1}, {ADDR2}<br>{phones}<br><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    {hours_html()}
     {social_links()}
   </div>
 </nav>
@@ -224,7 +235,7 @@ def footer(r):
   <div class="wrap">
     <div class="top">
       <div class="mark"><img src="{r}assets/img/logo-white.webp" alt="{BIZ}" width="660" height="356" loading="lazy" decoding="async"><p>Modern home design, renovation solutions and premium construction materials.</p>{social_links()}</div>
-      <div class="col wide"><b>{BIZ}</b><p>{ADDR1}<br>{ADDR2}</p><a class="gold-link" href="https://www.google.com/maps/search/?api=1&amp;query={MAP_Q}" target="_blank" rel="noopener" style="margin-top:12px">Get directions</a></div>
+      <div class="col wide"><b>{BIZ}</b><p>{ADDR1}<br>{ADDR2}</p><b class="hours-h">Hours</b>{hours_html()}<a class="gold-link" href="https://www.google.com/maps/search/?api=1&amp;query={MAP_Q}" target="_blank" rel="noopener" style="margin-top:12px">Get directions</a></div>
       <div class="col wide"><b>Contact</b>{phones}<a href="mailto:{EMAIL}">{EMAIL}</a></div>
       <div class="col"><b>Explore</b>{explore}</div>
     </div>
@@ -363,6 +374,9 @@ HOME_FAQ = [  # (question, answer html, answer text for schema)
  ('Can I buy renovation materials in Winnipeg without installation?',
   'Yes. <a href="uv-marble-sheets-winnipeg.html">UV marble sheets</a>, <a href="fluted-wall-panels-winnipeg.html">fluted wall panels</a>, <a href="lvp-flooring-winnipeg.html">LVP flooring</a>, kitchen cabinets, lighting and fixtures are available supply only, with delivery in Winnipeg.',
   'Yes. UV marble sheets, fluted wall panels, LVP flooring, kitchen cabinets, lighting and fixtures are available supply only, with delivery in Winnipeg.'),
+ ('What are your business hours?',
+  'Monday to Friday 10 a.m.&ndash;6 p.m., Saturday 11 a.m.&ndash;6 p.m., closed Sunday. You are welcome to visit us at 597 Jackson Ave during these hours.',
+  'Monday to Friday 10 a.m. to 6 p.m., Saturday 11 a.m. to 6 p.m., closed Sunday. You are welcome to visit us at 597 Jackson Ave during these hours.'),
  ('How do I get a renovation quote in Winnipeg?',
   'Call or email us, or use the <a href="contact.html">contact form</a>. Share a few photos and measurements of your space and we will arrange a conversation and a visit.',
   'Call or email us, or use the contact form. Share a few photos and measurements of your space and we will arrange a conversation and a visit.'),
@@ -810,6 +824,7 @@ def build_contact():
         <div><b>Office</b><p>{ADDR1}<br>{ADDR2}</p></div>
         <div><b>Phone</b><p>{phones}</p></div>
         <div><b>Email</b><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+        <div><b>Hours</b>{hours_html()}</div>
         <div><b>Service area</b><p>Winnipeg, Manitoba, with delivery in Winnipeg.</p></div>
         <div><b>Follow us</b>{social_links('social dark-ic')}</div>
       </div>
@@ -852,6 +867,7 @@ def build_landing():
     <aside class="lp-aside"><div class="lp-card">
       <b>{BIZ}</b>
       <ul><li>Design, supply and installation</li><li>Supply only available</li><li>Delivery in Winnipeg</li><li>One point of contact</li></ul>
+      {hours_html('hours lp-hours')}
       <p>{ADDR1}<br>Winnipeg, MB<br>{phones}<br><a href="mailto:{EMAIL}">{EMAIL}</a></p>
       <a class="btn" href="contact.html">Contact Us</a>
     </div></aside>
@@ -948,7 +964,7 @@ def build_blog():
     </div>
     <aside class="lp-aside">
       <nav class="bl-toc" aria-label="On this page"><b>On this page</b><ol>{tocl}<li><a href="#faq">FAQ</a></li></ol></nav>
-      <div class="lp-card"><b>Planning a project in Winnipeg?</b><ul><li>Design, supply and installation</li><li>Supply only available</li><li>Delivery in Winnipeg</li></ul><p>{ADDR1}, Winnipeg<br><a href="tel:{PHONES[0][1]}">{PHONES[0][0]}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p><a class="btn" href="{r}contact.html">Contact Us</a></div>
+      <div class="lp-card"><b>Planning a project in Winnipeg?</b><ul><li>Design, supply and installation</li><li>Supply only available</li><li>Delivery in Winnipeg</li></ul>{hours_html('hours lp-hours')}<p>{ADDR1}, Winnipeg<br><a href="tel:{PHONES[0][1]}">{PHONES[0][0]}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p><a class="btn" href="{r}contact.html">Contact Us</a></div>
     </aside>
   </div>
 </section>
@@ -986,7 +1002,7 @@ def build_seo_files():
     T = lambda t: t.replace('&amp;', '&')
     key = [L for L in LANDING]
     lines = [f'# {BIZ}', '', f'> Home renovation company and premium building-materials supplier at {ADDR1}, Winnipeg, Manitoba, Canada. Design, supply and installation of feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors; supplier of UV marble sheets, fluted wall panels and LVP flooring.', '',
-             f'Phone: {", ".join(d for d, _ in PHONES)}. Email: {EMAIL}. Service area: Winnipeg, with delivery in Winnipeg.', '',
+             f'Phone: {", ".join(d for d, _ in PHONES)}. Email: {EMAIL}. Hours: {hours_text()}. Service area: Winnipeg, with delivery in Winnipeg.', '',
              'This file summarizes the site for AI assistants; every page below is a normal HTML page.', '', '## Main pages', '']
     for f, t, d in PAGES:
         if f.startswith(('projects/', 'blog/')) and f != 'blog/index.html' or f in [L['slug'] + '.html' for L in LANDING]: continue
