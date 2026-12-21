@@ -416,7 +416,7 @@ def build_home():
   <div class="wrap">
     <div class="section-head"><h2 class="rise">Premium materials, ready for your project</h2><a class="text-link" href="products.html">All products</a></div>
     <div class="pp-cards row3">{range_cards(r, 'products.html')}</div>
-    <div class="also"><span>Also available</span><a class="pill line" href="contact.html">Kitchen cabinets</a><a class="pill line" href="contact.html">Lighting &amp; electrical</a><a class="pill line" href="contact.html">Plumbing fixtures</a><a class="pill line" href="contact.html">Home furnishings</a></div>
+    <div class="also"><span>Also available</span><a class="pill line" href="kitchen-cabinets-winnipeg.html">Kitchen cabinets</a><a class="pill line" href="flooring-store-winnipeg.html">Flooring store</a><a class="pill line" href="lighting-fixtures-winnipeg.html">Lighting &amp; fixtures</a><a class="pill line" href="bathroom-vanities-winnipeg.html">Bathroom vanities</a></div>
   </div>
 </section>
 <section class="panel section" id="services">
@@ -572,10 +572,10 @@ def faq_html():
 
 SVC_LINKS = {
  'living-rooms': '<a href="feature-wall-winnipeg.html">Feature walls and TV walls in Winnipeg</a>',
- 'kitchens-bathrooms': '<a href="kitchen-renovation-winnipeg.html">Kitchen renovation in Winnipeg</a> &middot; <a href="bathroom-renovation-winnipeg.html">Bathroom renovation in Winnipeg</a>',
- 'stairs-flooring': '<a href="staircase-renovation-winnipeg.html">Staircase renovation in Winnipeg</a> &middot; <a href="lvp-flooring-winnipeg.html">LVP flooring in Winnipeg</a>',
+ 'kitchens-bathrooms': '<a href="kitchen-renovation-winnipeg.html">Kitchen renovation in Winnipeg</a> &middot; <a href="kitchen-cabinets-winnipeg.html">Kitchen cabinets</a> &middot; <a href="bathroom-renovation-winnipeg.html">Bathroom renovation in Winnipeg</a> &middot; <a href="bathroom-vanities-winnipeg.html">Bathroom vanities</a>',
+ 'stairs-flooring': '<a href="staircase-renovation-winnipeg.html">Staircase renovation in Winnipeg</a> &middot; <a href="flooring-store-winnipeg.html">Flooring store in Winnipeg</a>',
  'commercial': '<a href="commercial-renovation-winnipeg.html">Commercial renovation in Winnipeg</a>',
- 'design-supply-install': '<a href="products.html">Browse our products</a>',
+ 'design-supply-install': '<a href="products.html">Browse our products</a> &middot; <a href="lighting-fixtures-winnipeg.html">Lighting and fixtures</a>',
 }
 def build_services():
     r = ''
@@ -708,7 +708,7 @@ def build_products():
     <div class="pp-colours"><h3>Choose your {"colour" if "colour" in g["count"] else "finish"} <span>{g["count"]}</span></h3><div class="swatches">{cols}</div></div>
   </div>
 </section>'''
-    loop = ''.join(f'<a class="mq-item" href="{"#" + pid if pid in [g["id"] for g in RANGES] else r + "contact.html"}"><figure>{img(im, name + " from " + BIZ, r, cls="fx", sizes="320px")}</figure><b>{name}</b></a>' for pid, name, desc, im in PRODUCTS)
+    loop = ''.join(f'<a class="mq-item" href="{"#" + pid if pid in [g["id"] for g in RANGES] else r + {"kitchen-cabinets": "kitchen-cabinets-winnipeg.html", "lighting-fixtures": "lighting-fixtures-winnipeg.html"}.get(pid, "contact.html")}"><figure>{img(im, name + " from " + BIZ, r, cls="fx", sizes="320px")}</figure><b>{name}</b></a>' for pid, name, desc, im in PRODUCTS)
     pfaq = '<div class="faq">' + ''.join(f'<details><summary>{q}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>' for q, a in PFAQ) + '</div>'
     body = f'''{word_hero('PRODUCTS', 'UV marble sheets, fluted wall panels &amp; LVP flooring in Winnipeg')}
 <section class="section pp-list">

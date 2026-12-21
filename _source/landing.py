@@ -146,14 +146,14 @@ LANDING = [
  ),
  dict(
   slug='uv-marble-sheets-winnipeg', kind='product', range='uv-marble-sheets', parent=('products.html', 'Products'), crumb='UV marble sheets',
-  title='UV Marble Sheets Winnipeg | 5 Colours, Supply & Installation | Sleek Home',
+  title='UV & PVC Marble Sheets Winnipeg | 5 Colours | Sleek Home',
   desc='UV marble sheets in Winnipeg: high-gloss, waterproof marble-look wall panels in 5 colours for feature walls, backsplashes and showers. Supply or install.',
   h1='UV marble sheets in Winnipeg',
   lead='High-gloss, waterproof marble-look wall sheets in five colours, available to buy or supplied and installed by our team.',
   hero='products/uv-marble-range', service_type='UV marble sheet supply and installation',
   sections=[
    ('What are UV marble sheets?', [
-     'UV marble sheets are lightweight wall panels with a high-gloss, UV-cured surface printed to look like natural marble. They give you the look of polished stone without its weight, cost or installation time, and the surface is waterproof and easy to clean.'], []),
+     'UV marble sheets, often sold as PVC marble sheets, are lightweight wall panels with a high-gloss, UV-cured surface printed to look like natural marble. They give you the look of polished stone without its weight, cost or installation time, and the surface is waterproof and easy to clean.'], []),
    ('Where to use them', [], [
      'TV walls, media walls and fireplace surrounds',
      'Kitchen backsplashes',
@@ -173,14 +173,15 @@ LANDING = [
  ),
  dict(
   slug='fluted-wall-panels-winnipeg', kind='product', range='fluted-wall-panels', parent=('products.html', 'Products'), crumb='Fluted wall panels',
-  title='Fluted Wall Panels Winnipeg | Wood & Marble Finishes | Sleek Home',
-  desc='Fluted wall panels in Winnipeg in 5 finishes: Ash Grey Oak, Matte Black, Natural Oak, Gloss White Marble and Grey Marble. Supply only or supply and installation.',
-  h1='Fluted wall panels in Winnipeg',
+  title='Fluted & Slat Wall Panels Winnipeg | Wood & Marble Finishes',
+  desc='Fluted and slat wall panels in Winnipeg: Ash Grey Oak, Matte Black, Natural Oak, Gloss White Marble and Grey Marble. Supply only or supply and install.',
+  h1='Fluted and slat wall panels in Winnipeg',
   lead='Fluted panels in wood and marble finishes that add depth, texture and warmth to living rooms, bedrooms and offices.',
   hero='products/fluted-room', service_type='Fluted wall panel supply and installation',
   sections=[
    ('Texture that a flat wall cannot give you', [
-     'Fluted wall panels create rhythm and shadow across a wall. Choose a natural wood look for warmth or a marble look for elegance, and combine them with UV marble sheets and LED lighting for a complete feature wall.'], []),
+     'Fluted wall panels create rhythm and shadow across a wall. Choose a natural wood look for warmth or a marble look for elegance, and combine them with UV marble sheets and LED lighting for a complete feature wall.',
+     'Fluted panels are often called slat wall panels or wood slat panels. We also supply slatted and acoustic wall panels for living rooms, offices and boardrooms that need better sound as well as a modern look.'], []),
    ('Where to use fluted panels', [], [
      'Either side of a marble TV wall',
      'Headboard and bedroom walls',
@@ -223,5 +224,124 @@ LANDING = [
    ('Do you install the flooring too?', 'Yes. We supply and install LVP flooring, including subfloor preparation, trims and transitions. You can also buy flooring only.'),
   ],
   related=['staircase-renovation-winnipeg', 'kitchen-renovation-winnipeg', 'commercial-renovation-winnipeg'],
+ ),
+ dict(
+  slug='kitchen-cabinets-winnipeg', kind='service', parent=('products.html', 'Products'), crumb='Kitchen cabinets',
+  title='Kitchen Cabinets Winnipeg | Gloss, Matte & Wood-Look | Sleek Home',
+  desc='Modern kitchen cabinets in Winnipeg in high-gloss, matte and wood-look finishes, with backsplashes and LED lighting. Supply only, or supply and installation.',
+  h1='Kitchen cabinets in Winnipeg',
+  lead='Modern cabinetry in high-gloss, matte and wood-look finishes, supplied on its own or installed as part of a complete kitchen.',
+  hero='kitchen-backsplash-after', service_type='Kitchen cabinet supply and installation',
+  sections=[
+   ('Modern cabinets for Winnipeg kitchens', [
+     'New cabinet doors change the look of a kitchen more than any other single update. We supply modern cabinetry in finishes that suit how you live and the style you want, and match it with handles, a backsplash and lighting.'], []),
+   ('Finishes', [], [
+     'High-gloss doors for a bright, contemporary kitchen',
+     'Matte doors for a calm, modern look',
+     'Wood-look doors for warmth',
+     'Coordinated handles and hardware']),
+   ('Complete the kitchen', [
+     'Cabinets look their best with the right surroundings. Pair them with a grout-free UV marble sheet backsplash, fluted accent panels on the island and under-cabinet LED lighting.'], [
+     '<a href="uv-marble-sheets-winnipeg.html">UV marble sheet backsplashes</a>',
+     '<a href="fluted-wall-panels-winnipeg.html">Fluted accent panels</a>',
+     '<a href="lighting-fixtures-winnipeg.html">Under-cabinet LED lighting</a>']),
+   ('Supply only, or supply and installation', [
+     'Buy cabinets for your own installer with delivery in Winnipeg, or let our team handle the full <a href="kitchen-renovation-winnipeg.html">kitchen renovation</a>.'], []),
+  ],
+  projects=['marble-backsplash-kitchen', 'wood-panel-media-wall', 'dark-marble-living-room'],
+  faq=[
+   ('Do you sell kitchen cabinets without installation?', 'Yes. You can buy cabinets from us for your own installer, with delivery in Winnipeg, or have our team install them.'),
+   ('What cabinet finishes do you offer?', 'High-gloss, matte and wood-look cabinet doors, with coordinated handles and hardware.'),
+   ('Can you match a backsplash to the cabinets?', 'Yes. We supply UV marble sheets in five colours for grout-free backsplashes and help you choose a combination that suits the cabinets.'),
+  ],
+  related=['kitchen-renovation-winnipeg', 'uv-marble-sheets-winnipeg', 'lighting-fixtures-winnipeg'],
+ ),
+ dict(
+  slug='flooring-store-winnipeg', kind='service', parent=('products.html', 'Products'), crumb='Flooring store',
+  title='Flooring Store Winnipeg | LVP & Laminate Flooring | Sleek Home',
+  desc='Flooring in Winnipeg: waterproof LVP and laminate flooring, with samples, delivery and professional installation. Visit us at 597 Jackson Ave.',
+  h1='Flooring store in Winnipeg',
+  lead='Waterproof luxury vinyl plank and laminate flooring for homes and businesses, with delivery and installation across Winnipeg.',
+  hero='oak-flooring-lounge', service_type='Flooring supply and installation',
+  sections=[
+   ('Flooring for every room', [
+     'We supply flooring for living rooms, bedrooms, kitchens, basements and offices, and can install it with proper subfloor preparation, trims and transitions.'], [
+     '<b>LVP (luxury vinyl plank):</b> waterproof core, realistic wood grain, ideal for basements and kitchens',
+     '<b>Laminate:</b> a wood look for living areas and bedrooms']),
+   ('LVP finishes in stock', [
+     'Our LVP range comes in Warm Oak, Natural Light Oak, Honey Oak and Weathered Grey. See them on our <a href="lvp-flooring-winnipeg.html">LVP flooring in Winnipeg</a> page.'], []),
+   ('Supply, delivery and installation', [], [
+     'Buy flooring only, with delivery in Winnipeg',
+     'Or supply and installation by our team',
+     'Subfloor preparation, trims and transitions',
+     'Stair cladding matched to the new floor']),
+   ('Visit us', [
+     'See samples at 597 Jackson Ave, Winnipeg, or ask us to bring them to your home so you can compare them in your own light.'], []),
+  ],
+  projects=['open-plan-lvp-flooring', 'office-corridor', 'charcoal-fluted-living-room'],
+  faq=[
+   ('What flooring do you sell in Winnipeg?', 'Waterproof LVP (luxury vinyl plank) and laminate flooring, with delivery and installation available.'),
+   ('Which flooring is best for a basement?', 'LVP, because its core is waterproof. Any moisture problem should be fixed before a floor is installed.'),
+   ('Do you install the flooring you sell?', 'Yes. We supply and install, including subfloor preparation, trims and transitions. You can also buy flooring only.'),
+  ],
+  related=['lvp-flooring-winnipeg', 'staircase-renovation-winnipeg', 'kitchen-renovation-winnipeg'],
+ ),
+ dict(
+  slug='lighting-fixtures-winnipeg', kind='service', parent=('products.html', 'Products'), crumb='Lighting and fixtures',
+  title='Lighting & Fixtures Winnipeg | LED, Pendants & Mirrors | Sleek Home',
+  desc='Lighting, electrical and plumbing fixtures in Winnipeg: LED strips, pendants, sconces, backlit mirrors, switches, faucets and shower systems. Supply and install.',
+  h1='Lighting and fixtures in Winnipeg',
+  lead='LED strips, pendants, sconces and backlit mirrors, plus modern switches, faucets and shower systems to finish every room.',
+  hero='dark-marble-media-wall', service_type='Lighting and fixture supply and installation',
+  sections=[
+   ('Lighting that finishes the room', [
+     'Lighting is part of every space we design. LED coves, backlit consoles, lit stair treads and backlit mirrors turn a renovated room into something that glows in the evening, not just in daylight.'], []),
+   ('Lighting', [], [
+     'LED strip and cove lighting for feature walls, ceilings and cabinets',
+     'Pendants and statement fixtures',
+     'Wall sconces',
+     'Backlit LED mirrors',
+     'LED step lighting for staircases']),
+   ('Electrical and plumbing fixtures', [], [
+     'Modern switches and electrical fittings',
+     'Faucets and taps',
+     'Shower systems',
+     'Vanity fixtures']),
+   ('Supply only, or supply and installation', [
+     'Buy fixtures for your own project with delivery in Winnipeg, or have them installed as part of a <a href="feature-wall-winnipeg.html">feature wall</a>, <a href="kitchen-renovation-winnipeg.html">kitchen</a> or <a href="bathroom-renovation-winnipeg.html">bathroom</a> renovation.'], []),
+  ],
+  projects=['fireplace-feature-wall', 'oak-and-glass-staircase', 'grey-marble-bathroom', 'executive-boardroom'],
+  faq=[
+   ('What lighting do you supply?', 'LED strips and cove lighting, pendants, sconces, backlit mirrors and LED step lighting.'),
+   ('Do you supply plumbing fixtures as well?', 'Yes. Faucets, shower systems and vanity fixtures, on their own or as part of a renovation.'),
+   ('Can you add LED lighting to a feature wall?', 'Yes. Hidden LED strips and backlighting are planned into our feature walls from the start.'),
+  ],
+  related=['feature-wall-winnipeg', 'bathroom-vanities-winnipeg', 'staircase-renovation-winnipeg'],
+ ),
+ dict(
+  slug='bathroom-vanities-winnipeg', kind='service', parent=('products.html', 'Products'), crumb='Bathroom vanities',
+  title='Bathroom Vanities Winnipeg | Vanities, Mirrors & Faucets | Sleek Home',
+  desc='Bathroom vanities in Winnipeg with sinks, faucets and backlit LED mirrors, for bathrooms and powder rooms. Supply only, or supply and installation.',
+  h1='Bathroom vanities in Winnipeg',
+  lead='Modern vanities, sinks, faucets and backlit mirrors for bathrooms and powder rooms, supplied or installed by our team.',
+  hero='bathroom-vanity-after', service_type='Bathroom vanity supply and installation',
+  sections=[
+   ('A new vanity, a new bathroom', [
+     'Replacing the vanity is one of the quickest ways to modernise a bathroom or powder room. We supply the vanity, sink, faucet and mirror together so everything matches.'], []),
+   ('What we supply', [], [
+     'Modern vanities and sinks',
+     'Faucets and vanity fixtures',
+     'Round and rectangular backlit LED mirrors',
+     'Fluted and marble feature walls behind the vanity']),
+   ('Part of a full bathroom upgrade', [
+     'A vanity pairs naturally with waterproof marble-look walls and a walk-in shower. See our <a href="bathroom-renovation-winnipeg.html">bathroom renovation in Winnipeg</a> page for complete projects.'], []),
+  ],
+  projects=['powder-room-vanity', 'grey-marble-bathroom', 'walk-in-shower-upgrade'],
+  faq=[
+   ('Do you sell vanities without installation?', 'Yes. You can buy a vanity and fixtures from us for your own installer, with delivery in Winnipeg.'),
+   ('Do you supply mirrors and faucets too?', 'Yes. Backlit LED mirrors, faucets and vanity fixtures can be supplied with the vanity so everything matches.'),
+   ('Can you install the vanity as part of a renovation?', 'Yes. We install vanities on their own or as part of a full bathroom renovation.'),
+  ],
+  related=['bathroom-renovation-winnipeg', 'lighting-fixtures-winnipeg', 'uv-marble-sheets-winnipeg'],
  ),
 ]
