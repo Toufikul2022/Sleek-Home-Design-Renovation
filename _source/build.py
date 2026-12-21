@@ -165,7 +165,7 @@ def business_ld(full=True):
         ld.update({"description": "Home renovation, design and premium construction materials in Winnipeg, Manitoba: feature walls, kitchens, bathrooms, staircases, flooring and commercial interiors; UV marble sheets, fluted wall panels and LVP flooring.",
           "contactPoint": [{"@type": "ContactPoint", "telephone": t, "contactType": "customer service", "areaServed": "CA"} for _, t in PHONES],
           "areaServed": {"@type": "City", "name": "Winnipeg", "containedInPlace": {"@type": "AdministrativeArea", "name": "Manitoba"}},
-          "slogan": "Modern Living. Beautiful Spaces.", "sameAs": [u for _, u, _ in SOCIAL],
+          "slogan": "Modern Living. Beautiful Spaces.", "sameAs": [u for _, u, _ in SOCIAL] + [GOOGLE["url"]],
           "hasMap": "https://www.google.com/maps/search/?api=1&query=" + MAP_Q,
           "knowsAbout": ["Home renovation", "Kitchen renovation", "Bathroom renovation", "Feature walls", "Staircase renovation", "Commercial renovation", "UV marble sheets", "Fluted wall panels", "LVP flooring", "Kitchen cabinets"],
           "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Renovation services and products", "itemListElement": [
@@ -347,7 +347,7 @@ def promise():
 # Add genuine client reviews here only with the client's permission.
 # Real Google reviews, copied word for word from the Google Business Profile (update when new reviews arrive).
 # Only reviews with written text are quoted; the rating and count cover all reviews.
-GOOGLE = dict(rating='5.0', count=5, url='https://share.google/jQDKi8cZcwONywInU', as_of='December 2026')
+GOOGLE = dict(rating='5.0', count=5, url='https://share.google/qXFSHJYLELW8iyXcj', as_of='December 2026')
 GREVIEWS = [
  ('Curtis P.', 'Honestly, couldn\u2019t be happier with the experience! The team was great to work with, very professional, friendly, and easy to communicate with. They listened to what I wanted, paid attention to the little details\u2026'),
  ('Lady', 'The material was perfect when it arrived!! I had the best experience ever and would recommend to everyone who also needs home renovations'),
