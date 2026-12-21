@@ -1070,3 +1070,5 @@ p.pp-word{font-family:"Anton",var(--display)}
   .g-grid{grid-template-columns:1fr}
   .g-score{width:100%}
 }
+.contact-info .g-badge b{display:inline;margin:0}
+.contact-info .g-badge{display:inline-flex;flex-wrap:nowrap;gap:8px}
