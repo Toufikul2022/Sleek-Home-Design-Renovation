@@ -837,6 +837,21 @@ def build_contact():
 
 # ================================================================== WINNIPEG SERVICE / PRODUCT PAGES
 PBY = {p[0]: p for p in P}
+STICKERS = {  # floating pills on each page's gold band (facts already on the site)
+ 'kitchen-renovation-winnipeg': ['Cabinets', 'Marble backsplash', 'LED lighting', 'Winnipeg'],
+ 'bathroom-renovation-winnipeg': ['Walk-in showers', 'Waterproof walls', 'Vanities', 'Winnipeg'],
+ 'feature-wall-winnipeg': ['Marble', 'Fluted panels', 'LED glow', 'TV walls'],
+ 'staircase-renovation-winnipeg': ['Glass railings', 'Step lighting', 'Stair cladding', 'Winnipeg'],
+ 'commercial-renovation-winnipeg': ['Receptions', 'Boardrooms', 'Offices', 'Winnipeg'],
+ 'uv-marble-sheets-winnipeg': ['Waterproof', 'High gloss', '5 colours', 'Easy to clean'],
+ 'fluted-wall-panels-winnipeg': ['Wood look', 'Marble look', '5 finishes', 'Slat panels'],
+ 'lvp-flooring-winnipeg': ['Waterproof', '4 finishes', 'Basements', 'Easy care'],
+ 'kitchen-cabinets-winnipeg': ['High gloss', 'Matte', 'Wood look', 'Supply or install'],
+ 'flooring-store-winnipeg': ['LVP', 'Laminate', 'Delivery', 'Installation'],
+ 'lighting-fixtures-winnipeg': ['LED strips', 'Pendants', 'Backlit mirrors', 'Faucets'],
+ 'bathroom-vanities-winnipeg': ['Vanities', 'Backlit mirrors', 'Faucets', 'Winnipeg'],
+ 'basement-renovation-winnipeg': ['Family rooms', 'Waterproof floors', 'Bathrooms', 'Winnipeg'],
+}
 def build_landing():
     r = ''
     for L in LANDING:
@@ -862,6 +877,7 @@ def build_landing():
   </div>
 </section>
 <div class="wrap proj-hero"><figure>{img(L['hero'], L['h1'] + ' by ' + BIZ, r, cls='fx', lazy=False, sizes='100vw')}</figure></div>
+<div class="lp-ticker">{ticker(TICKER)}</div>
 <section class="section lp-body">
   <div class="wrap lp-grid">
     <div class="lp-main">{secs}</div>
@@ -873,6 +889,10 @@ def build_landing():
       <a class="btn" href="contact.html">Contact Us</a>
     </div></aside>
   </div>
+</section>
+<section class="section pp-gold pp-band lp-band" aria-hidden="true">
+  {stickers(STICKERS.get(L['slug'], ['Design', 'Supply', 'Install', 'Winnipeg']))}
+  <div class="wrap"><p class="pp-kicker">Sleek Home &middot; Winnipeg</p><p class="pp-giant">{L['crumb']}</p></div>
 </section>
 <section class="section stone-2">
   <div class="wrap">

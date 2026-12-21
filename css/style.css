@@ -1041,3 +1041,8 @@ p.pp-word{font-family:"Anton",var(--display)}
 .lp-hours{color:var(--ash);margin:0 0 18px;font-size:14px}
 .lp-hours dt{color:var(--white)}
 .also > span.pill{text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink);margin-right:0}
+/* service / product pages: ticker + gold band, matching the main pages */
+.lp-ticker{margin-top:clamp(20px,2.4vw,36px)}
+.lp-band{padding-block:clamp(72px,9vw,150px)}
+.lp-band .pp-giant{font-size:clamp(3rem,10vw,10.5rem);max-width:12ch;margin:0;position:relative;z-index:1}
+.lp-band .wrap{position:relative;z-index:1}
