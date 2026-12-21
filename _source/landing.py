@@ -223,7 +223,7 @@ LANDING = [
    ('Which LVP colours do you carry?', 'Warm Oak, Natural Light Oak, Honey Oak and Weathered Grey.'),
    ('Do you install the flooring too?', 'Yes. We supply and install LVP flooring, including subfloor preparation, trims and transitions. You can also buy flooring only.'),
   ],
-  related=['staircase-renovation-winnipeg', 'kitchen-renovation-winnipeg', 'commercial-renovation-winnipeg'],
+  related=['basement-renovation-winnipeg', 'staircase-renovation-winnipeg', 'kitchen-renovation-winnipeg'],
  ),
  dict(
   slug='kitchen-cabinets-winnipeg', kind='service', parent=('products.html', 'Products'), crumb='Kitchen cabinets',
@@ -343,5 +343,37 @@ LANDING = [
    ('Can you install the vanity as part of a renovation?', 'Yes. We install vanities on their own or as part of a full bathroom renovation.'),
   ],
   related=['bathroom-renovation-winnipeg', 'lighting-fixtures-winnipeg', 'uv-marble-sheets-winnipeg'],
+ ),
+ dict(
+  slug='basement-renovation-winnipeg', kind='service', parent=('services.html', 'Services'), crumb='Basement renovation',
+  title='Basement Renovation Winnipeg | Basement Finishing | Sleek Home',
+  desc='Basement renovation and finishing in Winnipeg: waterproof LVP flooring, feature walls, bathrooms, lighting and family rooms. Design, supply and installation.',
+  h1='Basement renovation in Winnipeg',
+  lead='Turn an unfinished or dated basement into a bright family room, home theatre, guest suite or office, with one team for design, materials and installation.',
+  hero='basement-spc-flooring-after', service_type='Basement renovation and finishing',
+  sections=[
+   ('More living space without moving', [
+     'In a Winnipeg home the basement is often the biggest unused space. Finishing it adds a family room, playroom, home theatre, gym, office or guest suite under the roof you already have.',
+     'Because we supply the flooring, wall finishes and lighting ourselves, everything is chosen to work below grade and installed by the same team.'], []),
+   ('What a basement project can include', [], [
+     'Walls, ceilings and finishes for unfinished basements',
+     '<a href="lvp-flooring-winnipeg.html">Waterproof LVP flooring</a> suited to below-grade slabs',
+     '<a href="feature-wall-winnipeg.html">Feature walls and TV walls</a> for a home theatre or family room',
+     '<a href="bathroom-renovation-winnipeg.html">Basement bathrooms</a> with walk-in showers and vanities',
+     '<a href="lighting-fixtures-winnipeg.html">LED and recessed lighting</a> to brighten the space',
+     '<a href="staircase-renovation-winnipeg.html">Staircase updates</a> so the basement feels part of the home']),
+   ('Planned for below grade', [
+     'Basements are cooler and can be damper than the rest of the house. We check for moisture first, recommend floors and finishes that suit the space, and plan lighting so the room feels bright without daylight.'], []),
+   ('Permits', [
+     'Finishing a basement can involve structural, plumbing and electrical work that may need a permit. Check with the City of Winnipeg for your project; we will help you understand what applies.'], []),
+  ],
+  projects=['open-plan-lvp-flooring', 'charcoal-fluted-living-room', 'walk-in-shower-upgrade'],
+  faq=[
+   ('Do you finish unfinished basements in Winnipeg?', 'Yes. We finish and renovate basements in Winnipeg, from walls and flooring to lighting, feature walls and bathrooms.'),
+   ('What is the best flooring for a basement?', 'Waterproof LVP flooring is a popular choice because its core is not affected by water. Any moisture problem should be fixed before a floor goes down.'),
+   ('Do I need a permit to finish my basement in Winnipeg?', 'It depends on the work. Structural, plumbing and electrical changes may need a permit; check with the City of Winnipeg for your project.'),
+   ('Can you add a bathroom in the basement?', 'Yes. We build basement bathrooms with walk-in showers, vanities and marble-look walls.'),
+  ],
+  related=['lvp-flooring-winnipeg', 'bathroom-renovation-winnipeg', 'feature-wall-winnipeg'],
  ),
 ]

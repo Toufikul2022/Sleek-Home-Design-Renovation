@@ -141,7 +141,7 @@ POSTS = [
   faq=[('Is LVP really waterproof?', 'The planks have a waterproof core, so water on the surface will not swell them. Water from below, such as a leak, still needs to be fixed at the source.'),
        ('Can LVP go directly on concrete?', 'Yes, once the slab is clean, dry and flat, using the underlay recommended for the product.'),
        ('Do you install LVP in Winnipeg?', 'Yes. We supply and install LVP flooring, including subfloor preparation, trims and transitions, or you can buy flooring only.')],
-  links=['lvp-flooring-winnipeg', 'staircase-renovation-winnipeg', 'kitchen-renovation-winnipeg'],
+  links=['lvp-flooring-winnipeg', 'basement-renovation-winnipeg', 'staircase-renovation-winnipeg'],
  ),
  dict(
   slug='feature-wall-ideas-marble-and-fluted-panels', date='2026-12-07', category='Ideas',
