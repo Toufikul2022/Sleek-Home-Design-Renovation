@@ -354,13 +354,13 @@ GREVIEWS = [
 ]
 STARS = '<span class="stars" aria-hidden="true">\u2605\u2605\u2605\u2605\u2605</span>'
 def g_badge(cls='g-badge'):
-    return f'<a class="{cls}" href="{GOOGLE["url"]}" target="_blank" rel="noopener">{STARS}<b>{GOOGLE["rating"]}</b><span>on Google &middot; {GOOGLE["count"]} reviews</span></a>'
+    return f'<a class="{cls}" href="{GOOGLE["url"]}" target="_blank" rel="noopener">{STARS}<b>{GOOGLE["rating"]}</b><span>on Google</span></a>'
 def google_reviews_section(r, panel=True):
     cards = ''.join(f'<figure class="g-review"><div class="g-top">{STARS}<span class="g-src">Google review</span></div><blockquote><p>{e(t)}</p></blockquote><figcaption><b>{e(n)}</b><span>{GOOGLE["as_of"]}</span></figcaption></figure>' for n, t in GREVIEWS)
     pc = 'panel ' if panel else ''
     return f'''<section class="{pc}section stone" id="google-reviews">
   <div class="wrap">
-    <div class="section-head"><h2 class="rise">What clients say</h2><div class="g-score"><b>{GOOGLE["rating"]}</b><div>{STARS}<span>Rated {GOOGLE["rating"]} out of 5 from {GOOGLE["count"]} Google reviews</span></div></div></div>
+    <div class="section-head"><h2 class="rise">What clients say</h2><div class="g-score"><b>{GOOGLE["rating"]}</b><div>{STARS}<span>Rated {GOOGLE["rating"]} out of 5 on Google</span></div></div></div>
     <div class="g-grid">{cards}</div>
     <div class="btn-row" style="margin-top:28px"><a class="btn" href="{GOOGLE["url"]}" target="_blank" rel="noopener">Read all reviews on Google</a><a class="btn ghost" href="{GOOGLE["url"]}" target="_blank" rel="noopener">Write a review</a></div>
   </div>
