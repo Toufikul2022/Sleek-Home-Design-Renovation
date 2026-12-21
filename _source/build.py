@@ -345,6 +345,27 @@ def promise():
 
 # What clients can expect, in the company's own voice (not attributed to clients).
 # Add genuine client reviews here only with the client's permission.
+# Real Google reviews, copied word for word from the Google Business Profile (update when new reviews arrive).
+# Only reviews with written text are quoted; the rating and count cover all reviews.
+GOOGLE = dict(rating='5.0', count=5, url='https://share.google/jQDKi8cZcwONywInU', as_of='December 2026')
+GREVIEWS = [
+ ('Curtis P.', 'Honestly, couldn\u2019t be happier with the experience! The team was great to work with, very professional, friendly, and easy to communicate with. They listened to what I wanted, paid attention to the little details\u2026'),
+ ('Lady', 'The material was perfect when it arrived!! I had the best experience ever and would recommend to everyone who also needs home renovations'),
+]
+STARS = '<span class="stars" aria-hidden="true">\u2605\u2605\u2605\u2605\u2605</span>'
+def g_badge(cls='g-badge'):
+    return f'<a class="{cls}" href="{GOOGLE["url"]}" target="_blank" rel="noopener">{STARS}<b>{GOOGLE["rating"]}</b><span>on Google &middot; {GOOGLE["count"]} reviews</span></a>'
+def google_reviews_section(r, panel=True):
+    cards = ''.join(f'<figure class="g-review"><div class="g-top">{STARS}<span class="g-src">Google review</span></div><blockquote><p>{e(t)}</p></blockquote><figcaption><b>{e(n)}</b><span>{GOOGLE["as_of"]}</span></figcaption></figure>' for n, t in GREVIEWS)
+    pc = 'panel ' if panel else ''
+    return f'''<section class="{pc}section stone" id="google-reviews">
+  <div class="wrap">
+    <div class="section-head"><h2 class="rise">What clients say</h2><div class="g-score"><b>{GOOGLE["rating"]}</b><div>{STARS}<span>Rated {GOOGLE["rating"]} out of 5 from {GOOGLE["count"]} Google reviews</span></div></div></div>
+    <div class="g-grid">{cards}</div>
+    <div class="btn-row" style="margin-top:28px"><a class="btn" href="{GOOGLE["url"]}" target="_blank" rel="noopener">Read all reviews on Google</a><a class="btn ghost" href="{GOOGLE["url"]}" target="_blank" rel="noopener">Write a review</a></div>
+  </div>
+</section>'''
+
 PROMISES = [
  ('Feature walls that look high-end', 'Marble sheets and fluted panels installed with clean, precise joints, and a tidy site at the end of every day.', 'Living rooms and feature walls'),
  ('The right floor for the room', 'Honest advice on flooring for basements and busy family spaces, with waterproof LVP installed properly from the subfloor up.', 'Basements and flooring'),
@@ -442,6 +463,7 @@ def build_home():
     </div>
   </div>
 </section>
+{google_reviews_section(r)}
 {reviews_section(r)}
 <section class="panel section stone-2" id="winnipeg-faq">
   <div class="wrap grid">
@@ -825,6 +847,7 @@ def build_contact():
         <div><b>Office</b><p>{ADDR1}<br>{ADDR2}</p></div>
         <div><b>Phone</b><p>{phones}</p></div>
         <div><b>Email</b><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+        <div><b>Google reviews</b>{g_badge('g-badge dark-b')}</div>
         <div><b>Hours</b>{hours_html()}</div>
         <div><b>Service area</b><p>Winnipeg, Manitoba, with delivery in Winnipeg.</p></div>
         <div><b>Follow us</b>{social_links('social dark-ic')}</div>
@@ -884,6 +907,7 @@ def build_landing():
     <aside class="lp-aside"><div class="lp-card">
       <b>{BIZ}</b>
       <ul><li>Design, supply and installation</li><li>Supply only available</li><li>Delivery in Winnipeg</li><li>One point of contact</li></ul>
+      {g_badge('g-badge on-dark')}
       {hours_html('hours lp-hours')}
       <p>{ADDR1}<br>Winnipeg, MB {POSTAL}<br>{phones}<br><a href="mailto:{EMAIL}">{EMAIL}</a></p>
       <a class="btn" href="contact.html">Contact Us</a>
@@ -985,7 +1009,7 @@ def build_blog():
     </div>
     <aside class="lp-aside">
       <nav class="bl-toc" aria-label="On this page"><b>On this page</b><ol>{tocl}<li><a href="#faq">FAQ</a></li></ol></nav>
-      <div class="lp-card"><b>Planning a project in Winnipeg?</b><ul><li>Design, supply and installation</li><li>Supply only available</li><li>Delivery in Winnipeg</li></ul>{hours_html('hours lp-hours')}<p>{ADDR1}, Winnipeg<br><a href="tel:{PHONES[0][1]}">{PHONES[0][0]}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p><a class="btn" href="{r}contact.html">Contact Us</a></div>
+      <div class="lp-card"><b>Planning a project in Winnipeg?</b><ul><li>Design, supply and installation</li><li>Supply only available</li><li>Delivery in Winnipeg</li></ul>{g_badge('g-badge on-dark')}{hours_html('hours lp-hours')}<p>{ADDR1}, Winnipeg<br><a href="tel:{PHONES[0][1]}">{PHONES[0][0]}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p><a class="btn" href="{r}contact.html">Contact Us</a></div>
     </aside>
   </div>
 </section>
