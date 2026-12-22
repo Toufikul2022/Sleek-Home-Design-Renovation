@@ -1061,4 +1061,21 @@ def build_seo_files():
     open(os.path.join(OUT, 'llms.txt'), 'w').write('\n'.join(lines) + '\n')
 
 build_home(); build_work(); build_projects(); build_services(); build_products(); build_about(); build_contact(); build_landing(); build_blog(); build_404(); build_seo_files()
+
+# ---- Clean URLs: links, canonicals, sitemap, schema and llms.txt use /about instead of /about.html.
+# vercel.json has "cleanUrls": true, so /about serves about.html and old .html addresses redirect (308).
+import re as _re2, glob as _glob
+_PRE = r'(?<![\w.-])((?:https://www\.sleekhomereno\.ca/)?(?:\.\./)*(?:[\w-]+/)*)'
+def _idx(m):
+    g = m.group(1)
+    if g == '': return './'
+    if g.endswith('sleekhomereno.ca/') or _re2.fullmatch(r'(?:\.\./)+', g): return g
+    return g.rstrip('/')
+def clean_urls(t):
+    t = _re2.sub(_PRE + r'index\.html\b', _idx, t)
+    t = _re2.sub(_PRE[:-1] + r'[\w-]+)\.html\b', r'\1', t)
+    return t.replace('"/./"', '"/"').replace('<link rel="canonical" href="https://www.sleekhomereno.ca/404">\n', '')
+for _f in _glob.glob(os.path.join(OUT, '*.html')) + _glob.glob(os.path.join(OUT, 'projects', '*.html')) + _glob.glob(os.path.join(OUT, 'blog', '*.html')) + [os.path.join(OUT, x) for x in ('sitemap.xml', 'llms.txt', 'blog/feed.xml')]:
+    _t = open(_f).read(); _n = clean_urls(_t)
+    if _n != _t: open(_f, 'w').write(_n)
 print('built', len(P), 'projects,', len(LANDING), 'landing pages,', len(PAGES), 'pages in sitemap')
